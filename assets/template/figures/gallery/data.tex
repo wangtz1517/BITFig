@@ -1,0 +1,113 @@
+% 面板中的同一坐标对应相同的数据。只有方案命令改变颜色。
+\newcommand{\gaAxis}[2]{%
+ \draw[pt axis] (0,0) rectangle (60,26);
+ \foreach \i in {0,5,10}{
+   \draw[pt axis] (6*\i,0)--++(0,3bp) (6*\i,0) node[below=.9mm,font=\ptTick]{\i};
+   \draw[pt axis] (0,2.6*\i)--++(3bp,0) (0,2.6*\i) node[left=.9mm,font=\ptTick]{\i};}
+ \node[font=\ptAxisLabel,rotate=90] at (-8.5,13){#2};
+ \node[font=\ptAxisLabel] at (30,-7.1){#1};}
+\newcommand{\gaValueTick}{%
+ \draw[pt axis] (0,0) rectangle (60,26);
+ \foreach \i in {0,5,10}{
+  \draw[pt axis] (0,2.6*\i)--++(3bp,0) (0,2.6*\i)node[left=.9mm,font=\ptTick]{\i};}
+ \node[font=\ptAxisLabel,rotate=90] at (-8.5,13){指标值};}
+ \begin{tikzpicture}[pt canvas,ga lab/.style={font=\ptSubTitle},ga tick/.style={font=\ptTick}]
+ % 两种方法的图例供 (a)、(b)、(d)、(e)、(g) 共用。
+ \draw[pt one] (34,166)--++(9,0) node[right=1.2mm,ga tick]{方法一};
+ \draw[pt two] (65,166)--++(9,0) node[right=1.2mm,ga tick]{方法二};
+ \fill[C11] (96,164.6) rectangle ++(4,2.8);
+ \fill[C12] (100,164.6) rectangle ++(4,2.8);
+ \node[anchor=west,ga tick] at (105.2,166) {取值范围};
+ % 响应曲线与取值范围
+ \begin{scope}[shift={(12,131)}]
+  \foreach \j/\colorA/\st in {0/C11/pt one,1/C12/pt two}{
+    \def\gaMean{6+1.05*\t+4.2*sin(49*\t-43*\j)+3*\j}
+    \fill[\colorA] plot[domain=0:10,samples=60,variable=\t] ({6*\t},{\gaMean+1.8})
+      -- plot[domain=10:0,samples=60,variable=\t] ({6*\t},{\gaMean-1.8})--cycle;}
+  \gaAxis{时间 (s)}{响应值}
+  \draw[pt one] plot[domain=0:10,samples=65,variable=\t] ({6*\t},{6+1.05*\t+4.2*sin(49*\t)});
+  \draw[pt two] plot[domain=0:10,samples=65,variable=\t] ({6*\t},{9+1.05*\t+4.2*sin(49*\t-43)});
+  \node[ga lab] at (27,-12.8){(a) 曲线与取值区间};
+ \end{scope}
+ \begin{scope}[shift={(90,131)}]
+  \gaAxis{自变量 $x$}{指标值}
+  \foreach \x/\y in {1/1,2/3.1,2.5/2,3.3/3.6,4/5.1,4.7/3.5,5.2/5,5.9/5.6,6.2/7,7/6.2,8/7.8,8.9/8.2}
+   \fill[C01] (6*\x,2.6*\y) circle (.82);
+  \foreach \x/\y in {.6/3.7,1.3/4.8,2/5.8,3/4.5,3.8/6,4.6/7.9,5.2/6.7,6.1/8.3,6.8/7.5,7.3/8.6,8.1/9.3,9.3/8.8}
+   \draw[C02,line width=.9bp] ({6*\x-.78},{2.6*\y-.78}) rectangle ++(1.56,1.56);
+  \node[ga lab] at (27,-12.8){(b) 分组散点};
+ \end{scope}
+ % 八个分类柱以编号对应 C01--C08
+ \begin{scope}[shift={(12,88)}]
+  \gaValueTick
+  \foreach \v [count=\i] in {6,8,5,7,4,9,5,7}{
+   \edef\cc{\tplColorID{\i}}
+   \fill[\cc] ({7.5*\i-6.25},.12) rectangle ++(5,{2.6*\v-.12});
+   \node[ga tick] at ({7.5*\i-3.75},-3){\i};}
+  \node[font=\ptAxisLabel] at (30,-7.1){类别编号};
+  \node[ga lab] at (27,-12.8){(c) 八类数据的颜色区分};
+ \end{scope}
+ \begin{scope}[shift={(90,88)}]
+  \gaValueTick
+  \foreach \x/\c/\bg/\a/\b/\m/\u/\v in {7/C01/C11/1/3/4/6/7,14/C02/C12/2/4/5/7/9,26.5/C01/C11/2/4/6/7/8,33.5/C02/C12/1/2/3/5/6,46/C01/C11/3/5/6/8/9,53/C02/C12/2/3/4/5/7}{
+   \draw[\c,line width=.7bp] (\x,2.6*\a)--(\x,2.6*\v)
+       (\x-1.6,2.6*\a)--++(3.2,0) (\x-1.6,2.6*\v)--++(3.2,0);
+   \filldraw[fill=\bg,draw=\c,line width=.8bp] (\x-2.6,2.6*\b) rectangle (\x+2.6,2.6*\u);
+   \draw[\c,line width=1.15bp] (\x-2.6,2.6*\m)--++(5.2,0);}
+  \foreach \x/\txt in {10.5/A,30/B,49.5/C}\node[ga tick] at (\x,-3){\txt};
+  \node[font=\ptAxisLabel] at (30,-7.1){组别};
+  \node[ga lab] at (27,-12.8){(d) 分组箱线图};
+ \end{scope}
+ % 六个无量纲指标，单位上限为 1
+ \begin{scope}[shift={(39,54)}]
+   \foreach \r in {5,10,15}{
+      \draw[N03,line width=.38bp] (90:\r) \foreach \a in {30,-30,-90,-150,150}{--(\a:\r)} --cycle;}
+   \foreach \a/\t in {90/A,30/B,-30/C,-90/D,-150/E,150/F}{
+     \draw[N03,line width=.38bp] (0,0)--(\a:15);
+     \node[ga tick] at (\a:17.4){\t};}
+   \draw[pt one,fill=C09,fill opacity=.26] (90:13)--(30:8)--(-30:12)--(-90:7)--(-150:12)--(150:9)--cycle;
+   \draw[pt two,fill=C10,fill opacity=.22] (90:7)--(30:12)--(-30:8)--(-90:13)--(-150:6)--(150:12)--cycle;
+   
+   \node[ga lab] at (0,-21.5){(e) 雷达图（各轴范围 0 至 1）};
+ \end{scope}
+ \begin{scope}[shift={(94,41)}]
+  \foreach \i in {1,...,6}{
+   \node[ga tick] at ({8*\i-4},-2.9){\i};
+   \node[ga tick] at (-2.8,{32.5-5*\i}){\i};
+   \foreach \j in {1,...,6}{
+    \pgfmathtruncatemacro{\pct}{round(100*cos(38*(\i-\j)))}
+    \pgfmathtruncatemacro{\amt}{abs(\pct)}
+    \ifnum\pct<0\def\c{C02}\else\def\c{C01}\fi
+    \fill[\c!\amt!white] ({8*\i-8},{30-5*\j}) rectangle ++(7.85,4.85);}}
+  \foreach \i in {0,...,20}{
+    \pgfmathtruncatemacro{\val}{abs(10-\i)*10}
+    \ifnum\i<10\def\c{C02}\else\def\c{C01}\fi
+    \fill[\c!\val!white] (51,{\i*30/21}) rectangle ++(2.8,1.45);}
+  \node[ga tick,anchor=west] at (55,30){1};
+  \node[ga tick,anchor=west] at (55,15){0};
+  \node[ga tick,anchor=west] at (55,0){$-1$};
+  \node[ga lab] at (23,-8.5){(f) 相关矩阵与发散色标};
+ \end{scope}
+ \begin{scope}[shift={(12,-6)}]
+   \gaAxis{$x$ (m)}{$y$ (m)}
+   \draw[pt one] plot[smooth cycle,tension=.75] coordinates {(5,9)(15,22)(31,18)(49,21)(56,12)(48,5)(30,7)(16,3)};
+   \draw[pt two] plot[smooth cycle,tension=.75] coordinates {(8,10)(16,19)(31,16)(47,22)(53,13)(48,7)(31,5)(16,6)};
+   \node[ga lab] at (27,-12.8){(g) 平面轨迹};
+ \end{scope}
+ \begin{scope}[shift={(93,-6)}]
+   \foreach \i in {0,...,19}{
+    \foreach \j in {0,...,10}{
+     \pgfmathtruncatemacro{\amt}{round(100*exp(-((\i-7.8)^2/45+(\j-4.6)^2/16)))}
+     \fill[C01!\amt!C11] ({2.5*\i},{2.4*\j}) rectangle ++(2.53,2.43);}}
+   \foreach \k in {0,...,10}{
+     \pgfmathtruncatemacro{\amt}{10*\k}
+     \fill[C01!\amt!C11] (52.8,{2.4*\k}) rectangle ++(2.8,2.43);}
+   \foreach \y/\v in {0/0,13.2/0.5,26.4/1}\node[ga tick,anchor=west] at (57,\y){\v};
+   \draw[pt axis] (0,0) rectangle (50,26.4);
+   \foreach \xx/\val in {0/0,25/5,50/10}\node[ga tick] at (\xx,-2.8){\val};
+   \foreach \yy/\val in {0/0,13.2/2.5,26.4/5}\node[ga tick,anchor=east] at (-1,\yy){\val};
+   \node[font=\ptAxisLabel,rotate=90] at (-8.5,13){$y$ (m)};
+   \node[font=\ptAxisLabel] at (25,-7.1){$x$ (m)};
+   \node[ga lab] at (24,-12.8){(h) 归一化场强与顺序色标};
+ \end{scope}
+\end{tikzpicture}

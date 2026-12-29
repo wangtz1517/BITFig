@@ -1,0 +1,42 @@
+% !TeX root = ../../绘图模板.tex
+\chapter{系统组成与原理示意图}\label{ch:composition}
+\tplChapterColor{C}
+\begingroup
+\input{figures/composition/common.tex}
+\section{对象视图与部位标注}
+图\ref{fig:pt_parts}在两侧标出十个部位，保留原图的颜色、比例和侧面轮廓。
+
+\begin{tplfigure}{fig:pt_parts}{“牛来”三视图与部位标注示意图}{Three views of Niulai with annotated features}
+\input{figures/composition/parts.tex}%
+\end{tplfigure}
+\FloatBarrier
+用直径 1.5~mm 的黑色实心圆标出部位。黑色引线宽 0.65~pt，至多转折一次，线和圆点外缘加白色柔光。水平段与文字中线对齐，止于文字朝向部件的一侧，留出 1~mm 空隙。文字下方不画线。
+
+\section{坐标与受力分析}
+几何图注明原点、正方向和角度基准。力的箭头从作用点画起。
+
+\begin{tplfigure}{pr:forces}{平面坐标与斜面受力分析}{Planar coordinates and forces on an inclined plane}
+\input{figures/composition/forces.tex}%
+\end{tplfigure}
+
+\FloatBarrier
+\clearpage
+
+\section{尺寸、剖面与局部放大}
+尺寸线放在轮廓外侧，剖面用同向斜线区分材料与空腔。图\ref{pr:section}用圆圈限定放大区域，放大比例写在子图题中。标注值始终表示构件的实际尺寸。
+
+\begin{tplfigure}{pr:section}{带通孔构件的尺寸、剖面与局部放大（单位为 mm）}{Dimensions, cross section and enlarged detail in millimetres}
+\input{figures/composition/section.tex}%
+\end{tplfigure}
+
+\FloatBarrier
+图\ref{pr:section}(b) 中通孔宽度的图示长度为原图的两倍，尺寸仍标为 14~mm。替换零件时应同步更新剖面边界、放大范围、比例和尺寸标注。
+
+\section{电路与光路示意}
+原理图保留解释物理过程所需的连接和符号。图\ref{pr:schemes}(a) 以空心圆表示端口、实心点表示导线连接。图\ref{pr:schemes}(b) 用虚线标出法线，角度均以法线为基准。
+
+\begin{tplfigure}{pr:schemes}{电路连接与平面镜反射的简化示意}{Circuit and reflection diagrams}
+\input{figures/composition/schemes.tex}%
+\end{tplfigure}
+\FloatBarrier
+\endgroup

@@ -1,0 +1,12 @@
+% 生成一帧等宽剪影。以归一化位移定位峰值，字号和线宽不随列数改变。
+\newcommand{\lyFrame}[1]{%
+  \begin{tikzpicture}[pt canvas]
+    \pgfmathsetmacro{\lyW}{\ptSpan-.3}
+    \fill[ptIce!42] (0,0) rectangle (\lyW,15);
+    \pgfmathsetmacro{\lyX}{\lyW*(.17+.66*#1)}
+    \draw[ptMain,line width=.55bp] (0,2)--(\lyW,2);
+    \fill[ptAux!35] (\lyX,2) ellipse (3.7 and .65);
+    \filldraw[draw=ptMain,fill=ptMist,line width=.7bp] (\lyX,7) circle (3.5);
+    \fill[white] ({\lyX-1},8.3) circle (.65);
+    \draw[ptAlt,line width=.8bp] (\lyX,0)--(\lyX,2);
+  \end{tikzpicture}}

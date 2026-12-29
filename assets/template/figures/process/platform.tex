@@ -1,0 +1,16 @@
+\begin{tikzpicture}[pr chart]
+  \foreach \y/\layer/\a/\b/\c in {0/应用层/任务设置/数据分析/结果展示,17/接口层/指令编码/数据解码/状态读取,34/设备层/任务调度/数据采集/运行监测}{
+    \fill[ptIce] (0,\y) rectangle (20,{\y+11});
+    \draw[ptMain,line width=.55bp] (0,\y) rectangle (148,{\y+11});
+    \node[font=\ptCtrlHead] at (10,{\y+5.5}) {\layer};
+    \foreach \x/\n in {43/\a,84/\b,125/\c}
+      \node at (\x,{\y+5.5}) {\n};
+    \draw[pr aux] (63.5,\y)--++(0,11) (104.5,\y)--++(0,11);}
+  \foreach \y in {11,28}{
+    \draw[pr wire] (43,\y)--++(0,6);
+    \draw[pr wire] (84,{\y+6})--++(0,-6);
+    \draw[pr wire] (125,{\y+6})--++(0,-6);}
+  \node[anchor=west,font=\ptCtrlText] at (46,31) {指令};
+  \node[anchor=west,font=\ptCtrlText] at (87,31) {样本};
+  \node[anchor=west,font=\ptCtrlText] at (128,31) {状态};
+\end{tikzpicture}

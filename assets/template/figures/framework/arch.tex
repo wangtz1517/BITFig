@@ -1,0 +1,64 @@
+% X 代表示例章号，复用时替换为实际章号。
+\newcommand{\ptSecNo}[1]{X.\hspace{1bp}#1}
+
+% ---------- 章节架构图 ----------
+% 标题带表示章节层级，箭头标注下一步需要的资料或结果。
+\newcommand{\ptArchHead}{\rmfamily\TplFontHead\ptSize{10.2}{12}}
+\newcommand{\ptStepText}{\rmfamily\TplFontCN\ptSize{9.6}{11.5}}
+% 依次为左上角 x、y，组宽、组高，节号和节名。
+\newcommand{\ptArchGroup}[6]{%
+  \begin{scope}[shift={(#1,#2)}]
+    \fill[ptBand] (0,0) rectangle (#3,6.4);
+    \fill[ptNumber] (0,0) rectangle (11,6.4);
+    \draw[draw=ptOutline,line width=.6bp] (0,0) rectangle (#3,#4);
+    \draw[draw=ptNumber,line width=.4bp] (0,6.4)--(#3,6.4);
+    \node[text=white,font=\rmfamily\bfseries\ptSize{10.2}{12}] at (5.5,3.2) {#5};
+    \node[text=ptInk,font=\ptArchHead] at ({(#3+11)/2},3.2) {#6};
+  \end{scope}}
+\newcommand{\ptArchitecture}{%
+  \begingroup
+  \begin{tikzpicture}[x=1mm,y=-1mm,>=stealth,
+    every node/.style={align=center,inner sep=0pt,outer sep=0pt,text=black},
+    stepbox/.style={draw=ptStepLine,fill=white,line width=.42bp,
+      minimum height=6.2mm,font=\ptStepText},
+    process/.style={->,draw=ptStepLine,line width=.65bp},
+    link/.style={->,draw=ptNumber,line width=.82bp},
+    relation/.style={font=\rmfamily\TplFontCN\ptSize{9}{11},text=ptNumber}]
+    \ptArchGroup{0}{0}{149.6}{16.6}{\ptSecNo{1}}{研究问题与研究范围}
+    \node[stepbox,minimum width=42mm] (goal) at (24,11.5) {明确研究对象};
+    \node[stepbox,minimum width=42mm] (arch) at (74.8,11.5) {界定研究范围};
+    \node[stepbox,minimum width=42mm] (cond) at (125.6,11.5) {提出研究问题};
+    \draw[process] (goal.east)--(arch.west);
+    \draw[process] (arch.east)--(cond.west);
+    \draw[link] (74.8,16.6)--node[relation,right=1.5mm] {研究问题} (74.8,23.2);
+    \ptArchGroup{0}{23.2}{149.6}{16.6}{\ptSecNo{2}}{研究设计与资料整理}
+    \node[stepbox,minimum width=31.6mm] (plant) at (18.8,34.7) {选择研究方法};
+    \node[stepbox,minimum width=31.6mm] (topo) at (56.1,34.7) {制定核验标准};
+    \node[stepbox,minimum width=31.6mm] (err) at (93.5,34.7) {收集研究资料};
+    \node[stepbox,minimum width=31.6mm] (dyn) at (130.8,34.7) {整理与核对资料};
+    \draw[process] (plant.east)--(topo.west);
+    \draw[process] (topo.east)--(err.west);
+    \draw[process] (err.east)--(dyn.west);
+    \draw[link] (32,39.8)--node[relation,right=1.4mm]{整理后的资料}(32,46.4);
+    \draw[link] (117.6,39.8)--node[relation,right=1.4mm]{核验标准}(117.6,46.4);
+    \ptArchGroup{0}{46.4}{64}{26.6}{\ptSecNo{3}}{资料分析}
+    \ptArchGroup{85.6}{46.4}{64}{26.6}{\ptSecNo{4}}{结果核验}
+    \node[stepbox,minimum width=58mm] (ext) at (32,58) {归纳主要特征};
+    \node[stepbox,minimum width=58mm] (obs) at (32,67.7) {比较组间差异};
+    \node[stepbox,minimum width=58mm] (law) at (117.6,58) {核对原始资料};
+    \node[stepbox,minimum width=58mm] (bound) at (117.6,67.7) {检查结论的依据};
+    \draw[process] (ext.south)--(obs.north);
+    \draw[process] (law.south)--(bound.north);
+    \draw[link] (64,61.8)--node[relation,above=1mm]{初步发现}
+      node[relation,below=1mm]{相关证据}(85.6,61.8);
+    \draw[ptNumber,line width=.82bp] (32,73)--(32,76.2)--(117.6,76.2)--(117.6,73);
+    \draw[link] (74.8,76.2)--node[relation,right=1.5mm]{核验结果}(74.8,82.8);
+    \ptArchGroup{0}{82.8}{149.6}{16.6}{\ptSecNo{5}}{讨论与结论}
+    \node[stepbox,minimum width=42mm] (cases) at (24,94.3) {回答研究问题};
+    \node[stepbox,minimum width=42mm] (compare) at (74.8,94.3) {说明适用范围};
+    \node[stepbox,minimum width=42mm] (metrics) at (125.6,94.3) {讨论研究局限};
+    \draw[process] (cases.east)--(compare.west);
+    \draw[process] (compare.east)--(metrics.west);
+  \end{tikzpicture}%
+  \endgroup}
+  \ptArchitecture

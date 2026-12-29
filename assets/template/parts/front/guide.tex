@@ -1,0 +1,50 @@
+% !TeX root = ../../绘图模板.tex
+\chapter*{快速索引}
+\label{tpl:guide}
+\addcontentsline{toc}{chapter}{快速索引}
+\begingroup
+\noindent 从第 1 章确定版式和字号。重绘旧图或处理仿真结果可直接查看\hyperref[sec:bitfig-workflow]{\textcolor{ptMain}{第\ref*{sec:bitfig-workflow}节}}。按图型查阅第 2 至 11 章，点击下方色块可查看第 12 章的配色样例。
+\par\medskip
+\noindent\begin{tikzpicture}[pt canvas]
+ \foreach \p [count=\i from 0] in {A,B,C,D,E,F,G,H,I,J}{
+   \tplUsePalette{\p}
+   \fill[C01] ({15.65*\i},0) rectangle ++(10,7);
+   \fill[C02] ({15.65*\i+10},0) rectangle ++(5,7);
+   \node[font=\ptSubTitle,text=white,minimum width=15mm] at ({15.65*\i+7.5},3.5)
+     {\hyperref[gal:\p]{\makebox[15mm][l]{\hspace{3.4mm}\textbf{\p}\rule[-1.8mm]{0pt}{6mm}}}};}
+\end{tikzpicture}\par
+\newcommand{\guideRow}[4]{%
+ \hyperref[#1]{\textcolor{ptMain}{\textbf{\ref*{#1}}}} &
+ \hyperref[#1]{\textcolor{ptMain}{#2}} & #3 & #4 & \pageref{#1}\\}
+\newcommand{\guideTheme}[1]{\begingroup
+ \if\relax\TplSeries\relax\tplUsePalette{#1}\else\tplUsePalette{\TplSeries}\fi
+ \hyperref[gal:\tplCurrent]{\textcolor{C01}{\textbf{\tplCurrent}}\enspace
+ \textcolor{C01}{\rule[-.25mm]{4mm}{3mm}}\textcolor{C02}{\rule[-.25mm]{4mm}{3mm}}}\endgroup}
+\begin{center}
+{\small\renewcommand{\arraystretch}{1.49}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}cllcr@{}}
+\toprule
+章 & 内容 & 示例与查阅重点 & 配色 & 页码\\\midrule
+\guideRow{chap:plot_template}{通用绘图规范}{色卡、尺寸、字体、图例与交付}{全部}
+\midrule
+\guideRow{ch:framework}{研究思路与总体架构图}{论文框架、研究思路、技术路线}{\guideTheme{A}}
+\guideRow{ch:process}{流程图与控制框图}{反馈、泳道、时序与状态}{\guideTheme{B}}
+\guideRow{ch:composition}{系统组成与原理示意图}{部位标注、受力、剖面、电路}{\guideTheme{C}}
+\guideRow{ch:cv}{数据曲线与时序图}{单幅、组图、区间、双轴、频谱}{\guideTheme{D}}
+\guideRow{ch:cmp}{类别比较与变量关系图}{构成、散点、拟合与残差}{\guideTheme{E}}
+\guideRow{ch:ds}{统计分布与不确定性图}{箱线、雷达、森林图与一致性}{\guideTheme{F}}
+\guideRow{ch:mx}{矩阵与热力图}{混淆矩阵、相关、聚类、时频}{\guideTheme{G}}
+\guideRow{ch:sp}{轨迹与空间场图}{相平面、等值线、曲面、地图}{\guideTheme{H}}
+\guideRow{ch:plates}{照片与组合图版}{标尺、叠加、图像与横向页}{\guideTheme{I}}
+\guideRow{ch:nw}{关系网络与研究过程图}{路径、桑基图、筛选与甘特图}{\guideTheme{J}}
+\midrule
+\guideRow{ch:gallery}{十套配色方案的综合效果对照}{固定图型与数据，逐套比较}{全部}
+\bottomrule
+\end{tabular*}}
+\end{center}
+\noindent\textbf{统一换色}\quad 在 \texttt{styles/profile.tex} 中将 \texttt{\string\TplSeries} 设为 A 至 J 的任一字母，即可统一切换十个图型章节的配色。保留空值时，各章依次展示不同方案。\par
+\medskip
+\noindent\textbf{复用说明}\quad 图表定位清单列出源文件和行号。示例数据与合成图像仅供排版演示，正式使用时请替换为自己的数据与授权素材，并核对学校要求。
+\endgroup
+\label{tpl:front-end}
+\clearpage

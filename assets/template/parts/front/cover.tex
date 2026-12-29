@@ -1,0 +1,57 @@
+% !TeX root = ../../绘图模板.tex
+% 封面、页眉和 PDF 属性共用书名。联系方式在此维护，封面不印日期。
+\newcommand{\TplBookTitle}{中文学位论文通用绘图模板}
+\newcommand{\TplBookAuthor}{魏公村的男人永不言败}
+\newcommand{\TplBookGitHub}{https://github.com/wangtz1517}
+\newcommand{\TplBookEmail}{wangtiezhen1999@163.com}
+\NewDocumentCommand{\TplGithubLink}{}{{\rmfamily\zihao{4}\href{\TplBookGitHub}{\TplBookGitHub}}}
+\NewDocumentCommand{\TplEmailLink}{}{{\rmfamily\zihao{4}\href{mailto:\TplBookEmail}{\TplBookEmail}}}
+\BITSetup{
+  info = {title = \TplBookTitle, author = \TplBookAuthor},
+  style = {head = {\TplBookTitle}},
+  cover = {date = {}},
+  TOC = {title = 目录, TOC = false},
+}
+\hypersetup{pdftitle={\TplBookTitle},pdfauthor={\TplBookAuthor},
+  pdfsubject={通用绘图规范、分类图例与十套配色对照},
+  bookmarksopen=true,bookmarksopenlevel=0,bookmarksdepth=2,
+  linktoc=all,pdfdisplaydoctitle=true}
+\setcounter{tocdepth}{1}
+
+% 十段色带分别来自方案 A 至 J 的主色和对比色，随色表同步更新。
+\newcommand{\TplCoverHeading}{%
+  \vspace*{-27mm}%
+  {\heiti\fontsize{26bp}{34bp}\selectfont
+    \hyperref[tpl:guide]{\TplBookTitle}\par}%
+  \vspace{4mm}%
+  {\songti\zihao{4}\textcolor{N02}{通用绘图规范\quad 分类图例\quad 配色对照}\par}%
+  \vspace{-1mm}%
+  \noindent\begin{tikzpicture}[x=1.32mm,y=1mm]
+    \foreach \p [count=\i from 0] in {A,B,C,D,E,F,G,H,I,J}{
+      \tplUsePalette{\p}
+      \fill[C01] (8*\i,0) rectangle ++(5,1.5);
+      \fill[C02] (8*\i+5,0) rectangle ++(2.4,1.5);}
+  \end{tikzpicture}\par}
+
+% 沿用随工程提供的 BIThesis 研究生封面及署名下划线。
+% 只替换研究生封面的三行信息，沿用原有的对齐和下划线。
+\ExplSyntaxOn
+\NewDocumentCommand \TplMakeCover {} {
+  \hypersetup{pageanchor=false}
+  \pagenumbering{gobble}
+  \group_begin:
+    \cs_set_eq:NN \tplRenderEntry \__bithesis_render_cover_entry:N
+    \cs_set_protected:Npn \__bithesis_render_cover_entry:N ##1 {
+      \clist_set:Nn ##1 {
+        {作者：} {\TplBookAuthor},
+        {{\rmfamily GitHub}：} {\TplGithubLink},
+        {邮箱：} {\TplEmailLink}
+      }
+      \tplRenderEntry ##1
+    }
+    \tl_set:Nn \l__bithesis_value_title_tl {\TplCoverHeading}
+    \MakeCover
+  \group_end:
+  \hypersetup{pageanchor=true}
+}
+\ExplSyntaxOff

@@ -1,0 +1,48 @@
+% ---------- 三组数据在两种条件下的变化 · 四个指标共用一行图例 ----------
+\newcommand{\ptSeriesLegend}[5]{%
+  \pgfmathsetmacro{\ptSeriesX}{(\ptSpan-12-5*min(24,(\ptSpan-16)/5))/2+#1*min(24,(\ptSpan-16)/5)}%
+  \ptLegendItem{\ptSeriesX}{draw=#2,#3}{#5}%
+  \ptMark{#2}{#4}{\ptSeriesX+4}{\ptLegendY}}
+\newcommand{\ptTrace}[5]{%
+  \draw[draw=#1,#2] plot[smooth,tension=.72] coordinates {#3};
+  \ptMark{#1}{#4}{2}{#5}}
+% 纵坐标为样线相对半高的示意值，每半高 13 个单位。
+\newcommand{\ptPanel}[6]{%
+  \begin{scope}[shift={({#1*\ptStride},{#2*\ptRowStep})}]
+    \ptAxes{#3}{#4}{#5}{}
+    \begin{scope}[shift={(\ptL,\ptMidY)},x=\ptXUnit mm,y={\ptHalfH/13*1mm}]
+      \clip (0,-13) rectangle (10,13);
+      \foreach \tone/\markIndex/\mshift in {ptMain/0/3,ptAux/1/0,ptAlt/2/-3}{
+        \foreach \conditionStyle/\dshift in {pt first/0.62,pt second/-0.62}{
+          \begin{scope}[shift={(0,{\mshift+\dshift})}]
+            \ifcase#6\relax
+              \ptTrace{\tone}{\conditionStyle}{(0,0)(1,1)(2,7)(3,4)(4,-1)(5,-7)(6,-5)(7,1)(8,4)(9,1)(10,0)}{\markIndex}{7}
+              \ptMark{\tone}{\markIndex}{7}{1}
+            \or
+              \ptTrace{\tone}{\conditionStyle}{(0,0)(1,-3)(2,5)(3,-2)(4,2)(5,-1)(6,0)(7,-1)(8,0)(9,0)(10,0)}{\markIndex}{5}
+              \ptMark{\tone}{\markIndex}{7}{-1}
+            \or
+              \ptTrace{\tone}{\conditionStyle}{(0,0)(1,6)(2,3)(3,-5)(4,-6)(5,1)(6,4)(7,0)(8,-3)(9,-1)(10,0)}{\markIndex}{3}
+              \ptMark{\tone}{\markIndex}{7}{0}
+            \or
+              \ptTrace{\tone}{\conditionStyle}{(0,-1)(1,-1)(2,0)(3,5)(4,5)(5,5)(6,4)(7,0)(8,-2)(9,-2)(10,-2)}{\markIndex}{0}
+              \ptMark{\tone}{\markIndex}{7}{0}
+            \fi
+          \end{scope}}}
+    \end{scope}
+  \end{scope}}
+\newcommand{\ptSixPlot}{%
+  \begin{ptGraph}{2}{30}{2}{−20}
+    \renewcommand{\ptXAxis}{时间 (s)}
+    \ptSeriesLegend{0}{ptMain}{pt first}{0}{A1}
+    \ptSeriesLegend{1}{ptMain}{pt second}{0}{A2}
+    \ptSeriesLegend{2}{ptAux}{pt first}{1}{B1}
+    \ptSeriesLegend{3}{ptAux}{pt second}{1}{B2}
+    \ptSeriesLegend{4}{ptAlt}{pt first}{2}{C1}
+    \ptSeriesLegend{5}{ptAlt}{pt second}{2}{C2}
+    \ptPanel{0}{1}{10}{相对变化量 (\%)}{(a) 指标一}{0}
+    \ptPanel{1}{1}{1}{相对变化量 (\%)}{(b) 指标二}{1}
+    \ptPanel{0}{0}{20}{相对变化量 (\%)}{(c) 指标三}{2}
+    \ptPanel{1}{0}{4}{相对变化量 (\%)}{(d) 指标四}{3}
+  \end{ptGraph}}
+  \ptSixPlot

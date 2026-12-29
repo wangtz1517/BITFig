@@ -1,0 +1,76 @@
+% !TeX root = ../../绘图模板.tex
+\input{figures/delivery/common.tex}
+\clearpage
+\section{图题与编号规范}
+总图题放在图下，表题放在表上。子图按阅读顺序用 (a)、(b) 等标识。总图题交代共同对象，子图题写明差异条件。文中通过标签引用图表，移动位置后由编译器更新编号。跨页图组示例见图\ref{ad:continued}。
+\subsection{本校要求与设置入口}
+本工程按单栏学位论文排版。用于其他学校时，先核对文档类要求的版心、图题位置、编号和中英对照方式。各项设置的入口见表\ref{tab:profile}。默认参数服务于本样册，不能代替学校发布的格式要求。
+\begin{table}[!htbp]
+\centering\caption{图形格式设置与实际取值}\label{tab:profile}
+\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lll@{}}
+\toprule
+项目 & 命令或设置位置 & 当前值\\\midrule
+图题字号 & \texttt{\string\TplCaptionPt} & \TplCaptionPt~pt\\
+轴名与子图题 & \texttt{\string\TplAxisPt}、\texttt{\string\TplSubPt} & \TplAxisPt~pt、\TplSubPt~pt\\
+刻度与图例 & \texttt{\string\TplTickPt} & \TplTickPt~pt\\
+相邻画布间距 & \texttt{\string\TplGap} & \TplGap~mm\\
+图表编号分隔符 & \texttt{\string\TplSeparator} & \texttt{\TplSeparator}\\
+图题语言 & \texttt{\textbackslash ifTplBilingual} & \ifTplBilingual 中英双语\else 中文\fi\\
+版心宽度 & 文档类与当前环境的 \texttt{\string\linewidth} & \ptSpan~mm\\
+\bottomrule
+\end{tabular*}
+\end{table}
+\subsection{双语图题}
+需要双语图题时，在主文件中启用 \texttt{styles/bilingual.tex}。图号只递增一次，插图目录收录中文题名。此选项只切换总图题，图内文字、表题和子图题另行处理。图\ref{ad:example}的图题可用作切换后的对照。
+\begin{tplfigure}{ad:example}{数据进入分析与复核环节的过程}{Data preparation, analysis and review}
+\input{figures/delivery/example.tex}%
+\end{tplfigure}
+\subsection{适配较窄的版心}
+等宽面板根据当前行宽分配。固定坐标的复杂框图需移动节点或改成上下布局。若学校文档类已经规定图表编号，移植时保留该类的设置，省略本工程的 \texttt{\string\TplApply}。
+
+\clearpage
+\section{格式适配与交付检查}\label{ch:profile}
+\subsection{彩色输出与黑白打印}
+将图\ref{ad:mono}左右两幅并排检查。深蓝与绛红在灰度下明度接近，读者仍可借助实线与虚线、圆点与方点区分数据。图中右幅为重新指定灰度的线型样张，实际打印效果需查验输出文件。
+\begin{tplfigure}{ad:mono}{线型与标记对两种方法的区分}{Line styles and markers in colour and greyscale}
+\input{figures/delivery/mono.tex}%
+\end{tplfigure}
+
+\subsection{跨页图组的编号与接续}
+一组内容较多且必须共用同一图号时，可分两页放置。图\ref{ad:continued}把六个阶段分为两行，后一行保留原图号并接续子图顺序。使用前应先核对学校是否允许续图。
+\begin{tplfigure}{ad:continued}{模拟斑块在连续六个阶段的位置变化}{Movement of a simulated patch in six consecutive stages}
+\input{figures/delivery/continued.tex}%
+\end{tplfigure}
+\clearpage
+\begin{figure}[!htbp]
+  \ContinuedFloat\centering
+  \input{figures/delivery/continued-2.tex}\par
+  \captionsetup{list=false}
+  \tplCaption{模拟斑块在连续六个阶段的位置变化（续）}{Movement of a simulated patch in six consecutive stages (continued)}
+\end{figure}
+\FloatBarrier
+\subsection{交付前的核验}
+线图优先导出嵌入字体的矢量 PDF。位图按成稿尺寸检查有效分辨率，样册采用 300~ppi 作为提示阈值。具体要求以学校规定为准。
+
+在工程目录运行 \texttt{python tools/check.py}，可以核对工程文件、编译日志、引用和图表编号。若安装了 PyMuPDF，脚本还会读取成稿页数、横向页、空白页和图片有效分辨率。自动检查覆盖机械性问题，最终仍应对照原数据审图。
+
+\begin{table}[!htbp]
+\centering\caption{成稿人工检查项目}\label{tab:ad-check}
+\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lp{117mm}@{}}
+\toprule
+检查对象 & 验收方法\\\midrule
+编号与题注 & 正文能跳转到正确图号。续图保留原号，子图字母不重置。\\
+坐标与单位 & 核对变量、单位、正方向、零点、取值范围和有效数字。\\
+统计量 & 核对分组、样本量和区间定义，按原数据复核正文引用的数值。\\
+图像与色标 & 检查标尺、裁切、朝向和配准。可比图的色标上下限一致。\\
+视读效果 & 按成稿尺寸打印，核对细线、线型、灰度、图例和最小字号。\\
+材料来源 & 核对授权、脱敏和出处，移除演示数值、占位文字与合成场景。\\
+\bottomrule
+\end{tabular*}
+\end{table}
+\subsection{保留可复核的源文件}
+每幅正式插图应保留原始数据或授权图像、处理过程、可编辑源文件和插入论文的成图。交付前将工程复制到空目录，重新编译并检查文件依赖。图表本身发生变化时，同时复核图题、正文与结论。
+\subsection{跨软件复用绘图样式}
+MATLAB、Python（Matplotlib）和 TikZ 共用配色、线宽与图幅规则。论文用图逐幅导出，图内保留坐标、单位和数据。以两行三列为例，版心宽 156~mm、列距 1.5~mm，每幅宽 51~mm。论文逐张插入六份独立 PDF，自动编排子图编号、子图题和总图题。多条曲线共用的图例另存，按需置于图组上方。示例见工程的 \texttt{backends} 目录。

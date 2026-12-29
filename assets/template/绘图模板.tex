@@ -1,0 +1,38 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8
+% 发布版在本文件所在目录执行 latexmk -jobname=中文学位论文通用绘图模板 绘图模板.tex。
+\input{styles/setup.tex}
+% 需要中英双语图题及短横线编号时，取消下一行开头的百分号。
+% \input{styles/bilingual.tex}
+\input{parts/front/cover.tex}
+\begin{document}
+\input{styles/base.tex}
+\input{styles/layout.tex}
+\input{styles/cards.tex}
+\TplMakeCover
+% 只切换页码和页眉。类的 \frontmatter 还会全局重设正文表格行距。
+\begingroup
+\pagenumbering{Roman}
+\pagestyle{BIThesis}
+\linespread{1.53}\selectfont
+\MakeTOC
+\input{parts/front/guide.tex}
+\endgroup
+\mainmatter
+\TplApply
+\input{parts/standards/general.tex}
+\input{parts/chapters/framework.tex}
+\input{parts/chapters/process.tex}
+\input{parts/chapters/composition.tex}
+% 目录每页四章，正文仍按章节自然分页。
+\addtocontents{toc}{\protect\clearpage}
+\input{parts/chapters/signals.tex}
+\input{parts/chapters/comparison.tex}
+\input{parts/chapters/statistics.tex}
+\input{parts/chapters/matrix.tex}
+\addtocontents{toc}{\protect\clearpage}
+\input{parts/chapters/space.tex}
+\input{parts/chapters/plates.tex}
+\input{parts/chapters/networks.tex}
+\input{parts/gallery/gallery.tex}
+\end{document}

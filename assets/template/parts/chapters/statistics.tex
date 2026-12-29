@@ -1,0 +1,95 @@
+% !TeX root = ../../绘图模板.tex
+\chapter{统计分布与不确定性图}
+\label{ch:ds}
+\tplChapterColor{F}
+\begingroup
+\input{figures/statistics/common.tex}
+\section{分组汇总与条件对照}
+\label{sec:pt_stats}
+图\ref{fig:pt_stats}以无量纲指标的绝对误差为例。每种方法在每组的两个条件下各取 11 个值。箱线图合并两种条件，雷达图保留条件差异。两图共用图例，颜色和标记均对应方法。
+
+\begin{tplfigure}{fig:pt_stats}{两种方法在不同组别和条件下的绝对误差}{Absolute errors by group and condition for two methods}
+\input{figures/statistics/stats.tex}%
+\end{tplfigure}
+\FloatBarrier
+每个箱体对应 22 个值。将它们排序，取前、后各 11 个值的中位数作为箱体下缘 $Q_1$ 和上缘 $Q_3$。两须延伸至 $[Q_1-1.5\,\mathrm{IQR},\,Q_3+1.5\,\mathrm{IQR}]$ 内的最小和最大观测值，其中 $\mathrm{IQR}=Q_3-Q_1$。空心标记表示离群点。
+
+\begin{table}[!htbp]
+  \centering
+  \caption{各组绝对误差的中位数}
+  \label{tab:ds_medians}
+  \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lcccccc@{}}
+    \toprule
+    & \multicolumn{3}{c}{方法一} & \multicolumn{3}{c}{方法二}\\
+    \cmidrule(lr){2-4}\cmidrule(lr){5-7}
+    组别 & 条件 1 & 条件 2 & 合并 & 条件 1 & 条件 2 & 合并\\
+    \midrule
+    A & 0.40 & 0.34 & 0.355 & 0.69 & 0.58 & 0.615\\
+    B & 0.24 & 0.29 & 0.250 & 0.46 & 0.52 & 0.475\\
+    C & 0.48 & 0.37 & 0.415 & 0.59 & 0.69 & 0.625\\
+    \bottomrule
+  \end{tabular*}
+\end{table}
+\FloatBarrier
+雷达图各轴均从 0 延伸到 1。以表\ref{tab:ds_medians}的 A 组为例，方法一在 A1 和 A2 两轴上分别取 0.40 和 0.34。箱内横线取合并样本的中位数 0.355。
+
+\clearpage
+\section{直方图、密度与累积分布}
+图\ref{ds:hist}使用同一组 20 个整数观测值。左图以 1 为组距，组界在相邻整数的中点，柱宽等于组距。右图按实际观测值绘制右连续的经验累积分布，读出不超过 5 的样本占 60\%。
+
+\begin{tplfigure}{ds:hist}{样本频数与累计比例}{Sample counts and cumulative proportions}
+\input{figures/statistics/hist.tex}%
+\end{tplfigure}
+\FloatBarrier
+图\ref{ds:density}左图对比两条理论概率密度曲线，右图将相同的密度沿纵向镜像展开，形成小提琴轮廓。两组均值均为 5，标准差分别为 1 和 1.5。两轮廓采用相同的宽度比例尺。
+
+\begin{tplfigure}{ds:density}{正态密度与小提琴轮廓}{Normal densities and violin profiles}
+\input{figures/statistics/density.tex}%
+\end{tplfigure}
+\FloatBarrier
+
+\clearpage
+\section{原始观测与组间比较}
+图\ref{ds:raw}采用每组九次观测。相同或接近的点沿横向错开，纵坐标保留原值。箱体表示第 25 至第 75 百分位数，横线为中位数。须线延伸至距箱体不超过 1.5 倍四分位距的最远观测值。
+
+\begin{tplfigure}{ds:raw}{个体分布和带原始点的箱线图}{Individual observations and box plots with raw points}
+\input{figures/statistics/raw.tex}%
+\end{tplfigure}
+\FloatBarrier
+图\ref{ds:error}的每组均有五个观测值，样本标准差均为 2。左图误差棒表示均值上下一个标准差。右图用自由度为 4 的 $t$ 分布估计均值的双侧 95\% 置信区间，半宽为 $2.776\times2/\sqrt{5}\approx2.48$。
+
+\begin{tplfigure}{ds:error}{样本标准差与均值置信区间}{Sample standard deviations and confidence intervals for means}
+\input{figures/statistics/error.tex}%
+\end{tplfigure}
+\FloatBarrier
+
+\clearpage
+\section{区间估计与事件时间}
+图\ref{ds:forest}中四项独立研究的标准误均为 0.40，故固定效应模型的逆方差权重相同。方块为单项均值差，横线为正态近似的 95\% 置信区间。菱形的左右顶点标出合并区间的两端。
+
+\begin{tplfigure}{ds:forest}{四项研究均值差及其合并估计的森林图}{Forest plot of mean differences and the pooled estimate}
+\input{figures/statistics/forest.tex}%
+\end{tplfigure}
+\FloatBarrier
+图\ref{ds:km}以十个个体为例绘制 Kaplan--Meier 曲线。每次事件发生时，曲线向下跳变。短竖线表示删失，此时生存估计值保持不变。下方的在险人数与时间刻度逐列对齐。
+
+\begin{tplfigure}{ds:km}{含删失标记及在险人数的生存曲线}{Survival curve with censor marks and numbers at risk}
+\input{figures/statistics/km.tex}%
+\end{tplfigure}
+\FloatBarrier
+
+\clearpage
+\section{配对变化与测量一致性}
+图\ref{ds:paired}将同一个体的前后测量用细线连接。八人的差值均为正，且无零差值。假定各人的差值符号独立，零假设下正负等概率，则双侧符号检验的精确 $p$ 值为 $2(1/2)^8=0.0078125$。括号标出比较对象。
+
+\begin{tplfigure}{ds:paired}{配对轨迹、检验标注与个体差值}{Paired observations, a sign test and individual changes}
+\input{figures/statistics/paired.tex}%
+\end{tplfigure}
+\FloatBarrier
+图\ref{ds:agree}另取九对测量值。左图比较两种方法的读数，右图以两者的均值为横轴，以 B 减 A 为纵轴。差值均值为 0.50，样本标准差为 1.00。假定差值近似正态，按均值上下 1.96 倍标准差估计 95\% 一致性界限。
+
+\begin{tplfigure}{ds:agree}{两种测量方法的一致性分析}{Agreement between two measurement methods}
+\input{figures/statistics/agree.tex}%
+\end{tplfigure}
+\FloatBarrier
+\endgroup

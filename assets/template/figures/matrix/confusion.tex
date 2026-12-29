@@ -1,0 +1,28 @@
+  \begin{tikzpicture}[pt canvas]
+    \foreach \p in {0,1}{
+      \begin{scope}[shift={({\p*75},0)}]
+        \begin{scope}[x=11.5mm,y=11mm]
+          \mxNames{A,B,C,D}
+          \ifnum\p=0
+            \mxRow{0}{82,8,6,4}{0}{1}
+            \mxRow{1}{5,36,6,3}{0}{1}
+            \mxRow{2}{2,3,19,1}{0}{1}
+            \mxRow{3}{1,2,1,16}{0}{1}
+          \else
+            \mxRow{0}{82,8,6,4}{0}{2}
+            \mxRow{1}{10,72,12,6}{0}{2}
+            \mxRow{2}{8,12,76,4}{0}{2}
+            \mxRow{3}{5,10,5,80}{0}{2}
+          \fi
+        \end{scope}
+        \node[rotate=90,font=\ptAxisLabel] at (-9,-22){真实类别};
+        \node[font=\ptAxisLabel] at (23,8){预测类别};
+        \ifnum\p=0
+          \mxBar{0}{-50}{46}{0}{0,25,50,75,100}
+          \node[font=\ptSubTitle] at (23,-61){(a) 样本数};
+        \else
+          \mxBar{0}{-50}{46}{0}{0,25,50,75,100}
+          \node[font=\ptSubTitle] at (23,-61){(b) 行百分比 (\%)};
+        \fi
+      \end{scope}}
+  \end{tikzpicture}

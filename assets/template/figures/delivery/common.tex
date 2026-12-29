@@ -1,0 +1,12 @@
+% 六个阶段的模拟位图编码。绘图坐标使用等距方格，不随面板宽度改变纵横比。
+\newcommand{\adSteps}[1]{%
+ \begin{tikzpicture}[pt canvas]
+ \foreach \i in {0,...,2}{
+   \pgfmathtruncatemacro{\k}{#1+\i}
+   \begin{scope}[shift={({52*\i},0)}]
+    \foreach \x in {0,...,9}{\foreach \y in {0,...,5}{
+       \pgfmathtruncatemacro{\val}{min(100,round(100*exp(-((\x-1.3*\k)^2+(\y-2.5)^2)/4)))}
+       \fill[ptMain!\val!ptIce!70] (4.9*\x,4.9*\y) rectangle ++(4.78,4.78);}}
+    \node[font=\ptSubTitle] at (24.5,-3.6) {(\ifcase\k\or a\or b\or c\or d\or e\or f\fi) 阶段 \k};
+   \end{scope}}
+ \end{tikzpicture}}

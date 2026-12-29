@@ -1,0 +1,47 @@
+% !TeX root = ../../绘图模板.tex
+\chapter{研究思路与总体架构图}\label{ch:framework}
+\tplChapterColor{A}
+\begingroup
+\input{styles/diagram.tex}
+\section{全文框架与技术路线}\label{sec:pt_showcase}
+全文框架图说明各章共同回答什么问题。图\ref{pr:framework}将三项研究任务并列，分别列出所需的分析和证据，再汇入综合讨论。图中章号仅作示例。
+
+\begin{tplfigure}{pr:framework}{研究问题、章节任务与证据的对应关系}{Research questions, tasks and evidence}
+\input{figures/framework/framework.tex}%
+\end{tplfigure}
+
+图\ref{pr:route}按执行顺序列出操作与产物，回箭头注明返工条件。
+
+\begin{tplfigure}{pr:route}{带复核环节的横向技术路线}{Research workflow with a review loop}
+\input{figures/framework/route.tex}%
+\end{tplfigure}
+\FloatBarrier
+\clearpage
+
+\section{章节研究思路与层级布局}\label{sec:pt_diagrams}
+章节研究思路图按节号组织内容，图\ref{fig:pt_arch}中的 X 代表章号。节内箭头连接操作，节间箭头注明传递的资料或结果。表\ref{tab:pt_arch}列出各要素的成稿尺寸。
+
+\begin{table}[!htbp]
+  \centering
+  \caption{研究思路图的尺寸与标注要求}
+  \label{tab:pt_arch}
+  \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lll@{}}
+  \toprule
+  元素 & 成稿尺寸 & 用法 \\
+  \midrule
+  分组外框 & 0.60~pt & 主色直角边框，宽度约为版心的 96\% \\
+  节号栏 & 宽 11~mm & 主色底、白字，节号用粗体 \\
+  标题带 & 高 6.4~mm & 浅色底，标题用微软雅黑 10.2~pt \\
+  步骤框 & 0.42~pt，高 6.2~mm & 白底、宋体 9.6~pt，同行等高 \\
+  节内箭头 & 0.65~pt & 连接步骤，方向一致 \\
+  节间箭头 & 0.82~pt & 主色实线，关系文字用宋体 9~pt \\
+  \bottomrule
+  \end{tabular*}
+\end{table}
+
+\begin{tplfigure}{fig:pt_arch}{研究思路与章节安排示意图}{Study design and chapter structure}
+\input{figures/framework/arch.tex}%
+\end{tplfigure}
+\FloatBarrier
+图中 X.3 与 X.4 分别使用整理后的资料和核验标准。若两个环节相互独立，可去掉中间的横向箭头。标题过长时可分行并加高标题带，保持步骤框内字号不变。
+\endgroup

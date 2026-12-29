@@ -1,0 +1,20 @@
+% 观测值、出现次数、累计次数。横轴均为 0 至 10，直方图频数轴为 0 至 5。
+\def\dsFreq{1/1/1,2/1/2,3/3/5,4/3/8,5/4/12,6/3/15,7/2/17,8/2/19,9/1/20}
+\begin{cpPlots}{2}{43}{3}
+ \begin{cpAxis}{0}{(a) 等组距直方图}{观测值}{频数}
+    \cpTen\cpYT{0/0,2/1,4/2,6/3,8/4,10/5}
+    \foreach \x/\n/\m in \dsFreq{
+      \filldraw[draw=ptMain,fill=ptMist,line width=.65bp]
+        ({\x-.5},0)rectangle({\x+.5},{2*\n});}
+ \end{cpAxis}
+ \begin{cpAxis}{1}{(b) 经验累积分布}{观测值}{累计比例}
+    \cpTen\cpUnit
+    \draw[pt one](0,0)--(1,0);
+    \foreach \x/\n/\m in \dsFreq{
+      \draw[pt one](\x,{(\m-\n)/2})--(\x,{\m/2})--({\x+1},{\m/2});
+      \cpDot{\x}{\m/2}{ptMain}}
+    \draw[pt two](0,6)--(5,6)--(5,0);
+    \cpDot{5}{6}{ptAlt}
+    \node[cp tick,above=1mm] at (2.6,6){60\%};
+ \end{cpAxis}
+\end{cpPlots}

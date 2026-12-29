@@ -1,0 +1,15 @@
+% 本章图形采用毫米坐标，向下为正。节点字号、线宽和标签与框图共用同一套设置。
+\tikzset{
+  nw chart/.style={pt canvas,y=-1mm,>=Stealth,
+    every node/.style={align=center,font=\ptTick,inner sep=0pt,outer sep=0pt,text=ptInk}},
+  nw box/.style={draw=ptAux,fill=white,line width=.55bp,minimum width=24mm,minimum height=8mm},
+  nw key/.style={nw box,draw=ptMain,fill=ptIce,font=\ptCtrlHead},
+  nw arc/.style={draw=ptMain,line width=.6bp,->},
+  nw tie/.style={draw=ptMain,line width=.66bp},
+  nw guide/.style={draw=ptAux,line width=.46bp,dash pattern=on 2bp off 2bp},
+  nw note/.style={font=\ptCtrlText,inner sep=.7mm,fill=white},
+  nw sub/.style={font=\ptSubTitle},
+  nw dot/.style={circle,minimum size=8mm,draw=ptMain,fill=ptIce,line width=.58bp},
+  nw highlight/.style={draw=ptAlt,fill=ptBlush},
+  nw vertex/.style={nw box,rounded corners=4mm,minimum width=29mm}
+}

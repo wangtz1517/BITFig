@@ -1,0 +1,33 @@
+  \begin{tikzpicture}[pt canvas]
+    \foreach \j in {0,1}{
+      \begin{scope}[shift={({73*\j},0)}]
+        \draw[pt axis] (-26,-24) rectangle (26,24);
+        \foreach \i in {-2,-1,0,1,2}{
+          \draw[pt axis] (10*\i,-23)--++(0,-1) node[below=1mm,font=\ptTick]{$\i$};
+          \draw[pt axis] (-25,10*\i)--++(-1,0) node[left=1mm,font=\ptTick]{$\i$};}
+        \begin{scope}
+          \clip (-26,-24) rectangle (26,24);
+          \ifnum\j=0
+            \foreach \k in {1,2,...,11}{
+              \draw[ptMain,line width=.65bp] (0,0) circle[radius={sqrt(\k)*10mm}];}
+          \else
+            \foreach \x in {-3,...,3}{\foreach \y in {-3,...,3}{
+              \ifnum\numexpr\x*\x+\y*\y\relax>0
+                \draw[ptMain,line width=.65bp,-{Stealth[length=1.15mm,width=.96mm]}]
+                  (6*\x,6*\y)--++(1.8*\x,1.8*\y);
+              \fi}}
+          \fi
+        \end{scope}
+        \ifnum\j=0
+          \foreach \k/\v in {1/0.5,3/1.5,5/2.5,8/4}{
+            \node[sp note] at (40:{10*sqrt(\k)*1mm}){\v};}
+        \else
+          \fill[ptMain] (0,0) circle[radius=.62mm];
+          \draw[ptMain,line width=.65bp,-{Stealth[length=1.15mm,width=.96mm]}] (17,27)--++(3,0)
+            node[right=1mm,font=\ptTick]{1};
+        \fi
+        \node[font=\ptAxisLabel] at (0,-32){$x$};
+        \node[font=\ptAxisLabel] at (-35,0){$y$};
+        \node[font=\ptSubTitle] at (0,-38){\ifnum\j=0 (a) 等值线\else (b) 梯度矢量\fi};
+      \end{scope}}
+  \end{tikzpicture}

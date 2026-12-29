@@ -1,0 +1,22 @@
+\begin{tikzpicture}[pt canvas,>=Stealth,font=\ptTick]
+  \draw[pr outline] (7,30)--(26,30) (38,30)--(67,30) (7,9)--(67,9)
+    (52,30)--(52,21) (52,18)--(52,9) (46,21)--(58,21) (46,18)--(58,18) (26,28) rectangle (38,32);
+  \foreach \x in {7,67}\foreach \y in {9,30}\draw[ptMain,fill=white] (\x,\y) circle (.72mm);
+  \foreach \y in {9,30}\fill[ptMain] (52,\y) circle (.6mm);
+  \node at (32,35) {$R$};
+  \node at (62,19.5) {$C$};
+  \node at (7,19.5) {$u_{\mathrm{in}}$};
+  \node at (68,19.5) {$u_{\mathrm{out}}$};
+  \draw[pr outline] (85,6)--(145,6);
+  \foreach \x in {87,90,...,144}\draw[ptAux] (\x,6)--++(-2,-2);
+  \draw[pr aux] (115,6)--(115,36);
+  \draw[pr edge] (90,31)--(115,6);
+  \draw[->,ptAlt,line width=.75bp] (115,6)--(140,31);
+  \draw (124,6) ++(-2.636,6.364) arc[start angle=45,end angle=135,radius=9mm];
+  \node at (109,20) {$i$};
+  \node at (121,20) {$r$};
+  \node at (91,35) {入射光};
+  \node at (139,35) {反射光};
+  \node[font=\ptSubTitle] at (37,-3) {(a) RC 低通电路};
+  \node[font=\ptSubTitle] at (115,-3) {(b) 反射角 $r=i$};
+\end{tikzpicture}

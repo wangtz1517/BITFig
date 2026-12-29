@@ -1,0 +1,75 @@
+% !TeX root = ../../绘图模板.tex
+\chapter{矩阵与热力图}
+\label{ch:mx}
+\tplChapterColor{G}
+\begingroup
+\input{figures/matrix/common.tex}
+热力图适合在大量组合中寻找高值集中的区域，也能帮助读者比较不同组的分布。选用哪种色标，取决于读者需要分辨数值的大小，还是相对基准的增减。
+
+\section{数值范围与颜色映射}
+非负数值可用由浅到深的单向色带表示。差值有明确的零点时，用双向色带区分正负。两端取对称范围，使相同绝对值具有可比较的视觉强度。
+
+\begin{tplfigure}{mat:scales}{单向色标与以零为中心的双向色标}{Sequential and zero-centred diverging scales}
+\input{figures/matrix/scales.tex}%
+\end{tplfigure}
+\FloatBarrier
+\subsection{带数值的热力图}
+矩阵的行与列分别对应对象和条件。颜色用于快速识别高低，格内的数字保留精确值。下图用斜线标出缺测单元，避免将缺测与实测零值混淆。
+
+\begin{tplfigure}{mat:values}{不同条件下各组的样本数}{Sample counts by group and condition}
+\input{figures/matrix/values.tex}%
+\end{tplfigure}
+\FloatBarrier
+色标范围为 0 至 100。更换样本后，矩阵数值、色标上下限和刻度应同步更新。对比多幅热力图时，同一数值在各图中应呈现相同的颜色。
+
+\clearpage
+\section{分类结果与变量关系}
+\subsection{混淆矩阵的计数和比例}
+两图使用同一组样本，行为真实类别，列为预测类别。左图显示样本数，右图将每格的样本数除以该行总数。两图的色标单位不同，分别给出刻度。
+
+\begin{tplfigure}{mat:confusion}{四类样本的混淆矩阵}{Confusion matrices for four classes}
+\input{figures/matrix/confusion.tex}%
+\end{tplfigure}
+\FloatBarrier
+\subsection{相关系数矩阵}
+相关矩阵关于主对角线对称，右图省去重复的上三角。正相关用主色，负相关用对比色，零值取色标中点。颜色越深，相关系数的绝对值越大。
+
+\begin{tplfigure}{mat:correlation}{同一相关矩阵的完整与下三角表示}{Full and lower triangular correlation matrices}
+\input{figures/matrix/correlation.tex}%
+\end{tplfigure}
+\FloatBarrier
+
+\clearpage
+\section{矩阵的行列顺序}
+\subsection{聚类热图}
+聚类树的叶节点与矩阵行一一对应。示例先按行分组，列保留原始观测顺序。树的分支仅说明分组层次，线段长度不表示数值距离。
+
+\begin{tplfigure}{mat:cluster}{按相似性排列的分组热图}{Heatmap with hierarchical row grouping}
+\input{figures/matrix/cluster.tex}%
+\end{tplfigure}
+\FloatBarrier
+\subsection{注意力权重与掩码}
+行表示查询位置，列表示来源位置。每行可用位置的权重之和为 1。左图的空白表示被屏蔽的位置，右图适用于两组序列长度不同的情形。
+
+\begin{tplfigure}{mat:attention}{不同可见范围下的注意力权重}{Masked and cross-sequence attention weights}
+\input{figures/matrix/attention.tex}%
+\end{tplfigure}
+\FloatBarrier
+
+\clearpage
+\section{连续变化与离散取值}
+\subsection{时频分布图}
+横轴为时间，纵轴为频率，颜色表示归一化强度。示例将每个时频单元绘成一个小色块。真实数据应注明分析窗长度、帧移、频率分辨率和归一化基准。
+\begin{tplfigure}{mat:spectrogram}{示例信号的时频强度分布}{Illustrative time–frequency intensity map}
+\input{figures/matrix/spectrogram.tex}%
+\end{tplfigure}
+\FloatBarrier
+
+\subsection{参数敏感性分析}
+两种方法采用相同的参数网格与评分尺度。图中用双框标出已测试组合中的最高分。未测试组合不作插值，避免把网格最优点解释成连续范围内的最优解。
+
+\begin{tplfigure}{mat:sensitivity}{两种方法的参数组合与评分}{Scores over matched parameter grids}
+\input{figures/matrix/sensitivity.tex}%
+\end{tplfigure}
+\FloatBarrier
+\endgroup

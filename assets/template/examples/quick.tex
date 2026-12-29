@@ -1,0 +1,53 @@
+% !TeX program = xelatex
+% 从工程根目录执行 latexmk -outdir=out examples/quick.tex
+% 本文件独立于样册，只演示如何复用样式和更换数据。
+\input{styles/setup.tex}
+\begin{document}
+\mainmatter
+\TplApply
+\input{styles/base.tex}
+% 将下行的 A 换为 B 至 J，可快速切换示例中的整套颜色。
+\tplUsePalette{A}
+\input{styles/layout.tex}
+\input{styles/plot-panels.tex}
+\chapter{插图复用示例}
+\section{一行两幅曲线}
+图\ref{demo:curves}展示两组示例序列，两幅图使用相同的刻度范围和线型。
+% cpAxis 将各轴映射到 0 至 10。本例的原始范围恰好为 0 至 10。
+% 更换数据时同时更新下面的刻度、单位、图例和说明。
+\begin{tplfigure}{demo:curves}{两种条件下的指标序列}{Example measurements under two conditions}
+\begin{cpPlots}{2}{36}{9}
+  \cpKey{-30}{pt one}{方法一}\cpKey{7}{pt two}{方法二}
+  \begin{cpAxis}{0}{(a) 条件一}{时间 (s)}{指标值}
+    \cpTen\cpYT{0/0,2/2,4/4,6/6,8/8,10/10}
+    \draw[pt one] plot coordinates {(0,2) (2,3) (4,6) (6,4) (8,5) (10,7)};
+    \draw[pt two] plot coordinates {(0,1) (2,2) (4,4) (6,3) (8,4) (10,6)};
+  \end{cpAxis}
+  \begin{cpAxis}{1}{(b) 条件二}{时间 (s)}{指标值}
+    \cpTen\cpYT{0/0,2/2,4/4,6/6,8/8,10/10}
+    \draw[pt one] plot coordinates {(0,3) (2,5) (4,4) (6,6) (8,7) (10,8)};
+    \draw[pt two] plot coordinates {(0,2) (2,4) (4,3) (6,3) (8,5) (10,4)};
+  \end{cpAxis}
+\end{cpPlots}
+\end{tplfigure}
+\FloatBarrier
+\section{等宽图组}
+图\ref{demo:panels}将画布分为三列。第二行保留每幅宽度，整行自动居中。
+\newcommand{\quickTile}[1]{%
+ \begin{tikzpicture}[pt canvas]
+   \fill[ptIce!45] (0,0) rectangle ({\ptSpan-.3},18);
+   \fill[ptMain] ({#1*(\ptSpan-.3)},9) circle (3);
+ \end{tikzpicture}}
+\begin{tplfigure}{demo:panels}{五个位置的示意图}{Five example positions}
+\begin{tplrow}{3}
+  \tplpanel{\quickTile{.1}}{(a) 位置一}
+  \tplpanel{\quickTile{.3}}{(b) 位置二}
+  \tplpanel{\quickTile{.5}}{(c) 位置三}
+\end{tplrow}
+\vspace{2mm}
+\begin{tplrow}{3}
+  \tplpanel{\quickTile{.7}}{(d) 位置四}
+  \tplpanel{\quickTile{.9}}{(e) 位置五}
+\end{tplrow}
+\end{tplfigure}
+\end{document}

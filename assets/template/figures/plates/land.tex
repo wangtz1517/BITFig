@@ -1,0 +1,19 @@
+\begin{tikzpicture}[pt canvas]
+ \pgfmathsetmacro{\plW}{(\ptSpan-22)/6}
+ \foreach \j in {0,...,5}{
+    \pgfmathsetmacro{\xx}{16+(\plW+1)*\j}
+    \node[font=\ptAxisLabel] at ({\xx+.5*\plW},86) {$t=\j$~s};
+    \foreach \v/\r/\sp in {56/A/1,28/B/.75,0/C/.5}{
+     \begin{scope}[shift={(\xx,\v)}]
+       \ifnum\j=0 \node[font=\ptSubTitle] at (-8,13) {条件 \r};\fi
+       \fill[ptIce!42] (0,0) rectangle (\plW,26);
+       \fill[ptIce!80] (0,0) rectangle (\plW,5);
+       \draw[ptMain,line width=.55bp] (0,5)--(\plW,5);
+       \foreach \ix in {0,...,5}{
+         \draw[ptAux,line width=.55bp] ({4+(\plW-8)*\ix/5},5)--++(0,-1.2);}
+       \pgfmathsetmacro{\px}{4+(\plW-8)*\j*\sp/5}
+       \draw[ptAlt,line width=.85bp] (\px,1.7)--(\px,5);
+       \filldraw[fill=ptMist,draw=ptMain,line width=.75bp] (\px,9) circle (3.4);
+       \draw[ptMain,line width=.75bp] (\px,9)--++({90-84*\j*\sp}:3.3);
+     \end{scope}}}
+\end{tikzpicture}

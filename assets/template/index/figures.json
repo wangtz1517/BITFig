@@ -1,0 +1,2134 @@
+{
+  "ly:short": {
+    "number": "1.1",
+    "title": "单幅图的四种占宽比例",
+    "page": 9,
+    "section": "图幅与尺寸规范",
+    "source": "parts/standards/dimensions.tex",
+    "line": 25,
+    "palette": "A",
+    "width_mm": 156,
+    "files": [
+      "figures/dimensions/short.tex"
+    ],
+    "setup": [
+      "figures/dimensions/common.tex"
+    ],
+    "resources": [
+      "figures/dimensions/common.tex",
+      "figures/dimensions/short.tex"
+    ]
+  },
+  "ly:rows": {
+    "number": "1.2",
+    "title": "相同位移过程的四帧、五帧与六帧排布",
+    "page": 10,
+    "section": "组合图版式规范",
+    "source": "parts/standards/dimensions.tex",
+    "line": 33,
+    "palette": "A",
+    "width_mm": 156,
+    "files": [
+      "figures/dimensions/rows.tex"
+    ],
+    "setup": [
+      "figures/dimensions/common.tex"
+    ],
+    "resources": [
+      "figures/dimensions/common.tex",
+      "figures/dimensions/rows.tex"
+    ]
+  },
+  "ly:grid": {
+    "number": "1.3",
+    "title": "常用等宽版式缩略图（行数与列数）",
+    "page": 10,
+    "section": "组合图版式规范",
+    "source": "parts/standards/dimensions.tex",
+    "line": 37,
+    "palette": "A",
+    "width_mm": 156,
+    "files": [
+      "figures/dimensions/grid.tex"
+    ],
+    "setup": [
+      "figures/dimensions/common.tex"
+    ],
+    "resources": [
+      "figures/dimensions/common.tex",
+      "figures/dimensions/grid.tex"
+    ]
+  },
+  "ly:mixed": {
+    "number": "1.4",
+    "title": "主图与辅图组合、跨行及末行居中示例",
+    "page": 11,
+    "section": "主次分区与跨行组合",
+    "source": "parts/standards/dimensions.tex",
+    "line": 45,
+    "palette": "A",
+    "width_mm": 156,
+    "files": [
+      "figures/dimensions/mixed.tex"
+    ],
+    "setup": [
+      "figures/dimensions/common.tex"
+    ],
+    "resources": [
+      "figures/dimensions/common.tex",
+      "figures/dimensions/mixed.tex"
+    ]
+  },
+  "ly:odd": {
+    "number": "1.5",
+    "title": "五个时刻的等宽面板与末行居中排布",
+    "page": 11,
+    "section": "奇数幅与空位处理",
+    "source": "parts/standards/dimensions.tex",
+    "line": 51,
+    "palette": "A",
+    "width_mm": 156,
+    "files": [
+      "figures/dimensions/odd.tex"
+    ],
+    "setup": [
+      "figures/dimensions/common.tex"
+    ],
+    "resources": [
+      "figures/dimensions/common.tex",
+      "figures/dimensions/odd.tex"
+    ]
+  },
+  "ly:zoom": {
+    "number": "1.6",
+    "title": "全程序列与两个特征时段的并列放大",
+    "page": 14,
+    "section": "全程与局部的坐标范围",
+    "source": "parts/standards/elements.tex",
+    "line": 90,
+    "palette": "A",
+    "width_mm": 156,
+    "files": [
+      "figures/elements/zoom.tex"
+    ],
+    "setup": [],
+    "resources": [
+      "figures/elements/zoom.tex"
+    ]
+  },
+  "ly:res": {
+    "number": "1.7",
+    "title": "观测值、模型值及逐点残差",
+    "page": 14,
+    "section": "主图与残差共用横轴",
+    "source": "parts/standards/elements.tex",
+    "line": 96,
+    "palette": "A",
+    "width_mm": 156,
+    "files": [
+      "figures/elements/res.tex"
+    ],
+    "setup": [],
+    "resources": [
+      "figures/elements/res.tex"
+    ]
+  },
+  "ad:example": {
+    "number": "1.8",
+    "title": "数据进入分析与复核环节的过程",
+    "page": 15,
+    "section": "双语图题",
+    "source": "parts/standards/delivery.tex",
+    "line": 26,
+    "palette": "A",
+    "width_mm": 156,
+    "files": [
+      "figures/delivery/example.tex"
+    ],
+    "setup": [
+      "figures/delivery/common.tex"
+    ],
+    "resources": [
+      "figures/delivery/common.tex",
+      "figures/delivery/example.tex"
+    ]
+  },
+  "ad:mono": {
+    "number": "1.9",
+    "title": "线型与标记对两种方法的区分",
+    "page": 16,
+    "section": "彩色输出与黑白打印",
+    "source": "parts/standards/delivery.tex",
+    "line": 36,
+    "palette": "A",
+    "width_mm": 156,
+    "files": [
+      "figures/delivery/mono.tex"
+    ],
+    "setup": [
+      "figures/delivery/common.tex"
+    ],
+    "resources": [
+      "figures/delivery/common.tex",
+      "figures/delivery/mono.tex"
+    ]
+  },
+  "ad:continued": {
+    "number": "1.10",
+    "title": "模拟斑块在连续六个阶段的位置变化",
+    "page": 16,
+    "section": "跨页图组的编号与接续",
+    "source": "parts/standards/delivery.tex",
+    "line": 42,
+    "palette": "A",
+    "width_mm": 156,
+    "files": [
+      "figures/delivery/continued.tex",
+      "figures/delivery/continued-2.tex"
+    ],
+    "setup": [
+      "figures/delivery/common.tex"
+    ],
+    "resources": [
+      "figures/delivery/common.tex",
+      "figures/delivery/continued-2.tex",
+      "figures/delivery/continued.tex"
+    ]
+  },
+  "pr:framework": {
+    "number": "2.1",
+    "title": "研究问题、章节任务与证据的对应关系",
+    "page": 19,
+    "section": "全文框架与技术路线",
+    "source": "parts/chapters/framework.tex",
+    "line": 9,
+    "palette": "A",
+    "width_mm": 156,
+    "files": [
+      "figures/framework/framework.tex"
+    ],
+    "setup": [
+      "styles/diagram.tex"
+    ],
+    "resources": [
+      "figures/framework/framework.tex",
+      "styles/diagram.tex"
+    ]
+  },
+  "pr:route": {
+    "number": "2.2",
+    "title": "带复核环节的横向技术路线",
+    "page": 19,
+    "section": "全文框架与技术路线",
+    "source": "parts/chapters/framework.tex",
+    "line": 15,
+    "palette": "A",
+    "width_mm": 156,
+    "files": [
+      "figures/framework/route.tex"
+    ],
+    "setup": [
+      "styles/diagram.tex"
+    ],
+    "resources": [
+      "figures/framework/route.tex",
+      "styles/diagram.tex"
+    ]
+  },
+  "fig:pt_arch": {
+    "number": "2.3",
+    "title": "研究思路与章节安排示意图",
+    "page": 20,
+    "section": "章节研究思路与层级布局",
+    "source": "parts/chapters/framework.tex",
+    "line": 42,
+    "palette": "A",
+    "width_mm": 156,
+    "files": [
+      "figures/framework/arch.tex"
+    ],
+    "setup": [
+      "styles/diagram.tex"
+    ],
+    "resources": [
+      "figures/framework/arch.tex",
+      "styles/diagram.tex"
+    ]
+  },
+  "pr:iteration": {
+    "number": "3.1",
+    "title": "含收敛判定和迭代上限的算法流程",
+    "page": 21,
+    "section": "算法流程与跨角色协作",
+    "source": "parts/chapters/process.tex",
+    "line": 9,
+    "palette": "B",
+    "width_mm": 156,
+    "files": [
+      "figures/process/iteration.tex"
+    ],
+    "setup": [
+      "styles/diagram.tex"
+    ],
+    "resources": [
+      "figures/process/iteration.tex",
+      "styles/diagram.tex"
+    ]
+  },
+  "pr:lanes": {
+    "number": "3.2",
+    "title": "资料提交、复核与归档的泳道图",
+    "page": 21,
+    "section": "算法流程与跨角色协作",
+    "source": "parts/chapters/process.tex",
+    "line": 15,
+    "palette": "B",
+    "width_mm": 156,
+    "files": [
+      "figures/process/lanes.tex"
+    ],
+    "setup": [
+      "styles/diagram.tex"
+    ],
+    "resources": [
+      "figures/process/lanes.tex",
+      "styles/diagram.tex"
+    ]
+  },
+  "pr:sequence": {
+    "number": "3.3",
+    "title": "数据请求的交互时序与处理端状态",
+    "page": 22,
+    "section": "交互时序、状态与系统结构",
+    "source": "parts/chapters/process.tex",
+    "line": 24,
+    "palette": "B",
+    "width_mm": 156,
+    "files": [
+      "figures/process/sequence.tex"
+    ],
+    "setup": [
+      "styles/diagram.tex"
+    ],
+    "resources": [
+      "figures/process/sequence.tex",
+      "styles/diagram.tex"
+    ]
+  },
+  "pr:platform": {
+    "number": "3.4",
+    "title": "软件与硬件的分层连接及接口",
+    "page": 22,
+    "section": "交互时序、状态与系统结构",
+    "source": "parts/chapters/process.tex",
+    "line": 28,
+    "palette": "B",
+    "width_mm": 156,
+    "files": [
+      "figures/process/platform.tex"
+    ],
+    "setup": [
+      "styles/diagram.tex"
+    ],
+    "resources": [
+      "figures/process/platform.tex",
+      "styles/diagram.tex"
+    ]
+  },
+  "pr:neural": {
+    "number": "3.5",
+    "title": "一维卷积网络的层次与特征尺寸",
+    "page": 22,
+    "section": "交互时序、状态与系统结构",
+    "source": "parts/chapters/process.tex",
+    "line": 32,
+    "palette": "B",
+    "width_mm": 156,
+    "files": [
+      "figures/process/neural.tex"
+    ],
+    "setup": [
+      "styles/diagram.tex"
+    ],
+    "resources": [
+      "figures/process/neural.tex",
+      "styles/diagram.tex"
+    ]
+  },
+  "fig:pt_wires": {
+    "number": "3.6",
+    "title": "信号分支、交叉与反馈回路的表示方法",
+    "page": 23,
+    "section": "信号标注与反馈回路",
+    "source": "parts/chapters/process.tex",
+    "line": 63,
+    "palette": "B",
+    "width_mm": 156,
+    "files": [
+      "figures/process/wires.tex"
+    ],
+    "setup": [
+      "styles/diagram.tex"
+    ],
+    "resources": [
+      "figures/process/wires.tex",
+      "styles/diagram.tex"
+    ]
+  },
+  "fig:pt_control": {
+    "number": "3.7",
+    "title": "带反馈的数据处理流程框图",
+    "page": 23,
+    "section": "信号标注与反馈回路",
+    "source": "parts/chapters/process.tex",
+    "line": 69,
+    "palette": "B",
+    "width_mm": 156,
+    "files": [
+      "figures/process/control.tex"
+    ],
+    "setup": [
+      "styles/diagram.tex"
+    ],
+    "resources": [
+      "figures/process/control.tex",
+      "styles/diagram.tex"
+    ]
+  },
+  "fig:pt_parts": {
+    "number": "4.1",
+    "title": "“牛来”三视图与部位标注示意图",
+    "page": 24,
+    "section": "对象视图与部位标注",
+    "source": "parts/chapters/composition.tex",
+    "line": 9,
+    "palette": "C",
+    "width_mm": 156,
+    "files": [
+      "figures/composition/parts.tex"
+    ],
+    "setup": [
+      "figures/composition/common.tex"
+    ],
+    "resources": [
+      "assets/niulai-views.png",
+      "figures/composition/common.tex",
+      "figures/composition/parts.tex",
+      "styles/callouts.tex"
+    ]
+  },
+  "pr:forces": {
+    "number": "4.2",
+    "title": "平面坐标与斜面受力分析",
+    "page": 24,
+    "section": "坐标与受力分析",
+    "source": "parts/chapters/composition.tex",
+    "line": 18,
+    "palette": "C",
+    "width_mm": 156,
+    "files": [
+      "figures/composition/forces.tex"
+    ],
+    "setup": [
+      "figures/composition/common.tex"
+    ],
+    "resources": [
+      "figures/composition/common.tex",
+      "figures/composition/forces.tex"
+    ]
+  },
+  "pr:section": {
+    "number": "4.3",
+    "title": "带通孔构件的尺寸、剖面与局部放大（单位为 mm）",
+    "page": 25,
+    "section": "尺寸、剖面与局部放大",
+    "source": "parts/chapters/composition.tex",
+    "line": 28,
+    "palette": "C",
+    "width_mm": 156,
+    "files": [
+      "figures/composition/section.tex"
+    ],
+    "setup": [
+      "figures/composition/common.tex"
+    ],
+    "resources": [
+      "figures/composition/common.tex",
+      "figures/composition/section.tex"
+    ]
+  },
+  "pr:schemes": {
+    "number": "4.4",
+    "title": "电路连接与平面镜反射的简化示意",
+    "page": 25,
+    "section": "电路与光路示意",
+    "source": "parts/chapters/composition.tex",
+    "line": 38,
+    "palette": "C",
+    "width_mm": 156,
+    "files": [
+      "figures/composition/schemes.tex"
+    ],
+    "setup": [
+      "figures/composition/common.tex"
+    ],
+    "resources": [
+      "figures/composition/common.tex",
+      "figures/composition/schemes.tex"
+    ]
+  },
+  "fig:pt_methods": {
+    "number": "5.1",
+    "title": "三种方法与参考曲线的对比",
+    "page": 26,
+    "section": "参考曲线与方法对比",
+    "source": "parts/chapters/signals.tex",
+    "line": 11,
+    "palette": "D",
+    "width_mm": 156,
+    "files": [
+      "figures/signals/methods.tex"
+    ],
+    "setup": [
+      "figures/signals/common.tex"
+    ],
+    "resources": [
+      "figures/signals/common.tex",
+      "figures/signals/methods.tex",
+      "styles/plot-panels.tex"
+    ]
+  },
+  "fig:pt_six": {
+    "number": "5.2",
+    "title": "三组数据在两种条件下的指标变化",
+    "page": 27,
+    "section": "组别、条件与多个指标",
+    "source": "parts/chapters/signals.tex",
+    "line": 40,
+    "palette": "D",
+    "width_mm": 156,
+    "files": [
+      "figures/signals/six.tex"
+    ],
+    "setup": [
+      "figures/signals/common.tex"
+    ],
+    "resources": [
+      "figures/signals/common.tex",
+      "figures/signals/six.tex",
+      "styles/plot-panels.tex"
+    ]
+  },
+  "fig:pt_single": {
+    "number": "5.3",
+    "title": "两种方法的指标值与参考值对比（单图）",
+    "page": 28,
+    "section": "单幅、单列与多列组合",
+    "source": "parts/chapters/signals.tex",
+    "line": 53,
+    "palette": "D",
+    "width_mm": 156,
+    "files": [
+      "figures/signals/single.tex"
+    ],
+    "setup": [
+      "figures/signals/common.tex"
+    ],
+    "resources": [
+      "figures/signals/common.tex",
+      "figures/signals/single.tex",
+      "styles/plot-panels.tex"
+    ]
+  },
+  "fig:pt_grid_one": {
+    "number": "5.4",
+    "title": "A 组在两种条件下的对比（单列）",
+    "page": 28,
+    "section": "单幅、单列与多列组合",
+    "source": "parts/chapters/signals.tex",
+    "line": 59,
+    "palette": "D",
+    "width_mm": 156,
+    "files": [
+      "figures/signals/grid-one.tex"
+    ],
+    "setup": [
+      "figures/signals/common.tex"
+    ],
+    "resources": [
+      "figures/signals/common.tex",
+      "figures/signals/grid-one.tex",
+      "styles/plot-panels.tex"
+    ]
+  },
+  "fig:pt_grid_two": {
+    "number": "5.5",
+    "title": "A、C 两组在两种条件下的对比（双列）",
+    "page": 29,
+    "section": "单幅、单列与多列组合",
+    "source": "parts/chapters/signals.tex",
+    "line": 75,
+    "palette": "D",
+    "width_mm": 156,
+    "files": [
+      "figures/signals/grid-two.tex"
+    ],
+    "setup": [
+      "figures/signals/common.tex"
+    ],
+    "resources": [
+      "figures/signals/common.tex",
+      "figures/signals/grid-two.tex",
+      "styles/plot-panels.tex"
+    ]
+  },
+  "fig:pt_grid_three": {
+    "number": "5.6",
+    "title": "A、B、C 三组在两种条件下的对比（三列）",
+    "page": 29,
+    "section": "单幅、单列与多列组合",
+    "source": "parts/chapters/signals.tex",
+    "line": 78,
+    "palette": "D",
+    "width_mm": 156,
+    "files": [
+      "figures/signals/grid-three.tex"
+    ],
+    "setup": [
+      "figures/signals/common.tex"
+    ],
+    "resources": [
+      "figures/signals/common.tex",
+      "figures/signals/grid-three.tex",
+      "styles/plot-panels.tex"
+    ]
+  },
+  "cv:zoom": {
+    "number": "5.7",
+    "title": "响应峰值及其局部放大",
+    "page": 30,
+    "section": "局部放大、关键点与过程分段",
+    "source": "parts/chapters/signals.tex",
+    "line": 88,
+    "palette": "D",
+    "width_mm": 156,
+    "files": [
+      "figures/signals/zoom.tex"
+    ],
+    "setup": [
+      "figures/signals/common.tex"
+    ],
+    "resources": [
+      "figures/signals/common.tex",
+      "figures/signals/zoom.tex",
+      "styles/plot-panels.tex"
+    ]
+  },
+  "cv:phase": {
+    "number": "5.8",
+    "title": "阶段切换与阈值标注",
+    "page": 30,
+    "section": "局部放大、关键点与过程分段",
+    "source": "parts/chapters/signals.tex",
+    "line": 94,
+    "palette": "D",
+    "width_mm": 156,
+    "files": [
+      "figures/signals/phase.tex"
+    ],
+    "setup": [
+      "figures/signals/common.tex"
+    ],
+    "resources": [
+      "figures/signals/common.tex",
+      "figures/signals/phase.tex",
+      "styles/plot-panels.tex"
+    ]
+  },
+  "cv:band": {
+    "number": "5.9",
+    "title": "重复观测及其逐点汇总",
+    "page": 31,
+    "section": "区间带与重复观测",
+    "source": "parts/chapters/signals.tex",
+    "line": 103,
+    "palette": "D",
+    "width_mm": 156,
+    "files": [
+      "figures/signals/band.tex"
+    ],
+    "setup": [
+      "figures/signals/common.tex"
+    ],
+    "resources": [
+      "figures/signals/band.tex",
+      "figures/signals/common.tex",
+      "styles/plot-panels.tex"
+    ]
+  },
+  "cv:interval": {
+    "number": "5.10",
+    "title": "均值置信区间与单次观测预测区间",
+    "page": 31,
+    "section": "区间带与重复观测",
+    "source": "parts/chapters/signals.tex",
+    "line": 109,
+    "palette": "D",
+    "width_mm": 156,
+    "files": [
+      "figures/signals/interval.tex"
+    ],
+    "setup": [
+      "figures/signals/common.tex"
+    ],
+    "resources": [
+      "figures/signals/common.tex",
+      "figures/signals/interval.tex",
+      "styles/plot-panels.tex"
+    ]
+  },
+  "cv:shared": {
+    "number": "5.11",
+    "title": "共享时间轴的阶跃输入与连续响应",
+    "page": 32,
+    "section": "共享横轴与双纵轴",
+    "source": "parts/chapters/signals.tex",
+    "line": 118,
+    "palette": "D",
+    "width_mm": 156,
+    "files": [
+      "figures/signals/shared.tex"
+    ],
+    "setup": [
+      "figures/signals/common.tex"
+    ],
+    "resources": [
+      "figures/signals/common.tex",
+      "figures/signals/shared.tex",
+      "styles/plot-panels.tex"
+    ]
+  },
+  "cv:dual": {
+    "number": "5.12",
+    "title": "温度与相对湿度的同步记录",
+    "page": 32,
+    "section": "共享横轴与双纵轴",
+    "source": "parts/chapters/signals.tex",
+    "line": 124,
+    "palette": "D",
+    "width_mm": 156,
+    "files": [
+      "figures/signals/dual.tex"
+    ],
+    "setup": [
+      "figures/signals/common.tex"
+    ],
+    "resources": [
+      "figures/signals/common.tex",
+      "figures/signals/dual.tex",
+      "styles/plot-panels.tex"
+    ]
+  },
+  "cv:log": {
+    "number": "5.13",
+    "title": "指数衰减与幂律关系的对数坐标表示",
+    "page": 33,
+    "section": "对数坐标与离散信号",
+    "source": "parts/chapters/signals.tex",
+    "line": 133,
+    "palette": "D",
+    "width_mm": 156,
+    "files": [
+      "figures/signals/log.tex"
+    ],
+    "setup": [
+      "figures/signals/common.tex"
+    ],
+    "resources": [
+      "figures/signals/common.tex",
+      "figures/signals/log.tex",
+      "styles/plot-panels.tex"
+    ]
+  },
+  "cv:fft": {
+    "number": "5.14",
+    "title": "离散采样序列及其单边幅值谱",
+    "page": 33,
+    "section": "对数坐标与离散信号",
+    "source": "parts/chapters/signals.tex",
+    "line": 139,
+    "palette": "D",
+    "width_mm": 156,
+    "files": [
+      "figures/signals/fft.tex"
+    ],
+    "setup": [
+      "figures/signals/common.tex"
+    ],
+    "resources": [
+      "figures/signals/common.tex",
+      "figures/signals/fft.tex",
+      "styles/plot-panels.tex"
+    ]
+  },
+  "cmp:groups": {
+    "number": "6.1",
+    "title": "各组总量与分类数量对比",
+    "page": 34,
+    "section": "总量、分组与构成",
+    "source": "parts/chapters/comparison.tex",
+    "line": 10,
+    "palette": "E",
+    "width_mm": 156,
+    "files": [
+      "figures/comparison/groups.tex"
+    ],
+    "setup": [
+      "figures/comparison/common.tex"
+    ],
+    "resources": [
+      "figures/comparison/common.tex",
+      "figures/comparison/groups.tex",
+      "styles/plot-panels.tex"
+    ]
+  },
+  "cmp:stack": {
+    "number": "6.2",
+    "title": "同一组数据的绝对量与百分比堆叠",
+    "page": 34,
+    "section": "总量、分组与构成",
+    "source": "parts/chapters/comparison.tex",
+    "line": 16,
+    "palette": "E",
+    "width_mm": 156,
+    "files": [
+      "figures/comparison/stack.tex"
+    ],
+    "setup": [
+      "figures/comparison/common.tex"
+    ],
+    "resources": [
+      "figures/comparison/common.tex",
+      "figures/comparison/stack.tex",
+      "styles/plot-panels.tex"
+    ]
+  },
+  "cmp:rank": {
+    "number": "6.3",
+    "title": "按第二期指标值排序的组间比较",
+    "page": 35,
+    "section": "排序、配对与增减",
+    "source": "parts/chapters/comparison.tex",
+    "line": 25,
+    "palette": "E",
+    "width_mm": 156,
+    "files": [
+      "figures/comparison/rank.tex"
+    ],
+    "setup": [
+      "figures/comparison/common.tex"
+    ],
+    "resources": [
+      "figures/comparison/common.tex",
+      "figures/comparison/rank.tex",
+      "styles/plot-panels.tex"
+    ]
+  },
+  "cmp:delta": {
+    "number": "6.4",
+    "title": "分组变化量与分项累计示例",
+    "page": 35,
+    "section": "排序、配对与增减",
+    "source": "parts/chapters/comparison.tex",
+    "line": 31,
+    "palette": "E",
+    "width_mm": 156,
+    "files": [
+      "figures/comparison/delta.tex"
+    ],
+    "setup": [
+      "figures/comparison/common.tex"
+    ],
+    "resources": [
+      "figures/comparison/common.tex",
+      "figures/comparison/delta.tex",
+      "styles/plot-panels.tex"
+    ]
+  },
+  "cmp:share": {
+    "number": "6.5",
+    "title": "四类样本的构成比例",
+    "page": 36,
+    "section": "比例与多变量对比",
+    "source": "parts/chapters/comparison.tex",
+    "line": 40,
+    "palette": "E",
+    "width_mm": 156,
+    "files": [
+      "figures/comparison/share.tex"
+    ],
+    "setup": [
+      "figures/comparison/common.tex"
+    ],
+    "resources": [
+      "figures/comparison/common.tex",
+      "figures/comparison/share.tex",
+      "styles/plot-panels.tex"
+    ]
+  },
+  "cmp:bubble": {
+    "number": "6.6",
+    "title": "点的位置与面积对数值的表达",
+    "page": 36,
+    "section": "比例与多变量对比",
+    "source": "parts/chapters/comparison.tex",
+    "line": 46,
+    "palette": "E",
+    "width_mm": 156,
+    "files": [
+      "figures/comparison/bubble.tex"
+    ],
+    "setup": [
+      "figures/comparison/common.tex"
+    ],
+    "resources": [
+      "figures/comparison/bubble.tex",
+      "figures/comparison/common.tex",
+      "styles/plot-panels.tex"
+    ]
+  },
+  "cmp:fit": {
+    "number": "6.7",
+    "title": "线性拟合及其残差",
+    "page": 37,
+    "section": "拟合曲线与残差",
+    "source": "parts/chapters/comparison.tex",
+    "line": 55,
+    "palette": "E",
+    "width_mm": 156,
+    "files": [
+      "figures/comparison/fit.tex"
+    ],
+    "setup": [
+      "figures/comparison/common.tex"
+    ],
+    "resources": [
+      "figures/comparison/common.tex",
+      "figures/comparison/fit.tex",
+      "styles/plot-panels.tex"
+    ]
+  },
+  "cmp:predict": {
+    "number": "6.8",
+    "title": "一致性参考线与非线性关系",
+    "page": 37,
+    "section": "拟合曲线与残差",
+    "source": "parts/chapters/comparison.tex",
+    "line": 61,
+    "palette": "E",
+    "width_mm": 156,
+    "files": [
+      "figures/comparison/predict.tex"
+    ],
+    "setup": [
+      "figures/comparison/common.tex"
+    ],
+    "resources": [
+      "figures/comparison/common.tex",
+      "figures/comparison/predict.tex",
+      "styles/plot-panels.tex"
+    ]
+  },
+  "cmp:groupscatter": {
+    "number": "6.9",
+    "title": "分组散点与降维投影示例",
+    "page": 38,
+    "section": "分组散点与多变量矩阵",
+    "source": "parts/chapters/comparison.tex",
+    "line": 70,
+    "palette": "E",
+    "width_mm": 156,
+    "files": [
+      "figures/comparison/groupscatter.tex"
+    ],
+    "setup": [
+      "figures/comparison/common.tex"
+    ],
+    "resources": [
+      "figures/comparison/common.tex",
+      "figures/comparison/groupscatter.tex",
+      "styles/plot-panels.tex"
+    ]
+  },
+  "cmp:pairs": {
+    "number": "6.10",
+    "title": "三个变量的散点矩阵",
+    "page": 38,
+    "section": "分组散点与多变量矩阵",
+    "source": "parts/chapters/comparison.tex",
+    "line": 76,
+    "palette": "E",
+    "width_mm": 156,
+    "files": [
+      "figures/comparison/pairs.tex"
+    ],
+    "setup": [
+      "figures/comparison/common.tex"
+    ],
+    "resources": [
+      "figures/comparison/common.tex",
+      "figures/comparison/pairs.tex",
+      "styles/plot-panels.tex"
+    ]
+  },
+  "fig:pt_stats": {
+    "number": "7.1",
+    "title": "两种方法在不同组别和条件下的绝对误差",
+    "page": 39,
+    "section": "分组汇总与条件对照",
+    "source": "parts/chapters/statistics.tex",
+    "line": 11,
+    "palette": "F",
+    "width_mm": 156,
+    "files": [
+      "figures/statistics/stats.tex"
+    ],
+    "setup": [
+      "figures/statistics/common.tex"
+    ],
+    "resources": [
+      "figures/statistics/common.tex",
+      "figures/statistics/stats.tex",
+      "styles/plot-panels.tex"
+    ]
+  },
+  "ds:hist": {
+    "number": "7.2",
+    "title": "样本频数与累计比例",
+    "page": 40,
+    "section": "直方图、密度与累积分布",
+    "source": "parts/chapters/statistics.tex",
+    "line": 40,
+    "palette": "F",
+    "width_mm": 156,
+    "files": [
+      "figures/statistics/hist.tex"
+    ],
+    "setup": [
+      "figures/statistics/common.tex"
+    ],
+    "resources": [
+      "figures/statistics/common.tex",
+      "figures/statistics/hist.tex",
+      "styles/plot-panels.tex"
+    ]
+  },
+  "ds:density": {
+    "number": "7.3",
+    "title": "正态密度与小提琴轮廓",
+    "page": 40,
+    "section": "直方图、密度与累积分布",
+    "source": "parts/chapters/statistics.tex",
+    "line": 46,
+    "palette": "F",
+    "width_mm": 156,
+    "files": [
+      "figures/statistics/density.tex"
+    ],
+    "setup": [
+      "figures/statistics/common.tex"
+    ],
+    "resources": [
+      "figures/statistics/common.tex",
+      "figures/statistics/density.tex",
+      "styles/plot-panels.tex"
+    ]
+  },
+  "ds:raw": {
+    "number": "7.4",
+    "title": "个体分布和带原始点的箱线图",
+    "page": 41,
+    "section": "原始观测与组间比较",
+    "source": "parts/chapters/statistics.tex",
+    "line": 55,
+    "palette": "F",
+    "width_mm": 156,
+    "files": [
+      "figures/statistics/raw.tex"
+    ],
+    "setup": [
+      "figures/statistics/common.tex"
+    ],
+    "resources": [
+      "figures/statistics/common.tex",
+      "figures/statistics/raw.tex",
+      "styles/plot-panels.tex"
+    ]
+  },
+  "ds:error": {
+    "number": "7.5",
+    "title": "样本标准差与均值置信区间",
+    "page": 41,
+    "section": "原始观测与组间比较",
+    "source": "parts/chapters/statistics.tex",
+    "line": 61,
+    "palette": "F",
+    "width_mm": 156,
+    "files": [
+      "figures/statistics/error.tex"
+    ],
+    "setup": [
+      "figures/statistics/common.tex"
+    ],
+    "resources": [
+      "figures/statistics/common.tex",
+      "figures/statistics/error.tex",
+      "styles/plot-panels.tex"
+    ]
+  },
+  "ds:forest": {
+    "number": "7.6",
+    "title": "四项研究均值差及其合并估计的森林图",
+    "page": 42,
+    "section": "区间估计与事件时间",
+    "source": "parts/chapters/statistics.tex",
+    "line": 70,
+    "palette": "F",
+    "width_mm": 156,
+    "files": [
+      "figures/statistics/forest.tex"
+    ],
+    "setup": [
+      "figures/statistics/common.tex"
+    ],
+    "resources": [
+      "figures/statistics/common.tex",
+      "figures/statistics/forest.tex",
+      "styles/plot-panels.tex"
+    ]
+  },
+  "ds:km": {
+    "number": "7.7",
+    "title": "含删失标记及在险人数的生存曲线",
+    "page": 42,
+    "section": "区间估计与事件时间",
+    "source": "parts/chapters/statistics.tex",
+    "line": 76,
+    "palette": "F",
+    "width_mm": 156,
+    "files": [
+      "figures/statistics/km.tex"
+    ],
+    "setup": [
+      "figures/statistics/common.tex"
+    ],
+    "resources": [
+      "figures/statistics/common.tex",
+      "figures/statistics/km.tex",
+      "styles/plot-panels.tex"
+    ]
+  },
+  "ds:paired": {
+    "number": "7.8",
+    "title": "配对轨迹、检验标注与个体差值",
+    "page": 43,
+    "section": "配对变化与测量一致性",
+    "source": "parts/chapters/statistics.tex",
+    "line": 85,
+    "palette": "F",
+    "width_mm": 156,
+    "files": [
+      "figures/statistics/paired.tex"
+    ],
+    "setup": [
+      "figures/statistics/common.tex"
+    ],
+    "resources": [
+      "figures/statistics/common.tex",
+      "figures/statistics/paired.tex",
+      "styles/plot-panels.tex"
+    ]
+  },
+  "ds:agree": {
+    "number": "7.9",
+    "title": "两种测量方法的一致性分析",
+    "page": 43,
+    "section": "配对变化与测量一致性",
+    "source": "parts/chapters/statistics.tex",
+    "line": 91,
+    "palette": "F",
+    "width_mm": 156,
+    "files": [
+      "figures/statistics/agree.tex"
+    ],
+    "setup": [
+      "figures/statistics/common.tex"
+    ],
+    "resources": [
+      "figures/statistics/agree.tex",
+      "figures/statistics/common.tex",
+      "styles/plot-panels.tex"
+    ]
+  },
+  "mat:scales": {
+    "number": "8.1",
+    "title": "单向色标与以零为中心的双向色标",
+    "page": 44,
+    "section": "数值范围与颜色映射",
+    "source": "parts/chapters/matrix.tex",
+    "line": 12,
+    "palette": "G",
+    "width_mm": 156,
+    "files": [
+      "figures/matrix/scales.tex"
+    ],
+    "setup": [
+      "figures/matrix/common.tex"
+    ],
+    "resources": [
+      "figures/matrix/common.tex",
+      "figures/matrix/scales.tex"
+    ]
+  },
+  "mat:values": {
+    "number": "8.2",
+    "title": "不同条件下各组的样本数",
+    "page": 44,
+    "section": "带数值的热力图",
+    "source": "parts/chapters/matrix.tex",
+    "line": 19,
+    "palette": "G",
+    "width_mm": 156,
+    "files": [
+      "figures/matrix/values.tex"
+    ],
+    "setup": [
+      "figures/matrix/common.tex"
+    ],
+    "resources": [
+      "figures/matrix/common.tex",
+      "figures/matrix/values.tex"
+    ]
+  },
+  "mat:confusion": {
+    "number": "8.3",
+    "title": "四类样本的混淆矩阵",
+    "page": 45,
+    "section": "混淆矩阵的计数和比例",
+    "source": "parts/chapters/matrix.tex",
+    "line": 30,
+    "palette": "G",
+    "width_mm": 156,
+    "files": [
+      "figures/matrix/confusion.tex"
+    ],
+    "setup": [
+      "figures/matrix/common.tex"
+    ],
+    "resources": [
+      "figures/matrix/common.tex",
+      "figures/matrix/confusion.tex"
+    ]
+  },
+  "mat:correlation": {
+    "number": "8.4",
+    "title": "同一相关矩阵的完整与下三角表示",
+    "page": 45,
+    "section": "相关系数矩阵",
+    "source": "parts/chapters/matrix.tex",
+    "line": 37,
+    "palette": "G",
+    "width_mm": 156,
+    "files": [
+      "figures/matrix/correlation.tex"
+    ],
+    "setup": [
+      "figures/matrix/common.tex"
+    ],
+    "resources": [
+      "figures/matrix/common.tex",
+      "figures/matrix/correlation.tex"
+    ]
+  },
+  "mat:cluster": {
+    "number": "8.5",
+    "title": "按相似性排列的分组热图",
+    "page": 46,
+    "section": "聚类热图",
+    "source": "parts/chapters/matrix.tex",
+    "line": 47,
+    "palette": "G",
+    "width_mm": 156,
+    "files": [
+      "figures/matrix/cluster.tex"
+    ],
+    "setup": [
+      "figures/matrix/common.tex"
+    ],
+    "resources": [
+      "figures/matrix/cluster.tex",
+      "figures/matrix/common.tex"
+    ]
+  },
+  "mat:attention": {
+    "number": "8.6",
+    "title": "不同可见范围下的注意力权重",
+    "page": 46,
+    "section": "注意力权重与掩码",
+    "source": "parts/chapters/matrix.tex",
+    "line": 54,
+    "palette": "G",
+    "width_mm": 156,
+    "files": [
+      "figures/matrix/attention.tex"
+    ],
+    "setup": [
+      "figures/matrix/common.tex"
+    ],
+    "resources": [
+      "figures/matrix/attention.tex",
+      "figures/matrix/common.tex"
+    ]
+  },
+  "mat:spectrogram": {
+    "number": "8.7",
+    "title": "示例信号的时频强度分布",
+    "page": 47,
+    "section": "时频分布图",
+    "source": "parts/chapters/matrix.tex",
+    "line": 63,
+    "palette": "G",
+    "width_mm": 156,
+    "files": [
+      "figures/matrix/spectrogram.tex"
+    ],
+    "setup": [
+      "figures/matrix/common.tex"
+    ],
+    "resources": [
+      "figures/matrix/common.tex",
+      "figures/matrix/spectrogram.tex"
+    ]
+  },
+  "mat:sensitivity": {
+    "number": "8.8",
+    "title": "两种方法的参数组合与评分",
+    "page": 47,
+    "section": "参数敏感性分析",
+    "source": "parts/chapters/matrix.tex",
+    "line": 71,
+    "palette": "G",
+    "width_mm": 156,
+    "files": [
+      "figures/matrix/sensitivity.tex"
+    ],
+    "setup": [
+      "figures/matrix/common.tex"
+    ],
+    "resources": [
+      "figures/matrix/common.tex",
+      "figures/matrix/sensitivity.tex"
+    ]
+  },
+  "space:detail": {
+    "number": "9.1",
+    "title": "平面轨迹及局部放大",
+    "page": 48,
+    "section": "平面轨迹与相图",
+    "source": "parts/chapters/space.tex",
+    "line": 12,
+    "palette": "H",
+    "width_mm": 156,
+    "files": [
+      "figures/space/detail.tex"
+    ],
+    "setup": [
+      "figures/space/common.tex"
+    ],
+    "resources": [
+      "figures/space/common.tex",
+      "figures/space/detail.tex"
+    ]
+  },
+  "space:phase": {
+    "number": "9.2",
+    "title": "两种系统的相平面轨迹",
+    "page": 48,
+    "section": "相平面上的演化方向",
+    "source": "parts/chapters/space.tex",
+    "line": 19,
+    "palette": "H",
+    "width_mm": 156,
+    "files": [
+      "figures/space/phase.tex"
+    ],
+    "setup": [
+      "figures/space/common.tex"
+    ],
+    "resources": [
+      "figures/space/common.tex",
+      "figures/space/phase.tex"
+    ]
+  },
+  "space:polar": {
+    "number": "9.3",
+    "title": "极坐标表示的幅值与方向频率",
+    "page": 49,
+    "section": "极坐标曲线与玫瑰图",
+    "source": "parts/chapters/space.tex",
+    "line": 29,
+    "palette": "H",
+    "width_mm": 156,
+    "files": [
+      "figures/space/polar.tex"
+    ],
+    "setup": [
+      "figures/space/common.tex"
+    ],
+    "resources": [
+      "figures/space/common.tex",
+      "figures/space/polar.tex"
+    ]
+  },
+  "space:gradient": {
+    "number": "9.4",
+    "title": "标量场的等值线与梯度场",
+    "page": 49,
+    "section": "等值线与梯度方向",
+    "source": "parts/chapters/space.tex",
+    "line": 36,
+    "palette": "H",
+    "width_mm": 156,
+    "files": [
+      "figures/space/gradient.tex"
+    ],
+    "setup": [
+      "figures/space/common.tex"
+    ],
+    "resources": [
+      "figures/space/common.tex",
+      "figures/space/gradient.tex"
+    ]
+  },
+  "space:surface": {
+    "number": "9.5",
+    "title": "同一函数的曲面图与俯视图",
+    "page": 50,
+    "section": "三维曲面与平面投影",
+    "source": "parts/chapters/space.tex",
+    "line": 45,
+    "palette": "H",
+    "width_mm": 156,
+    "files": [
+      "figures/space/surface.tex"
+    ],
+    "setup": [
+      "figures/space/common.tex"
+    ],
+    "resources": [
+      "figures/space/common.tex",
+      "figures/space/surface.tex"
+    ]
+  },
+  "space:helix": {
+    "number": "9.6",
+    "title": "螺旋轨迹及其两个正投影",
+    "page": 50,
+    "section": "三维轨迹与平面分量",
+    "source": "parts/chapters/space.tex",
+    "line": 52,
+    "palette": "H",
+    "width_mm": 156,
+    "files": [
+      "figures/space/helix.tex"
+    ],
+    "setup": [
+      "figures/space/common.tex"
+    ],
+    "resources": [
+      "figures/space/common.tex",
+      "figures/space/helix.tex"
+    ]
+  },
+  "space:fields": {
+    "number": "9.7",
+    "title": "不同时刻的归一化场强分布",
+    "page": 51,
+    "section": "多时刻共享色标的云图",
+    "source": "parts/chapters/space.tex",
+    "line": 62,
+    "palette": "H",
+    "width_mm": 156,
+    "files": [
+      "figures/space/fields.tex"
+    ],
+    "setup": [
+      "figures/space/common.tex"
+    ],
+    "resources": [
+      "figures/space/common.tex",
+      "figures/space/fields.tex"
+    ]
+  },
+  "space:map": {
+    "number": "9.8",
+    "title": "示例区域分区与采样点位置",
+    "page": 51,
+    "section": "区域分布、采样点与比例尺",
+    "source": "parts/chapters/space.tex",
+    "line": 69,
+    "palette": "H",
+    "width_mm": 156,
+    "files": [
+      "figures/space/map.tex"
+    ],
+    "setup": [
+      "figures/space/common.tex"
+    ],
+    "resources": [
+      "figures/space/common.tex",
+      "figures/space/map.tex"
+    ]
+  },
+  "pl:photo": {
+    "number": "10.1",
+    "title": "检测装置与蜂窝试样的多视距图版（合成素材）",
+    "page": 52,
+    "section": "设备全景与试样细节",
+    "source": "parts/chapters/plates.tex",
+    "line": 10,
+    "palette": "I",
+    "width_mm": 156,
+    "files": [
+      "figures/plates/photo.tex"
+    ],
+    "setup": [
+      "figures/plates/common.tex"
+    ],
+    "resources": [
+      "assets/lab.png",
+      "figures/plates/common.tex",
+      "figures/plates/photo.tex"
+    ]
+  },
+  "pl:roi": {
+    "number": "10.2",
+    "title": "模拟结构的取景范围与局部放大",
+    "page": 53,
+    "section": "观察区域、标尺与多通道叠加",
+    "source": "parts/chapters/plates.tex",
+    "line": 18,
+    "palette": "I",
+    "width_mm": 156,
+    "files": [
+      "figures/plates/roi.tex"
+    ],
+    "setup": [
+      "figures/plates/common.tex"
+    ],
+    "resources": [
+      "figures/plates/common.tex",
+      "figures/plates/roi.tex"
+    ]
+  },
+  "pl:ch": {
+    "number": "10.3",
+    "title": "两个模拟通道及其配准叠加",
+    "page": 53,
+    "section": "通道排列与颜色说明",
+    "source": "parts/chapters/plates.tex",
+    "line": 24,
+    "palette": "I",
+    "width_mm": 156,
+    "files": [
+      "figures/plates/ch.tex"
+    ],
+    "setup": [
+      "figures/plates/common.tex"
+    ],
+    "resources": [
+      "figures/plates/ch.tex",
+      "figures/plates/common.tex"
+    ]
+  },
+  "pl:screen": {
+    "number": "10.4",
+    "title": "三组模拟对象的原图、二值掩膜与轮廓叠加",
+    "page": 54,
+    "section": "按行列比较同一组对象",
+    "source": "parts/chapters/plates.tex",
+    "line": 34,
+    "palette": "I",
+    "width_mm": 156,
+    "files": [
+      "figures/plates/screen.tex"
+    ],
+    "setup": [
+      "figures/plates/common.tex"
+    ],
+    "resources": [
+      "figures/plates/common.tex",
+      "figures/plates/screen.tex"
+    ]
+  },
+  "pl:areas": {
+    "number": "10.5",
+    "title": "A 组的对象编号与几何面积",
+    "page": 54,
+    "section": "图像与统计量并列",
+    "source": "parts/chapters/plates.tex",
+    "line": 40,
+    "palette": "I",
+    "width_mm": 156,
+    "files": [
+      "figures/plates/areas.tex"
+    ],
+    "setup": [
+      "figures/plates/common.tex"
+    ],
+    "resources": [
+      "figures/plates/areas.tex",
+      "figures/plates/common.tex"
+    ]
+  },
+  "pl:land": {
+    "number": "10.6",
+    "title": "三种条件下的六帧位置对照（模拟序列）",
+    "page": 55,
+    "section": "横向整页的多时刻对照",
+    "source": "parts/chapters/plates.tex",
+    "line": 52,
+    "palette": "I",
+    "width_mm": 232.06,
+    "files": [
+      "figures/plates/land.tex"
+    ],
+    "setup": [
+      "figures/plates/common.tex"
+    ],
+    "resources": [
+      "figures/plates/common.tex",
+      "figures/plates/land.tex"
+    ]
+  },
+  "nw:tree": {
+    "number": "11.1",
+    "title": "资料分类树与团队协作网络",
+    "page": 56,
+    "section": "层级、协作与知识关联",
+    "source": "parts/chapters/networks.tex",
+    "line": 12,
+    "palette": "J",
+    "width_mm": 156,
+    "files": [
+      "figures/networks/tree.tex"
+    ],
+    "setup": [
+      "figures/networks/common.tex"
+    ],
+    "resources": [
+      "figures/networks/common.tex",
+      "figures/networks/tree.tex"
+    ]
+  },
+  "nw:knowledge": {
+    "number": "11.2",
+    "title": "围绕研究项目组织的知识图谱",
+    "page": 56,
+    "section": "层级、协作与知识关联",
+    "source": "parts/chapters/networks.tex",
+    "line": 18,
+    "palette": "J",
+    "width_mm": 156,
+    "files": [
+      "figures/networks/knowledge.tex"
+    ],
+    "setup": [
+      "figures/networks/common.tex"
+    ],
+    "resources": [
+      "figures/networks/common.tex",
+      "figures/networks/knowledge.tex"
+    ]
+  },
+  "nw:sem": {
+    "number": "11.3",
+    "title": "含测量误差与结构残差的路径图",
+    "page": 57,
+    "section": "变量关系与研究假设",
+    "source": "parts/chapters/networks.tex",
+    "line": 27,
+    "palette": "J",
+    "width_mm": 156,
+    "files": [
+      "figures/networks/sem.tex"
+    ],
+    "setup": [
+      "figures/networks/common.tex"
+    ],
+    "resources": [
+      "figures/networks/common.tex",
+      "figures/networks/sem.tex"
+    ]
+  },
+  "nw:causal": {
+    "number": "11.4",
+    "title": "有向无环图与负反馈回路",
+    "page": 57,
+    "section": "变量关系与研究假设",
+    "source": "parts/chapters/networks.tex",
+    "line": 35,
+    "palette": "J",
+    "width_mm": 156,
+    "files": [
+      "figures/networks/causal.tex"
+    ],
+    "setup": [
+      "figures/networks/common.tex"
+    ],
+    "resources": [
+      "figures/networks/causal.tex",
+      "figures/networks/common.tex"
+    ]
+  },
+  "nw:sankey": {
+    "number": "11.5",
+    "title": "资料按来源及处理结果分流的桑基图",
+    "page": 58,
+    "section": "数量流向与样本筛选",
+    "source": "parts/chapters/networks.tex",
+    "line": 44,
+    "palette": "J",
+    "width_mm": 156,
+    "files": [
+      "figures/networks/sankey.tex"
+    ],
+    "setup": [
+      "figures/networks/common.tex"
+    ],
+    "resources": [
+      "figures/networks/common.tex",
+      "figures/networks/sankey.tex"
+    ]
+  },
+  "nw:screen": {
+    "number": "11.6",
+    "title": "从原始记录到分析样本的筛选过程",
+    "page": 58,
+    "section": "数量流向与样本筛选",
+    "source": "parts/chapters/networks.tex",
+    "line": 50,
+    "palette": "J",
+    "width_mm": 156,
+    "files": [
+      "figures/networks/screen.tex"
+    ],
+    "setup": [
+      "figures/networks/common.tex"
+    ],
+    "resources": [
+      "figures/networks/common.tex",
+      "figures/networks/screen.tex"
+    ]
+  },
+  "nw:time": {
+    "number": "11.7",
+    "title": "研究计划中的关键时间节点",
+    "page": 59,
+    "section": "研究时间轴与任务进度",
+    "source": "parts/chapters/networks.tex",
+    "line": 59,
+    "palette": "J",
+    "width_mm": 156,
+    "files": [
+      "figures/networks/time.tex"
+    ],
+    "setup": [
+      "figures/networks/common.tex"
+    ],
+    "resources": [
+      "figures/networks/common.tex",
+      "figures/networks/time.tex"
+    ]
+  },
+  "nw:gantt": {
+    "number": "11.8",
+    "title": "任务持续时间、并行阶段与里程碑",
+    "page": 59,
+    "section": "研究时间轴与任务进度",
+    "source": "parts/chapters/networks.tex",
+    "line": 65,
+    "palette": "J",
+    "width_mm": 156,
+    "files": [
+      "figures/networks/gantt.tex"
+    ],
+    "setup": [
+      "figures/networks/common.tex"
+    ],
+    "resources": [
+      "figures/networks/common.tex",
+      "figures/networks/gantt.tex"
+    ]
+  },
+  "gal:diagrams:A": {
+    "number": "12.1",
+    "title": "方案 A 的研究框架、系统关系与图版",
+    "page": 61,
+    "section": "",
+    "source": "parts/gallery/gallery.tex",
+    "line": 47,
+    "palette": "A",
+    "width_mm": 156,
+    "files": [
+      "figures/gallery/diagrams.tex"
+    ],
+    "setup": [],
+    "resources": [
+      "assets/lab.png",
+      "figures/gallery/diagrams.tex",
+      "styles/callouts.tex"
+    ]
+  },
+  "gal:data:A": {
+    "number": "12.2",
+    "title": "方案 A 的数据比较、统计分布与空间场",
+    "page": 62,
+    "section": "",
+    "source": "parts/gallery/gallery.tex",
+    "line": 52,
+    "palette": "A",
+    "width_mm": 156,
+    "files": [
+      "figures/gallery/data.tex"
+    ],
+    "setup": [],
+    "resources": [
+      "figures/gallery/data.tex"
+    ]
+  },
+  "gal:diagrams:B": {
+    "number": "12.3",
+    "title": "方案 B 的研究框架、系统关系与图版",
+    "page": 63,
+    "section": "",
+    "source": "parts/gallery/gallery.tex",
+    "line": 58,
+    "palette": "B",
+    "width_mm": 156,
+    "files": [
+      "figures/gallery/diagrams.tex"
+    ],
+    "setup": [],
+    "resources": [
+      "assets/lab.png",
+      "figures/gallery/diagrams.tex",
+      "styles/callouts.tex"
+    ]
+  },
+  "gal:data:B": {
+    "number": "12.4",
+    "title": "方案 B 的数据比较、统计分布与空间场",
+    "page": 64,
+    "section": "",
+    "source": "parts/gallery/gallery.tex",
+    "line": 63,
+    "palette": "B",
+    "width_mm": 156,
+    "files": [
+      "figures/gallery/data.tex"
+    ],
+    "setup": [],
+    "resources": [
+      "figures/gallery/data.tex"
+    ]
+  },
+  "gal:diagrams:C": {
+    "number": "12.5",
+    "title": "方案 C 的研究框架、系统关系与图版",
+    "page": 65,
+    "section": "",
+    "source": "parts/gallery/gallery.tex",
+    "line": 69,
+    "palette": "C",
+    "width_mm": 156,
+    "files": [
+      "figures/gallery/diagrams.tex"
+    ],
+    "setup": [],
+    "resources": [
+      "assets/lab.png",
+      "figures/gallery/diagrams.tex",
+      "styles/callouts.tex"
+    ]
+  },
+  "gal:data:C": {
+    "number": "12.6",
+    "title": "方案 C 的数据比较、统计分布与空间场",
+    "page": 66,
+    "section": "",
+    "source": "parts/gallery/gallery.tex",
+    "line": 74,
+    "palette": "C",
+    "width_mm": 156,
+    "files": [
+      "figures/gallery/data.tex"
+    ],
+    "setup": [],
+    "resources": [
+      "figures/gallery/data.tex"
+    ]
+  },
+  "gal:diagrams:D": {
+    "number": "12.7",
+    "title": "方案 D 的研究框架、系统关系与图版",
+    "page": 67,
+    "section": "",
+    "source": "parts/gallery/gallery.tex",
+    "line": 80,
+    "palette": "D",
+    "width_mm": 156,
+    "files": [
+      "figures/gallery/diagrams.tex"
+    ],
+    "setup": [],
+    "resources": [
+      "assets/lab.png",
+      "figures/gallery/diagrams.tex",
+      "styles/callouts.tex"
+    ]
+  },
+  "gal:data:D": {
+    "number": "12.8",
+    "title": "方案 D 的数据比较、统计分布与空间场",
+    "page": 68,
+    "section": "",
+    "source": "parts/gallery/gallery.tex",
+    "line": 85,
+    "palette": "D",
+    "width_mm": 156,
+    "files": [
+      "figures/gallery/data.tex"
+    ],
+    "setup": [],
+    "resources": [
+      "figures/gallery/data.tex"
+    ]
+  },
+  "gal:diagrams:E": {
+    "number": "12.9",
+    "title": "方案 E 的研究框架、系统关系与图版",
+    "page": 69,
+    "section": "",
+    "source": "parts/gallery/gallery.tex",
+    "line": 91,
+    "palette": "E",
+    "width_mm": 156,
+    "files": [
+      "figures/gallery/diagrams.tex"
+    ],
+    "setup": [],
+    "resources": [
+      "assets/lab.png",
+      "figures/gallery/diagrams.tex",
+      "styles/callouts.tex"
+    ]
+  },
+  "gal:data:E": {
+    "number": "12.10",
+    "title": "方案 E 的数据比较、统计分布与空间场",
+    "page": 70,
+    "section": "",
+    "source": "parts/gallery/gallery.tex",
+    "line": 96,
+    "palette": "E",
+    "width_mm": 156,
+    "files": [
+      "figures/gallery/data.tex"
+    ],
+    "setup": [],
+    "resources": [
+      "figures/gallery/data.tex"
+    ]
+  },
+  "gal:diagrams:F": {
+    "number": "12.11",
+    "title": "方案 F 的研究框架、系统关系与图版",
+    "page": 71,
+    "section": "",
+    "source": "parts/gallery/gallery.tex",
+    "line": 102,
+    "palette": "F",
+    "width_mm": 156,
+    "files": [
+      "figures/gallery/diagrams.tex"
+    ],
+    "setup": [],
+    "resources": [
+      "assets/lab.png",
+      "figures/gallery/diagrams.tex",
+      "styles/callouts.tex"
+    ]
+  },
+  "gal:data:F": {
+    "number": "12.12",
+    "title": "方案 F 的数据比较、统计分布与空间场",
+    "page": 72,
+    "section": "",
+    "source": "parts/gallery/gallery.tex",
+    "line": 107,
+    "palette": "F",
+    "width_mm": 156,
+    "files": [
+      "figures/gallery/data.tex"
+    ],
+    "setup": [],
+    "resources": [
+      "figures/gallery/data.tex"
+    ]
+  },
+  "gal:diagrams:G": {
+    "number": "12.13",
+    "title": "方案 G 的研究框架、系统关系与图版",
+    "page": 73,
+    "section": "",
+    "source": "parts/gallery/gallery.tex",
+    "line": 113,
+    "palette": "G",
+    "width_mm": 156,
+    "files": [
+      "figures/gallery/diagrams.tex"
+    ],
+    "setup": [],
+    "resources": [
+      "assets/lab.png",
+      "figures/gallery/diagrams.tex",
+      "styles/callouts.tex"
+    ]
+  },
+  "gal:data:G": {
+    "number": "12.14",
+    "title": "方案 G 的数据比较、统计分布与空间场",
+    "page": 74,
+    "section": "",
+    "source": "parts/gallery/gallery.tex",
+    "line": 118,
+    "palette": "G",
+    "width_mm": 156,
+    "files": [
+      "figures/gallery/data.tex"
+    ],
+    "setup": [],
+    "resources": [
+      "figures/gallery/data.tex"
+    ]
+  },
+  "gal:diagrams:H": {
+    "number": "12.15",
+    "title": "方案 H 的研究框架、系统关系与图版",
+    "page": 75,
+    "section": "",
+    "source": "parts/gallery/gallery.tex",
+    "line": 124,
+    "palette": "H",
+    "width_mm": 156,
+    "files": [
+      "figures/gallery/diagrams.tex"
+    ],
+    "setup": [],
+    "resources": [
+      "assets/lab.png",
+      "figures/gallery/diagrams.tex",
+      "styles/callouts.tex"
+    ]
+  },
+  "gal:data:H": {
+    "number": "12.16",
+    "title": "方案 H 的数据比较、统计分布与空间场",
+    "page": 76,
+    "section": "",
+    "source": "parts/gallery/gallery.tex",
+    "line": 129,
+    "palette": "H",
+    "width_mm": 156,
+    "files": [
+      "figures/gallery/data.tex"
+    ],
+    "setup": [],
+    "resources": [
+      "figures/gallery/data.tex"
+    ]
+  },
+  "gal:diagrams:I": {
+    "number": "12.17",
+    "title": "方案 I 的研究框架、系统关系与图版",
+    "page": 77,
+    "section": "",
+    "source": "parts/gallery/gallery.tex",
+    "line": 135,
+    "palette": "I",
+    "width_mm": 156,
+    "files": [
+      "figures/gallery/diagrams.tex"
+    ],
+    "setup": [],
+    "resources": [
+      "assets/lab.png",
+      "figures/gallery/diagrams.tex",
+      "styles/callouts.tex"
+    ]
+  },
+  "gal:data:I": {
+    "number": "12.18",
+    "title": "方案 I 的数据比较、统计分布与空间场",
+    "page": 78,
+    "section": "",
+    "source": "parts/gallery/gallery.tex",
+    "line": 140,
+    "palette": "I",
+    "width_mm": 156,
+    "files": [
+      "figures/gallery/data.tex"
+    ],
+    "setup": [],
+    "resources": [
+      "figures/gallery/data.tex"
+    ]
+  },
+  "gal:diagrams:J": {
+    "number": "12.19",
+    "title": "方案 J 的研究框架、系统关系与图版",
+    "page": 79,
+    "section": "",
+    "source": "parts/gallery/gallery.tex",
+    "line": 146,
+    "palette": "J",
+    "width_mm": 156,
+    "files": [
+      "figures/gallery/diagrams.tex"
+    ],
+    "setup": [],
+    "resources": [
+      "assets/lab.png",
+      "figures/gallery/diagrams.tex",
+      "styles/callouts.tex"
+    ]
+  },
+  "gal:data:J": {
+    "number": "12.20",
+    "title": "方案 J 的数据比较、统计分布与空间场",
+    "page": 80,
+    "section": "",
+    "source": "parts/gallery/gallery.tex",
+    "line": 151,
+    "palette": "J",
+    "width_mm": 156,
+    "files": [
+      "figures/gallery/data.tex"
+    ],
+    "setup": [],
+    "resources": [
+      "figures/gallery/data.tex"
+    ]
+  }
+}

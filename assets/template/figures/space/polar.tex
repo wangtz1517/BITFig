@@ -1,0 +1,29 @@
+  \begin{tikzpicture}[pt canvas]
+    \foreach \j in {0,1}{
+      \begin{scope}[shift={({74*\j},0)}]
+        \ifnum\j=0
+          \fill[ptIce!65] plot[domain=0:360,samples=121,variable=\t]
+             ({(13+6*cos(2*\t-60)+3*cos(3*\t-10))*cos(\t)},
+              {(13+6*cos(2*\t-60)+3*cos(3*\t-10))*sin(\t)}) -- cycle;
+        \else
+          % 各方向频率之和为 100%，最外圈 24%。
+          \foreach \v [count=\k from 0] in {18,23,12,6,9,16,11,5}{
+            \filldraw[draw=ptMain,fill=ptMist!78,line width=.6bp]
+              (0,0)--({45*\k-20}:\v mm)
+                arc[start angle={45*\k-20},end angle={45*\k+20},radius=\v mm]--cycle;}
+        \fi
+        \foreach \r in {8,16,24}{\draw[sp guide] (0,0) circle[radius=\r mm];}
+        \foreach \a in {0,45,...,315}{
+          \draw[sp guide] (0,0)--(\a:24mm);
+          \node[font=\ptTick] at (\a:29mm){$\a^\circ$};}
+        \ifnum\j=0
+          \draw[pt one] plot[domain=0:360,samples=121,variable=\t]
+            ({(13+6*cos(2*\t-60)+3*cos(3*\t-10))*cos(\t)},
+             {(13+6*cos(2*\t-60)+3*cos(3*\t-10))*sin(\t)}) -- cycle;
+          \foreach \r/\v in {8/1,16/2,24/3}{\node[sp note] at (115:\r mm){\v};}
+        \else
+          \foreach \r in {8,16,24}{\node[sp note] at (115:\r mm){\r\%};}
+        \fi
+        \node[font=\ptSubTitle] at (0,-35){\ifnum\j=0 (a) 响应幅值\else (b) 方向频率\fi};
+      \end{scope}}
+  \end{tikzpicture}

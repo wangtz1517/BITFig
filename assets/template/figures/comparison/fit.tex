@@ -1,0 +1,16 @@
+\begin{cpPlots}{2}{43}{3}
+  \begin{cpAxis}{0}{(a) 观测点与拟合线}{自变量 $x$}{观测值 $y$}
+    \cpXY
+    \draw[pt one](0,1)--(10,9);
+    \foreach \x/\y/\e in \cpReg{\cpRing{\x}{\y}{ptAlt}}
+    \node[anchor=north west,align=left,cp tick] at (.48,9.44)
+       {$\hat y=0.8x+1$\\$R^2=0.960$};
+  \end{cpAxis}
+  \begin{cpAxis}{1}{(b) 残差分布}{自变量 $x$}{残差 $e$}
+    \cpTen\cpYT{0/−1,2.5/−0.5,5/0,7.5/0.5,10/1}
+    \draw[pt ref](0,5)--(10,5);
+    \foreach \x/\y/\e in \cpReg{
+      \draw[ptMist,line width=.7bp](\x,5)--(\x,{5+5*\e});
+      \cpDot{\x}{5+5*\e}{ptMain}}
+  \end{cpAxis}
+\end{cpPlots}

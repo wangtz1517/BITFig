@@ -1,0 +1,23 @@
+% 更换组成图时，修改 \ptPhoto 的文件名和 \ptParts 中十处 \ptCallout 的位置及名称。
+\input{styles/callouts.tex}
+\newcommand{\ptPhoto}{assets/niulai-views.png}
+% 依次为锚点 x、y，折点 x、y，水平段端点 x，文字。线端外侧要给文字留足空间。
+\newcommand{\ptParts}{%
+  \begin{tikzpicture}[pt canvas]
+    \path[use as bounding box] (0,0) rectangle (146.6,51);
+    % 底图按所给“牛来”三视图重绘，透明 PNG，1673 × 940 px。文字与引线均由 TikZ 绘制。
+    \node at (73.3,25.5) {\includegraphics[height=51mm]{\ptPhoto}};
+    % 正面图的左侧标注。左右各五行，侧视图保留完整轮廓。
+    \ptCallout{38.50}{45.50}{25}{45.5}{16.5}{牛角}
+    \ptCallout{41.25}{40.55}{25}{35.2}{16.5}{眼睛}
+    \ptCallout{43.60}{37.11}{25}{24.9}{16.5}{鼻部}
+    \ptCallout{43.32}{22.14}{25}{14.6}{16.5}{腹部}
+    \ptCallout{39.74}{4.30}{25}{4.3}{16.5}{牛蹄}
+    % 背面图的右侧标注。
+    \ptCallout{108.00}{41.83}{121.6}{45.5}{130.1}{耳朵}
+    \ptCallout{106.75}{32.23}{121.6}{35.2}{130.1}{肩部}
+    \ptCallout{102.52}{27.18}{121.6}{24.9}{130.1}{背部}
+    \ptCallout{112.12}{17.20}{121.6}{14.6}{130.1}{手部}
+    \ptCallout{100.67}{9.87}{121.6}{4.3}{130.1}{尾穗}
+  \end{tikzpicture}}
+  \ptParts

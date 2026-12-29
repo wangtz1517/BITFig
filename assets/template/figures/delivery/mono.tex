@@ -1,0 +1,24 @@
+\newcommand{\adTrace}[2]{%
+ \begin{scope}[shift={(#1,0)}]
+ \ifnum#2=0\def\colA{ptMain}\def\colB{ptAlt}\else\def\colA{black!77}\def\colB{black!83}\fi
+ \draw[pt axis] (0,0) rectangle (61,33);
+ \foreach \v in {0,1,2,3}{
+   \draw[pt axis] (0,11*\v)--++(1,0) (0,11*\v) node[font=\ptTick,left=1mm]{\v};}
+ \foreach \i in {0,2,4,6,8}{
+   \draw[pt axis] (7.625*\i,0)--++(0,1) (7.625*\i,0) node[font=\ptTick,below=1mm]{\i};}
+ \node[font=\ptAxisLabel,rotate=90] at (-7,16.5) {响应值};
+ \node[font=\ptAxisLabel] at (30.5,-7.5) {时间 (s)};
+ \draw[pt one,draw=\colA] plot[domain=0:8,samples=65,variable=\t] ({7.625*\t},{6+2.25*\t+4*sin(62*\t)});
+ \draw[pt two,draw=\colB] plot[domain=0:8,samples=65,variable=\t] ({7.625*\t},{10+1.45*\t-4*sin(62*\t)});
+ \foreach \i in {1,...,7}{
+   \fill[\colA] ({7.625*\i},{6+2.25*\i+4*sin(62*\i)}) circle (.8);
+   \draw[\colB,fill=white,line width=.8bp] ({7.625*\i-.72},{10+1.45*\i-4*sin(62*\i)-.72}) rectangle ++(1.44,1.44);}
+ \node[font=\ptSubTitle] at (27,-13) {\ifnum#2=0 (a) 彩色线型\else (b) 灰度线型\fi};
+ \end{scope}}
+\begin{tikzpicture}[pt canvas]
+ \adTrace{0}{0}\adTrace{78}{1}
+ \draw[pt one] (42,39)--(54,39);\fill[ptMain] (48,39) circle (.8);
+ \node[font=\ptTick,right=1mm] at (54,39) {方法一};
+ \draw[pt two] (76,39)--(88,39);\draw[ptAlt,fill=white,line width=.8bp] (81.28,38.28) rectangle ++(1.44,1.44);
+ \node[font=\ptTick,right=1mm] at (88,39) {方法二};
+\end{tikzpicture}

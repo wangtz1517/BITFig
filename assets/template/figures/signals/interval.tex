@@ -1,0 +1,17 @@
+% 复用线性拟合示例，n=9，x均值=5，Sxx=60，残差平方和=1.58，t(0.975,7)=2.3646。
+\def\cvHalf#1#2{2.3646*sqrt(1.58/7*((#2)+1/9+((#1)-5)^2/60))}
+\begin{cpPlots}{2}{44}{9}
+ \cpKey{-42}{pt one}{拟合线}
+ \cpSwatch{-13}{ptIce}{置信区间}\cpSwatch{16}{ptBlush}{预测区间}
+ \foreach \i/\col/\titletext in {0/ptIce/{(a) 均值的置信区间},1/ptBlush/{(b) 单次观测的预测区间}}{
+   \begin{cpAxis}{\i}{\titletext}{自变量 $x$}{观测值 $y$}
+    \cpTen\cvV
+    \begin{scope}[on background layer]
+      \fill[\col] plot[domain=1:9,samples=40] (\x,{1+.8*\x+(\cvHalf{\x}{\i})})
+         --plot[domain=9:1,samples=40] (\x,{1+.8*\x-(\cvHalf{\x}{\i})})--cycle;
+    \end{scope}
+    \draw[pt one](1,1.8)--(9,8.2);
+    \foreach \x/\y in {1/2.2,2/2.2,3/3.6,4/3.7,5/5.6,6/5.3,7/6.8,8/7,9/8.6}
+      {\cpRing{\x}{\y}{ptAlt}}
+   \end{cpAxis}}
+\end{cpPlots}

@@ -1,0 +1,55 @@
+% 各例用百分制整数编码。正值用主色，负值用对比色，颜色深浅随绝对值变化。
+% \mxTone{0}{0..100} 为单向色带，\mxTone{1}{-100..100} 为双向色带。
+\newcommand{\mxTone}[2]{%
+  \ifnum#1=0\relax
+    \colorlet{mxCell}{ptMain!#2!ptIce}%
+  \else
+    \ifnum#2<0\relax
+      \colorlet{mxCell}{ptAlt!\the\numexpr-#2\relax!white}%
+    \else
+      \colorlet{mxCell}{ptMain!#2!white}%
+    \fi
+  \fi}
+% 先线性化 sRGB，再比较两种字色的对比度。只对实际标数的格子计算。
+% 0.17913 为最浅和最深字色对比度相等时的相对亮度（约为 sqrt(0.0525)-0.05）。
+\newcommand{\mxLinear}[1]{((#1 <= 0.04045) ? #1/12.92 : ((#1+0.055)/1.055)^2.4)}
+\def\mxContrast#1,#2,#3\relax{%
+  \ifdim\fpeval{0.2126*\mxLinear{#1}+0.7152*\mxLinear{#2}+0.0722*\mxLinear{#3}}pt<0.17913pt
+    \colorlet{mxTxt}{N05}%
+  \else
+    \colorlet{mxTxt}{N01}%
+  \fi}
+% 色标参数为起点 x、y，长度，是否双向，五处刻度文本。
+\newcommand{\mxBar}[5]{%
+  \begin{scope}[shift={(#1,#2)},x={#3mm/40},y=1mm]
+    \foreach \i in {0,...,39}{
+      \pgfmathtruncatemacro{\mxV}{round((\i+.5)*2.5*(1+#4)-100*#4)}
+      \mxTone{#4}{\mxV}
+      \fill[mxCell] (\i,0) rectangle ++(1.01,3.2);}
+    \draw[line width=.35bp,black!70] (0,0) rectangle (40,3.2);
+    \foreach \v [count=\j from 0] in {#5}
+      \draw[black,line width=.45bp] (10*\j,0)--++(0,-.85)
+        node[below=.7mm,font=\ptTick]{\v};
+  \end{scope}}
+% 矩阵从左上角起，逐行填充。宽、高分别由所在 scope 的 x、y 决定。
+% 参数为行号（从 0 开始）、数据序列、色带类型、数字格式（0 空，1 原值，2 百分数，3 小数）。
+\newcommand{\mxRow}[4]{%
+  \foreach \q [count=\j from 0] in {#2}{
+    \ifnum\q=999\relax
+      \fill[pattern=north east lines,pattern color=black!35] (\j,-#1) rectangle ++(1,-1);
+    \else
+      \mxTone{#3}{\q}
+      \filldraw[fill=mxCell,draw=white,line width=.35bp] (\j,-#1) rectangle ++(1,-1);
+      \ifnum#4>0\relax
+        \convertcolorspec{named}{mxCell}{rgb}\mxRGB
+        \expandafter\mxContrast\mxRGB\relax
+        \node[font=\ptTick,text=mxTxt] at (\j+.5,-#1-.5) {%
+          \ifcase#4\or\q\or\q\%\or
+          \ifnum\q<0\relax$-$\fi
+          \pgfmathparse{abs(\q)/100}\pgfmathprintnumber[fixed,precision=2,fixed zerofill]{\pgfmathresult}\fi};
+      \fi
+    \fi}}
+\newcommand{\mxNames}[1]{%
+  \foreach \name [count=\k from 0] in {#1}{
+    \node[font=\ptTick,above=1mm] at (\k+.5,0){\name};
+    \node[font=\ptTick,left=1mm] at (0,-\k-.5){\name};}}

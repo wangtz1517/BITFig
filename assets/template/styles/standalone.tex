@@ -1,0 +1,14 @@
+% 独立插图使用 XeLaTeX，图题和编号留给论文。每个 bitfigpanel 对应一页。
+% 上下各预留 1.5 bp，避免坐标轴端点或字形贴边，左右保持原版心宽度。
+\documentclass[multi=bitfigpanel,border={0pt 1.5bp 0pt 1.5bp}]{standalone}
+\usepackage[UTF8,scheme=plain]{ctex}
+\usepackage{amsmath,amssymb,graphicx,caption,tikz}
+\IfFontExistsTF{Times New Roman}{\setmainfont{Times New Roman}}{\setmainfont{TeX Gyre Termes}}
+\input{styles/libraries.tex}
+\input{styles/profile.tex}
+\input{styles/base.tex}
+\input{styles/layout.tex}
+\newenvironment{bitfigpanel}[2]{%
+  \begin{minipage}{#1mm}\centering
+  \tplUsePalette{#2}\ignorespaces
+}{\par\end{minipage}}

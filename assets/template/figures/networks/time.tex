@@ -1,0 +1,13 @@
+\begin{tikzpicture}[nw chart]
+  \draw[nw arc,line width=.9bp] (1,29)--(148,29);
+  \foreach \month in {0,...,8}{
+    \draw[ptMain] ({6+\month*17},27.6)--++(0,2.8);}
+  \foreach \month/\sign/\event in {0/-1/研究启动,1/1/方案确定,3/-1/采集结束,4/1/清洗完成,6/-1/分析完成,7/1/复核结束,8/-1/报告提交}{
+    \pgfmathsetmacro{\nwX}{6+\month*17}
+    \draw[nw tie] (\nwX,29)--++(0,{14*\sign});
+    \node[font=\ptCtrlHead,text=ptMain] at (\nwX,{29+18*\sign}) {\event};
+    \node at (\nwX,{29+24*\sign}) {$t=\month$};
+    \draw[ptMain,fill=white,line width=.8bp] (\nwX,29) circle (1.65mm);
+    \fill[ptMain] (\nwX,29) circle (.78mm);}
+  \node[anchor=west] at (1,59) {$t$ 为自启动以来经过的月数。};
+\end{tikzpicture}

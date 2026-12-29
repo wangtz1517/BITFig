@@ -1,0 +1,8 @@
+# Run latexmk in this folder to typeset the standalone template with XeLaTeX.
+$pdf_mode = 5;
+$xelatex = 'xelatex -synctex=1 %O %S';
+unless (grep { /^--?(?:outdir|output-directory|out2dir|auxdir|aux-directory)(?:=|$)/ } @ARGV) {
+    $out_dir = 'out';
+    $out2_dir = '.';
+    @out2_exts = ('pdf');
+}

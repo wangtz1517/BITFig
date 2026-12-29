@@ -1,0 +1,19 @@
+\begin{tikzpicture}[pt canvas,cp tick/.style={font=\ptTick}]
+  \def\cpTriples{1/2/8,2/4/7,3/3.5/6,3.5/5/4.8,4/4/5,4.2/6/7,5/5/3,6/6/3.5,6.7/7/5.5,7/6.5/4.3,8/9/3,9/8/1.5}
+  \foreach \r in {1,2,3}{
+    \foreach \c in {1,2,3}{
+      \begin{scope}[shift={({36*(\c-1)},{28*(3-\r)})},x=3mm,y=2.3mm]
+        \ifnum\r=\c
+          \fill[ptIce](0,0)rectangle (10,10);
+          \node[font=\ptAxisLabel] at (5,5) {$x_{\r}$};
+        \else
+          \foreach \u/\v/\w in \cpTriples{
+            \edef\cpA{\ifcase\c\or\u\or\v\or\w\fi}
+            \edef\cpB{\ifcase\r\or\u\or\v\or\w\fi}
+            \fill[ptMain](\cpA,\cpB) circle (.51mm);}
+        \fi
+        \draw[pt axis] (0,0) rectangle (10,10);
+        \ifnum\r=3 \cpXT{0/0,5/5,10/10}\fi
+        \ifnum\c=1 \cpYT{0/0,5/5,10/10}\fi
+      \end{scope}}}
+\end{tikzpicture}

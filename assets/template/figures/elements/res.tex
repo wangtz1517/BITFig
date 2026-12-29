@@ -1,0 +1,24 @@
+\begin{tikzpicture}[pt canvas]
+\pgfmathsetmacro{\bw}{(\ptSpan-17)/10}
+\begin{scope}[shift={(13,0)},x=\bw mm,y=1mm]
+  \draw[pt axis] (0,0) rectangle (10,13) (0,17) rectangle (10,40);
+  \foreach \xx in {0,2,...,10}{
+   \draw[pt axis] (\xx,17)--++(0,1.05) (\xx,0)--++(0,1.05);
+   \node[font=\ptTick,below=1mm] at (\xx,0){\xx};}
+  \foreach \yy/\txt in {0/-1,6.5/0,13/1,17/0,28.5/5,40/10}{
+    \draw[pt axis] (0,\yy)--++(1.05mm,0);
+    \node[font=\ptTick,left=.9mm] at (0,\yy){\pgfmathprintnumber{\txt}};}
+  \node[font=\ptAxisLabel,rotate=90] at (-9.5mm,28.5) {指标值};
+  \node[font=\ptAxisLabel,rotate=90] at (-9.5mm,6.5) {残差};
+  \node[font=\ptAxisLabel] at (5,-7.2) {时间 (s)};
+  \draw[pt ref] (0,6.5)--(10,6.5);
+  \draw[pt one] (0,19.3)--(10,37.7);
+  \foreach \xx/\rr in {1/.4,2/-.5,3/.2,4/-.2,5/.6,6/-.4,7/.3,8/-.3,9/.5}{
+   \draw[ptAlt,line width=.7bp] (\xx,6.5)--++(0,{6.5*\rr});
+   \fill[ptAlt] (\xx,{6.5+6.5*\rr}) circle (.65mm);
+   \draw[ptAlt,fill=white,line width=.85bp] (\xx,{19.3+2.3*(.8*\xx+\rr)}) circle (.85mm);}
+  \draw[pt one] (2.9,44)--(3.7,44) node[right=1mm,font=\ptTick]{模型值};
+  \draw[ptAlt,fill=white,line width=.85bp] (4.95,44) circle (.85mm) node[right=2mm,font=\ptTick,text=ptInk]{观测值};
+  \fill[ptAlt] (6.25,44) circle (.65mm) node[right=2mm,font=\ptTick,text=ptInk]{残差};
+\end{scope}
+\end{tikzpicture}

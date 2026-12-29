@@ -1,0 +1,26 @@
+\begin{tikzpicture}[pr chart]
+  \foreach \x/\who in {10/客户端,37/处理端,64/存储端}{
+    \node[pr lead,minimum width=19mm] at (\x,4) {\who};
+    \draw[pr aux] (\x,8)--(\x,51);}
+  \foreach \x/\y/\len in {10/13/32,37/14/30,64/23/11}
+    \draw[ptAux,fill=ptIce] ({\x-1.1},\y) rectangle ++(2.2,\len);
+  \draw[pr wire] (11.1,15)--node[above=1mm]{发起请求}(35.9,15);
+  \draw[pr wire] (38.1,24)--node[above=1mm]{读取数据}(62.9,24);
+  \draw[pr wire,dashed] (62.9,33)--node[above=1mm]{返回数据}(38.1,33);
+  \draw[pr wire,dashed] (35.9,43)--node[above=1mm]{返回结果}(11.1,43);
+  \begin{scope}[shift={(79,0)}]
+    \tikzset{pr state/.style={pr box,minimum width=20mm,rounded corners=3.9mm}}
+    \fill[ptInk] (3,9) circle (1.05mm);
+    \node[pr state] (s1) at (19,9) {空闲};
+    \node[pr state] (s2) at (57,9) {读取};
+    \node[pr state] (s3) at (57,40) {处理};
+    \node[pr state] (s4) at (19,40) {返回};
+    \draw[pr wire] (3,9)--(s1);
+    \draw[pr wire] (s1)--node[above=1.2mm]{请求}(s2);
+    \draw[pr wire] (s2)--node[left=1mm]{数据就绪}(s3);
+    \draw[pr wire] (s3)--node[below=1.2mm]{完成}(s4);
+    \draw[pr wire] (s4)--node[right=1mm]{已送达}(s1);
+  \end{scope}
+  \node[font=\ptSubTitle] at (37,56) {(a) 消息时序};
+  \node[font=\ptSubTitle] at (113,56) {(b) 状态转换};
+\end{tikzpicture}

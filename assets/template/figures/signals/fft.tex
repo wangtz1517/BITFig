@@ -1,0 +1,16 @@
+\begin{cpPlots}{2}{46}{4}
+ \begin{cpAxis}{0}{(a) 时域采样序列}{时间 (s)}{幅值}
+   \cpXT{0/0,2/0.2,4/0.4,6/0.6,8/0.8,10/1}
+   \cpYT{0/−1.5,3.333/−0.5,5/0,6.667/0.5,10/1.5}
+   \draw[pt axis](0,5)--(10,5);
+   \draw[ptAux,line width=.8bp] plot[domain=0:9.5,samples=20]
+      (\x,{5+(sin(72*\x)+.5*sin(180*\x))*10/3});
+   \foreach \x in {0,.5,...,9.5} {\cpDot{\x}{5+(sin(72*\x)+.5*sin(180*\x))*10/3}{ptMain}}
+ \end{cpAxis}
+ \begin{cpAxis}{1}{(b) 单边幅值谱}{频率 (Hz)}{幅值}
+   \cpTen\cpYT{0/0,2/0.25,4/0.50,6/0.75,8/1.00,10/1.25}
+   \foreach \x/\y/\v in {2/8/1.0,5/4/0.5}{
+     \draw[pt one](\x,0)--(\x,\y) node[above=1.5mm,cp tick]{\v};
+     {\cpDot{\x}{\y}{ptMain}}}
+ \end{cpAxis}
+\end{cpPlots}

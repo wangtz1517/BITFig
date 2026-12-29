@@ -1,0 +1,30 @@
+\newcommand{\spPath}{%
+  \draw[pt one] (3,5) .. controls (12,22) and (21,27) .. (32,20)
+    .. controls (42,13) and (52,5) .. (63,16) .. controls (68,21) and (71,24) .. (77,25);
+  \draw[pt two] (3,5) .. controls (12,23) and (21,28) .. (32,21)
+    .. controls (42,14) and (51,3) .. (63,14) .. controls (68,19) and (71,24) .. (77,25);}
+  \begin{tikzpicture}[pt canvas]
+    \draw[pt one] (41,36)--++(10,0) node[right=1.6mm,font=\ptTick]{基准};
+    \draw[pt two] (69,36)--++(10,0) node[right=1.6mm,font=\ptTick]{观测};
+    \spPath
+    \draw[pt axis] (0,0) rectangle (80,30);
+    \foreach \x in {0,20,...,80}{\draw[pt axis] (\x,1)--(\x,0) node[below=1mm,font=\ptTick]{\x};}
+    \foreach \y in {0,10,20,30}{\draw[pt axis] (1,\y)--(0,\y) node[left=1mm,font=\ptTick]{\y};}
+    \node[font=\ptAxisLabel] at (40,-8){$x$ (m)};
+    \node[font=\ptAxisLabel,rotate=90] at (-8,15){$y$ (m)};
+    \draw[black,dashed,line width=.55bp] (54,8) rectangle (68,18);
+    \draw[black!55,line width=.4bp] (68,8)--(92,0) (68,18)--(92,30);
+    \begin{scope}[shift={(92,0)}]
+      \clip (0,0) rectangle (42,30);
+      \begin{scope}[x=3mm,y=3mm,shift={(-54,-8)}]\spPath\end{scope}
+    \end{scope}
+    \draw[pt axis] (92,0) rectangle (134,30);
+    \foreach \x in {54,61,68}{\draw[pt axis] ({92+3*(\x-54)},1)--++(0,-1)
+      node[below=1.5mm,font=\ptTick]{\x};}
+    \foreach \y in {8,13,18}{\draw[pt axis] (133,{3*(\y-8)})--++(1,0)
+      node[right=1.6mm,font=\ptTick]{\y};}
+    \node[font=\ptAxisLabel] at (113,-8){$x$ (m)};
+    \node[font=\ptAxisLabel,rotate=90] at (143,15){$y$ (m)};
+    \node[font=\ptSubTitle] at (40,-14){(a) 全程轨迹};
+    \node[font=\ptSubTitle] at (113,-14){(b) 局部放大};
+  \end{tikzpicture}

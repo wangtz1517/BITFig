@@ -1,0 +1,29 @@
+% 图组的行容器。列数决定每幅图的画布宽度，一行中少放几幅时整体居中。
+% \begin{tplrow}{3}\tplpanel{图 A}{(a) 甲}\tplpanel{图 B}{(b) 乙}\end{tplrow}
+% 画布内可直接使用 \linewidth。请在 figure 或 tplfigure 内调用。
+\newlength{\tplCell}
+\newcount\tplUsed
+\newenvironment{tplrow}[1]{%
+  \par\begingroup\centering\def\tplCols{#1}\tplUsed=0\relax
+  \setlength{\tplCell}{\dimexpr(\linewidth+\TplGap mm)/#1-\TplGap mm-0.01pt\relax}%
+  \noindent\ignorespaces
+}{\par\endgroup\ignorespacesafterend}
+\newcommand{\tplpanel}[2]{%
+  \unskip\ifnum\tplUsed>0\hspace{\TplGap mm}\fi
+  \advance\tplUsed by 1\relax
+  \ifnum\tplUsed>\tplCols\relax
+    \PackageError{tplrow}{Too many panels in one row}{Start another tplrow.}\fi
+  \begin{minipage}[t]{\tplCell}\vspace{0pt}\centering
+    #1\par
+    \if\relax\detokenize{#2}\relax\else
+       \vspace{.8mm}{\ptSubTitle #2\par}\fi
+  \end{minipage}\ignorespaces}
+% 将外部图片等比例放到当前分配的单元格内。
+\newcommand{\tplimage}[2]{\tplpanel{\includegraphics[width=\linewidth]{#1}}{#2}}
+% 固定设计尺寸图形的宽度检查。在新学校版心中发生溢出时给出提示。
+\newsavebox{\tplProofBox}
+\newcommand{\tplFitCheck}[1]{%
+  \sbox{\tplProofBox}{#1}%
+  \ifdim\wd\tplProofBox>\dimexpr\linewidth+.4pt\relax
+    \PackageWarning{tpl}{Panel exceeds linewidth on input line \the\inputlineno}%
+  \fi\usebox{\tplProofBox}}

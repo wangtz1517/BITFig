@@ -1,0 +1,17 @@
+\documentclass[type=doctor,twoside=false]{bithesis}
+\BITSetup{
+  info = {title = 绘图模板},
+  style = {pageVerticalAlign = top, head = {学位论文绘图模板}},
+  misc = {hideLinks = true, tabularRowSeparation = 1.6},
+}
+\IfFontExistsTF{Times New Roman}{}{\BITSetup{style={betterTimesNewRoman=true}}}
+\usepackage{placeins}
+\hypersetup{pdftitle={绘图模板},pdfsubject={通用绘图规范、分类图例与十套配色对照}}
+
+\input{styles/libraries.tex}
+\usepackage{pdflscape}
+\input{styles/profile.tex}
+\newenvironment{tplfigure}[3]{%
+  \begin{figure}[!htbp]\centering
+  \def\tplDoCap{\tplCaption{#2}{#3}\label{#1}}\ignorespaces
+}{\par\tplDoCap\end{figure}}

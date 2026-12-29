@@ -1,0 +1,15 @@
+\begin{cpPlots}{1}{60}{3}
+ \def\cpY{2.8}
+ \begin{cpAxis}{0}{}{时间 (s)}{输出值}
+   \cpTen\cvV
+   \draw[pt one](0,1.5)--(2.5,1.5) -- plot[domain=2.5:7,samples=65] (\x,{7-5.5*exp(-2.2*(\x-2.5))})
+      -- plot[domain=7:10,samples=46](\x,{1.5+5.5*exp(-1.9*(\x-7))});
+ \end{cpAxis}
+ \begin{scope}[yshift=32mm]
+   \begin{cpAxis}{0}{}{}{输入值}
+     \cvV
+     \foreach \x in {0,2,...,10} \draw[pt axis](\x,0)--++(0,3bp);
+     \draw[pt two](0,1.5)--(2.5,1.5)--(2.5,7)--(7,7)--(7,1.5)--(10,1.5);
+   \end{cpAxis}
+ \end{scope}
+\end{cpPlots}

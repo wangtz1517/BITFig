@@ -1,0 +1,19 @@
+\begin{tikzpicture}[pr chart]
+  \foreach \y/\who in {0/提交者,18/复核者,36/资料库}{
+    \fill[ptIce] (0,\y) rectangle (20,{\y+18});
+    \node[font=\ptCtrlHead] at (10,{\y+9}) {\who};}
+  \draw[draw=ptMain,line width=.6bp] (0,0) rectangle (148,54) (20,0)--(20,54);
+  \draw[pr aux] (0,18)--(148,18) (0,36)--(148,36);
+  \node[pr box,minimum width=25mm] (create) at (37,9) {准备资料};
+  \node[pr box,minimum width=25mm] (send) at (71,9) {提交记录};
+  \node[pr box,minimum width=25mm] (edit) at (119,9) {补充资料};
+  \node[pr box,minimum width=25mm] (read) at (71,27) {核对字段};
+  \node[diamond,aspect=2.5,draw=ptMain,fill=ptIce,minimum width=33mm] (review) at (119,27) {完整？};
+  \node[pr box,minimum width=25mm] (record) at (119,45) {归档};
+  \draw[pr wire] (create)--(send);
+  \draw[pr wire] (send)--(read);
+  \draw[pr wire] (read)--(review);
+  \draw[pr wire] (review)--node[right=1mm,fill=white,inner sep=.5mm]{否}(edit);
+  \draw[pr wire] (edit)--(send);
+  \draw[pr wire] (review)--node[right=1mm,fill=white,inner sep=.5mm]{是}(record);
+\end{tikzpicture}

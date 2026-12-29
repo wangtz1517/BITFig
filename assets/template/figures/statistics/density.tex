@@ -1,0 +1,18 @@
+% 正态密度。纵轴仅显示 [0,10] 对应范围。小提琴图半宽为 4.5 倍密度。
+\def\dsPDF#1#2{.398942/(#2)*exp(-.5*(((#1)-5)/(#2))^2)}
+\begin{cpPlots}{2}{40}{9}
+ \cpKey{-34}{pt one}{A 组，$\sigma=1$}\cpKey{1}{pt two}{B 组，$\sigma=1.5$}
+ \begin{cpAxis}{0}{(a) 概率密度曲线}{变量 $x$}{概率密度}
+   \cpTen\cpYT{0/0,2/0.1,4/0.2,6/0.3,8/0.4,10/0.5}
+   \draw[pt one] plot[domain=0:10,samples=65](\x,{20*(\dsPDF{\x}{1})});
+   \draw[pt two] plot[domain=0:10,samples=65](\x,{20*(\dsPDF{\x}{1.5})});
+ \end{cpAxis}
+ \begin{cpAxis}{1}{(b) 小提琴图}{组别}{变量 $x$}
+   \cpXT{2.5/A,7.5/B}\dsScale
+   \foreach \u/\s/\st/\c in {2.5/1/pt one/ptIce,7.5/1.5/pt two/ptBlush}{
+      \draw[\st,fill=\c,line width=.85bp]
+        plot[domain=0:10,samples=65] ({\u+4.5*(\dsPDF{\x}{\s})},\x)
+        --plot[domain=10:0,samples=65] ({\u-4.5*(\dsPDF{\x}{\s})},\x)--cycle;
+      \cpDot{\u}{5}{ptInk}}
+ \end{cpAxis}
+\end{cpPlots}

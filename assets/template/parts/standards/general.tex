@@ -1,0 +1,59 @@
+% !TeX root = ../../绘图模板.tex
+\chapter{通用绘图规范}\label{chap:plot_template}
+\begingroup
+\section{总体绘图原则}
+一幅图应让读者看出比较对象、比较条件和主要差异。先确定要读出的量，再选图型和列数。比较方法时，保持各方法的颜色、线型与图例顺序一致。比较条件时，固定坐标范围、单位与取样区间，并在子图题中写明条件。
+
+先按正文实际宽度排版，再检查最小文字、细线和相近颜色。曲线、框图与图中文字优先保留矢量形式。照片和实验图像保留原始比例及标定信息。
+\section{配色方案}\label{sec:pt_palette}
+十套方案采用相同的颜色编号。C01 至 C08 用于区分对象，C09 至 C12 用于底纹和填充。表\ref{tab:pt_roles}以方案 A 示范各色的分工。全篇选定一套后，在不同图中按编号调用同一颜色。
+\begin{table}[!htbp]
+\centering
+\caption{十二种功能色在插图中的分工}\label{tab:pt_roles}
+\small
+\newcommand{\rolechip}[1]{\textcolor{#1}{\rule[-.4mm]{5.5mm}{3.4mm}}\enspace #1}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llll@{}}
+\toprule
+颜色 & 主要用途 & 颜色 & 主要用途\\\midrule
+\rolechip{C01}&主方法、层级标题与外框&\rolechip{C02}&对比方法与重点标记\\
+\rolechip{C03}&第三组数据、步骤框&\rolechip{C04}&第四组数据、辅助对比\\
+\rolechip{C05}&第五组数据、空心圆&\rolechip{C06}&第六组数据、方形标记\\
+\rolechip{C07}&第七组数据、三角标记&\rolechip{C08}&第八组数据、菱形标记\\
+\rolechip{C09}&主色系区间与面积&\rolechip{C10}&对比色系区间与面积\\
+\rolechip{C11}&主色系浅底与标题带&\rolechip{C12}&对比色系浅底与强调区\\
+\bottomrule
+\end{tabular*}
+\end{table}
+\FloatBarrier
+\subsection{公共中性色与颜色映射}
+\noindent\begin{tikzpicture}[pt canvas]
+ \foreach \c/\s/\h [count=\i from 0] in {N01/黑/000000,N02/深灰/41464D,N03/中灰/858D96,N04/浅灰/E2E6EA,N05/白/FFFFFF}{
+ \filldraw[fill=\c,draw=N04,line width=.35bp] ({31.4*\i},0) rectangle ++(30.3,5);
+ \node[font=\ptTick] at ({31.4*\i+15.15},-3.3){\c\ \s\ \#\h};}
+\end{tikzpicture}\par
+文字、信号线与参考线优先使用黑色。灰色用于分隔、非重点对象和缺测标识。分类数据以不同颜色区分，连续数值按深浅排序，偏差则以零为中心向两侧过渡。表\ref{tab:pt_palette}和表\ref{tab:pt_paletteB}列出全部色值。
+\clearpage
+\subsection{方案 A 至 E 的色值与色带}
+每张卡片先读上排，再读下排。点击方案名称可跳至第\ref{ch:gallery}章，比较相同数据换色后的效果。主色和对比色先用于两组数据，再根据需要加入辅助色。
+\begin{table}[!htbp]
+\centering
+\caption{方案 A 至 E 的功能色与十六进制色值}\label{tab:pt_palette}
+\tplCard{A}\vspace{2mm}\tplCard{B}\vspace{2mm}\tplCard{C}\vspace{2mm}\tplCard{D}\vspace{2mm}\tplCard{E}
+\end{table}
+\FloatBarrier
+\clearpage
+\subsection{方案 F 至 J 的色值与色带}
+顺序色带按数值由小到大逐渐加深。发散色带左侧取对比色，右侧取主色，中点为白色。真实数据的上下限、单位和零点应在图旁另设色标。
+\begin{table}[!htbp]
+\centering
+\caption{方案 F 至 J 的功能色与十六进制色值}\label{tab:pt_paletteB}
+\tplCard{F}\vspace{2mm}\tplCard{G}\vspace{2mm}\tplCard{H}\vspace{2mm}\tplCard{I}\vspace{2mm}\tplCard{J}
+\end{table}
+\FloatBarrier
+\clearpage
+\input{parts/standards/dimensions.tex}
+\input{parts/standards/elements.tex}
+\input{parts/standards/delivery.tex}
+\input{parts/standards/workflow.tex}
+\endgroup

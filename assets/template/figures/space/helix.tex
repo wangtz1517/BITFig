@@ -1,0 +1,31 @@
+  \begin{tikzpicture}[pt canvas]
+    \begin{scope}[x={(12mm,-4mm)},y={(7mm,4mm)},z={(0mm,14mm)}]
+      \draw[pt axis,sp arrow] (-1.2,-1.2,0)--(1.5,-1.2,0) node[below=1mm]{$x$};
+      \draw[pt axis,sp arrow] (1.2,-1.2,0)--(1.2,1.5,0) node[above=.8mm]{$y$};
+      \draw[pt axis,sp arrow] (-1.2,-1.2,0)--(-1.2,-1.2,2.4) node[above=1mm]{$z$};
+      \draw[pt one] plot[domain=0:720,samples=129,variable=\t] ({cos(\t)},{sin(\t)},{\t/360});
+      \draw[ptMain,fill=white] (1,0,0) circle[radius=1mm];
+      \fill[ptAlt] (1,0,2) circle[radius=1mm];
+    \end{scope}
+    \foreach \j in {0,1}{
+      \begin{scope}[shift={({51+47*\j},14)}]
+        \draw[pt axis] (-17,-17) rectangle (17,17);
+        \foreach \i in {-1,0,1}{
+          \node[below=1mm,font=\ptTick] at (14*\i,-17){$\i$};
+          \node[left=1mm,font=\ptTick] at (-17,14*\i){\ifnum\j=0 $\i$\else\the\numexpr\i+1\relax\fi};}
+        \ifnum\j=0
+          \draw[pt one] (0,0) circle[radius=14mm];
+          \draw[ptMain,fill=white] (14,0) circle[radius=1.5mm];
+          \fill[ptAlt] (14,0) circle[radius=.85mm];
+        \else
+          \draw[pt one] plot[domain=0:720,samples=129,variable=\t] ({14*cos(\t)},{14*(\t/360-1)});
+          \draw[ptMain,fill=white] (14,-14) circle[radius=1mm];
+          \fill[ptAlt] (14,14) circle[radius=1mm];
+        \fi
+        \node[font=\ptAxisLabel] at (0,-24){$x$};
+        \node[font=\ptAxisLabel] at (-25,0){\ifnum\j=0 $y$\else$z$\fi};
+      \end{scope}}
+    \node[font=\ptSubTitle] at (0,-16){(a) 空间轨迹};
+    \node[font=\ptSubTitle] at (51,-16){(b) 俯视图};
+    \node[font=\ptSubTitle] at (98,-16){(c) 侧视图};
+  \end{tikzpicture}

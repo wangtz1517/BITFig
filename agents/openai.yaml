@@ -1,0 +1,4 @@
+interface:
+  display_name: "BITFig"
+  short_description: "从 MATLAB 或 Python 数据重绘论文曲线，用 TikZ 逐张出图并核对采样点"
+  default_prompt: "用 $bitfig 保留原 MATLAB 脚本的数据处理和单位，用配色 H 将六个工况重绘为独立的 TikZ 矢量图，每行三幅，核对数据点，题注交给论文。"

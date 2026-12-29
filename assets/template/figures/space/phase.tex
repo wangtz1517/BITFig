@@ -1,0 +1,26 @@
+  \begin{tikzpicture}[pt canvas]
+    \foreach \j in {0,1}{
+      \begin{scope}[shift={({76*\j},0)}]
+        \draw[pt axis] (-30,-21) rectangle (30,21);
+        \foreach \x in {-2,-1,0,1,2}{\draw[pt axis] (12*\x,-20)--++(0,-1)
+          node[below=1mm,font=\ptTick]{$\x$};}
+        \foreach \y in {-1,0,1}{\draw[pt axis] (-29,16*\y)--++(-1,0)
+          node[left=1mm,font=\ptTick]{$\y$};}
+        \ifnum\j=0
+          \draw[pt one] plot[domain=0:1260,samples=185,variable=\t]
+            ({24*cos(\t)*exp(-\t/340)},{16*sin(\t)*exp(-\t/340)});
+          \foreach \a in {68,204,417,576}{
+            \draw[ptMain,line width=.75bp,sp arrow] plot[domain=\a:\a+14,samples=5,variable=\t]
+              ({24*cos(\t)*exp(-\t/340)},{16*sin(\t)*exp(-\t/340)});}
+        \else
+          \draw[pt one] (0,0) ellipse[x radius=24mm,y radius=16mm];
+          \foreach \a in {60,190,300}{
+            \draw[ptMain,line width=.75bp,sp arrow] plot[domain=\a:\a+10,samples=5,variable=\t] ({24*cos(\t)},{16*sin(\t)});}
+        \fi
+        \draw[draw=ptMain,fill=white,line width=.75bp] (24,0) circle[radius=1mm];
+        \fill[black] (0,0) circle[radius=.55mm];
+        \node[font=\ptAxisLabel] at (0,-29){状态 $x_1$};
+        \node[font=\ptAxisLabel,rotate=90] at (-39,0){状态 $x_2$};
+        \node[font=\ptSubTitle] at (0,-35){\ifnum\j=0 (a) 螺旋收敛\else (b) 周期运动\fi};
+      \end{scope}}
+  \end{tikzpicture}

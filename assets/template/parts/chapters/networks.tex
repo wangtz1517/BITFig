@@ -1,0 +1,69 @@
+% !TeX root = ../../绘图模板.tex
+\chapter{关系网络与研究过程图}
+\label{ch:nw}
+\tplChapterColor{J}
+\begingroup
+\input{figures/networks/common.tex}
+关系图回答对象之间如何关联，过程图追踪样本流向与任务进度。
+
+\section{层级、协作与知识关联}
+图\ref{nw:tree}(a) 按来源分类。图\ref{nw:tree}(b) 用连线表示协作，线宽表示次数。
+
+\begin{tplfigure}{nw:tree}{资料分类树与团队协作网络}{A classification tree and a collaboration network}
+\input{figures/networks/tree.tex}%
+\end{tplfigure}
+
+知识图谱中每个实体只画一次。沿箭头可读出项目甲使用的样本集来自站点乙。
+
+\begin{tplfigure}{nw:knowledge}{围绕研究项目组织的知识图谱}{A project-centred knowledge graph}
+\input{figures/networks/knowledge.tex}%
+\end{tplfigure}
+\FloatBarrier
+\clearpage
+
+\section{变量关系与研究假设}
+结构方程模型用椭圆表示潜变量，用矩形表示观测指标。图\ref{nw:sem}以两个潜变量共同预测目标变量为例，双向弧线表示协方差，单向箭头表示假设的作用方向。
+
+\begin{tplfigure}{nw:sem}{含测量误差与结构残差的路径图}{Path diagram with measurement errors and a structural disturbance}
+\input{figures/networks/sem.tex}%
+\end{tplfigure}
+
+图中 $\delta_i$ 和 $\varepsilon_j$ 为测量误差，$\zeta$ 为结构残差。若展示拟合结果，应在图题或图注中说明系数是否标准化，并在正文报告估计方法与不确定性。
+
+图\ref{nw:causal}分别给出无环的因果假设与带反馈的动态关系。左图中 $Z$ 是 $X$ 与 $Y$ 的共同原因，$M$ 是中介。右图箭头旁的正负号表示其他条件相同时影响的方向。
+
+\begin{tplfigure}{nw:causal}{有向无环图与负反馈回路}{A directed acyclic graph and a balancing feedback loop}
+\input{figures/networks/causal.tex}%
+\end{tplfigure}
+\FloatBarrier
+\clearpage
+
+\section{数量流向与样本筛选}
+桑基图适合追踪可加总的数量。图\ref{nw:sankey}以 100 份资料为例，带宽按每份 0.5\,mm 绘制。分流前后的数量守恒，两个来源的统计口径相同。
+
+\begin{tplfigure}{nw:sankey}{资料按来源及处理结果分流的桑基图}{Flow of records by source and outcome}
+\input{figures/networks/sankey.tex}%
+\end{tplfigure}
+
+筛选流程应列明起始数量、各步排除原因和最终样本量。图\ref{nw:screen}中的记录各自对应一个样本，同一步的排除原因互斥，故 $320-38-62-20=200$。
+
+\begin{tplfigure}{nw:screen}{从原始记录到分析样本的筛选过程}{Selection of records for analysis}
+\input{figures/networks/screen.tex}%
+\end{tplfigure}
+\FloatBarrier
+\clearpage
+
+\section{研究时间轴与任务进度}
+时间轴突出事件发生的时刻，甘特图突出任务的持续区间。图\ref{nw:time}和图\ref{nw:gantt}使用同一组示例计划，以月为单位。相邻刻度间隔相等，标注交替置于时间轴两侧。
+
+\begin{tplfigure}{nw:time}{研究计划中的关键时间节点}{Key milestones of a research plan}
+\input{figures/networks/time.tex}%
+\end{tplfigure}
+
+甘特图中，每一行对应一项任务。长度表示工期，菱形标记里程碑，颜色区分任务类别。图中第 3 月同时安排了资料采集和数据清洗，报告撰写与结果复核也有重叠。
+
+\begin{tplfigure}{nw:gantt}{任务持续时间、并行阶段与里程碑}{Task durations, overlapping activities and milestones}
+\input{figures/networks/gantt.tex}%
+\end{tplfigure}
+\FloatBarrier
+\endgroup

@@ -1,0 +1,21 @@
+\begin{tikzpicture}[pt canvas,>=Stealth,font=\ptTick]
+  % 原图 1 个绘图单位对应 1 mm 标称长度，放大图为 2 倍。
+  \draw[pr outline,pattern=north east lines,pattern color=ptMist] (3,7) rectangle (31,31);
+  \draw[pr outline,pattern=north east lines,pattern color=ptMist] (45,7) rectangle (73,31);
+  \draw[dash pattern=on 4mm off .8mm on .7mm off .8mm] (38,3)--(38,35);
+  \draw[line width=.4bp] (3,6)--(3,-2) (73,6)--(73,-2) (74,7)--(86,7) (74,31)--(86,31);
+  \draw[pr dimension] (3,0)--node[fill=white,inner sep=.9mm]{70}(73,0);
+  \draw[pr dimension] (83,7)--node[fill=white,inner sep=.7mm,rotate=90]{24}(83,31);
+  \draw[thin,ptAlt] (38,29) circle (10mm);
+  \draw[pr aux] (45.071,36.071)--(58,49)--(97,49)--(104.858,41.142);
+  \begin{scope}
+    \clip (119,27) circle (20mm);
+    \fill[white] (98,6) rectangle (140,48);
+    \foreach \x in {102,136}{
+      \draw[pr outline,pattern=north east lines,pattern color=ptMist] ({\x-3},6) rectangle ({\x+3},31);}
+    \draw[pr dimension] (105,22)--node[fill=white,inner sep=.7mm]{14}(133,22);
+  \end{scope}
+  \draw[ptAlt] (119,27) circle (20mm);
+  \node[font=\ptSubTitle] at (38,-6.2) {(a) 纵向剖面};
+  \node[font=\ptSubTitle] at (119,-6.2) {(b) 局部放大 $2{:}1$};
+\end{tikzpicture}

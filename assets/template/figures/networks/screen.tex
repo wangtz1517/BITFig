@@ -1,0 +1,10 @@
+\begin{tikzpicture}[nw chart]
+  \foreach \y/\tag/\desc/\num in {0/汇集/原始记录/320,21/去重/唯一记录/282,42/初筛/符合纳入条件/220,63/复核/最终分析样本/200}{
+    \node[nw key,minimum width=18mm,minimum height=10mm] at (10,{\y+5}) {\tag};
+    \node[nw box,minimum width=52mm,minimum height=10mm] at (45,{\y+5}) {\desc\quad $n=\num$};}
+  \foreach \y/\reason/\n in {15.5/重复记录/38,36.5/不符合纳入条件/62,57.5/关键字段缺失/20}{
+    \node[nw box,nw highlight,minimum width=52mm,minimum height=10mm] (ex) at (121,\y) {\reason\quad $n=\n$};
+    \draw[nw arc] (45,{\y-5.5})--++(0,11);
+    \draw[nw arc] (45,\y)--node[above=1mm,pos=.7] {排除}(ex.west);
+    \fill[ptMain] (45,\y) circle (.5mm);}
+\end{tikzpicture}

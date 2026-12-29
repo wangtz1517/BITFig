@@ -1,0 +1,60 @@
+% !TeX root = ../../绘图模板.tex
+\clearpage
+\section{旧图重绘与仿真数据出图}\label{sec:bitfig-workflow}
+\begingroup
+\tplUsePalette{H}
+MATLAB 或 Python 处理数据，BITFig 用 TikZ 逐点绘制论文曲线。
+
+\medskip
+\noindent\begin{tikzpicture}[pt canvas,>=Stealth,
+  flow source/.style={draw=ptMain,line width=.55bp,fill=ptIce!45!white,
+    minimum width=37mm,minimum height=9mm,font=\ptAxisLabel},
+  flow step/.style={draw=ptMain,line width=.55bp,minimum height=17mm,minimum width=30mm,
+    align=center,font=\ptAxisLabel},
+  flow link/.style={draw=ptMain,line width=.65bp,-{Stealth[length=2mm,width=1.5mm]}}]
+  \node[flow source] (old) at (19,13) {旧图的曲线数据};
+  \node[flow source] (new) at (19,0) {新仿真的处理结果};
+  \node[flow step] (csv) at (63,6.5) {\textbf{CSV}\\横轴与各系列};
+  \node[flow step,fill=ptMain,text=white] (draw) at (102,6.5) {\textbf{BITFig / TikZ}\\逐张绘制};
+  \node[flow step] (pdf) at (140.5,6.5) {\textbf{矢量 PDF}\\论文编排题注};
+  \draw[draw=ptMain,line width=.65bp] (old.east)--(42.75,13)--(42.75,0)--(new.east);
+  \draw[flow link] (42.75,6.5)--(csv.west);
+  \draw[flow link] (csv.east)--(draw.west);
+  \draw[flow link] (draw.east)--(pdf.west);
+\end{tikzpicture}\par
+\subsection{从哪一步开始}
+\noindent\textbf{重绘旧图}\quad 保留原脚本的计算、滤波和单位，导出传给 \texttt{plot} 的数组。也可按图例顺序读取 MATLAB 曲线的 \texttt{XData} 和 \texttt{YData}。截图无法还原精确采样值。
+
+\noindent\textbf{新仿真出图}\quad 保留原始结果和处理脚本。用 \texttt{bitfig\_export} 导出双精度数据，首列为公共横轴，其余列按工况、再按方法排列。采样时刻不同的曲线分开导出。
+
+\subsection{同一份数据如何生成六张图}
+\noindent\begin{minipage}[c]{97mm}
+\small
+六个工况各有两条曲线，CSV 共 13 列。右图用前三列，表中仅列四行，每条曲线保留全部 101 个点。
+\par\smallskip
+\centering
+\renewcommand{\arraystretch}{1.06}
+\begin{tabular*}{92mm}{@{\extracolsep{\fill}}rrr@{}}
+\toprule
+时间（s）& \tikz[baseline=-.5ex]{\draw[pt one](0,0)--(7mm,0);}\,方法一 &
+\tikz[baseline=-.5ex]{\draw[pt two](0,0)--(7mm,0);}\,方法二\\
+\midrule
+0 & 1.1000 & 1.1000\\
+2 & 5.2437 & 4.3241\\
+6 & 7.4947 & 6.5059\\
+10 & 7.8382 & 6.9728\\
+\bottomrule
+\end{tabular*}
+\end{minipage}\hfill
+\begin{minipage}[c]{53mm}
+\centering\includegraphics[width=51mm]{assets/response-demo.pdf}\par
+{\ptSubTitle 工况一（合成数据）}
+\end{minipage}\par
+\medskip
+\noindent 在模板根目录运行以下命令，用方案 H 逐张出图。每行三幅，题注交给论文。
+\par\smallskip
+\noindent{\small\ttfamily python backends/plot.py out/demo -{}-demo -{}-palette H -{}-build}\par
+
+\subsection{换数据后如何复核}
+换数据后核对列序、单位、轴限、峰值及其时刻。安装 PyMuPDF 后，用 \texttt{-{}-verify} 替换 \texttt{-{}-build}，逐点比较 CSV 与 PDF 曲线路径。默认不平滑、不降采样。数据量过大时可用 MATLAB 或 Python 直接输出同样式的矢量图。
+\endgroup

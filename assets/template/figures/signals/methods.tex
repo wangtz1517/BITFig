@@ -1,0 +1,21 @@
+% ---------- 例四 · 不同方法的曲线与参考曲线 ----------
+\newcommand{\ptCurve}{%
+  \begin{ptGraph}{1}{36}{1}{−10}
+    \ptAxes{10}{\ptYAxis}{}{5}
+    \ptMethodKey{4}
+    \begin{scope}[shift={(\ptL,\ptMidY)},x=\ptXUnit mm,y=\ptYUnit mm]
+      \draw[pt three] (0,0) .. controls (1.86,0) and (2.093,5) .. (2.791,5)
+         .. controls (3.953,5) and (4.535,-4) .. (5.698,-4)
+         .. controls (6.744,-4) and (6.977,2) .. (7.791,2) .. controls (8.721,2) and (8.488,0) .. (10,0);
+      \draw[pt two] (0,0) .. controls (1.512,0) and (1.628,6.5) .. (2.442,6.5)
+         .. controls (3.488,6.5) and (4.186,-5) .. (5.349,-5)
+         .. controls (6.395,-5) and (6.744,2.5) .. (7.442,2.5) .. controls (8.14,2.5) and (8.372,0) .. (10,0);
+      \draw[pt one] (0,0) .. controls (1.163,0) and (1.395,7.5) .. (2.093,7.5)
+         .. controls (3.14,7.5) and (3.837,-6) .. (5,-6)
+         .. controls (5.93,-6) and (6.395,3) .. (7.093,3) .. controls (8.023,3) and (7.907,0) .. (10,0);
+      \draw[pt ref] (0,0) .. controls (1.047,0) and (1.163,8) .. (1.86,8)
+         .. controls (2.907,8) and (3.605,-6.5) .. (4.767,-6.5)
+         .. controls (5.698,-6.5) and (6.163,3.25) .. (6.86,3.25) .. controls (7.791,3.25) and (7.791,0) .. (10,0);
+    \end{scope}
+  \end{ptGraph}}
+  \ptCurve

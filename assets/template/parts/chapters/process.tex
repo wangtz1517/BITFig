@@ -1,0 +1,73 @@
+% !TeX root = ../../绘图模板.tex
+\chapter{流程图与控制框图}\label{ch:process}
+\tplChapterColor{B}
+\begingroup
+\input{styles/diagram.tex}
+\section{算法流程与跨角色协作}
+算法流程图用圆角框表示起止，平行四边形表示输入输出，菱形表示判断。图\ref{pr:iteration}保留了收敛和达到迭代上限两种退出原因。
+
+\begin{tplfigure}{pr:iteration}{含收敛判定和迭代上限的算法流程}{An iterative algorithm with two termination criteria}
+\input{figures/process/iteration.tex}%
+\end{tplfigure}
+
+图\ref{pr:lanes}按责任主体分行，跨行箭头表示交接，反向箭头表示重新提交。
+
+\begin{tplfigure}{pr:lanes}{资料提交、复核与归档的泳道图}{Swimlane diagram of submission, review and archiving}
+\input{figures/process/lanes.tex}%
+\end{tplfigure}
+\FloatBarrier
+\clearpage
+
+\section{交互时序、状态与系统结构}
+图\ref{pr:sequence}(a) 从上到下排列消息，虚线箭头表示返回。图\ref{pr:sequence}(b) 以实心点标示起点，在箭头旁注明处理端转换状态的条件。
+
+\begin{tplfigure}{pr:sequence}{数据请求的交互时序与处理端状态}{Message sequence and state transitions of a request}
+\input{figures/process/sequence.tex}%
+\end{tplfigure}
+
+\begin{tplfigure}{pr:platform}{软件与硬件的分层连接及接口}{Software and hardware layers and their interfaces}
+\input{figures/process/platform.tex}%
+\end{tplfigure}
+
+\begin{tplfigure}{pr:neural}{一维卷积网络的层次与特征尺寸}{Layers and feature dimensions of a one-dimensional convolutional network}
+\input{figures/process/neural.tex}%
+\end{tplfigure}
+\FloatBarrier
+
+图\ref{pr:platform}按接口方向连接软硬件。图\ref{pr:neural}用长度与通道数标注各层尺寸。
+\clearpage
+
+\section{信号标注与反馈回路}
+控制框图用虚线框划分功能组，用黑色箭头表示信号传递。变量写在箭头旁，引用公式时将式号另起一行，字号取 7.2~pt。各要素尺寸见表\ref{tab:pt_control}。
+
+\begin{table}[!htbp]
+  \centering
+  \caption{控制框图的线条与标注要求}
+  \label{tab:pt_control}
+  \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lll@{}}
+  \toprule
+  元素 & 成稿尺寸 & 用法 \\
+  \midrule
+  标题带 & 高 6.4~mm & 浅色底，左侧主色栏宽 1.6~mm \\
+  分组标题 & 8.9~pt & 微软雅黑居中，标题带边框宽 0.60~pt \\
+  分组外框 & 0.48~pt & 主色虚线，实段 2.1~pt、间隔 1.6~pt \\
+  功能框 & 0.52~pt & 白底、辅色实线、直角，同行等高 \\
+  功能文字 & 8.2~pt & 宋体居中，优先一至两行 \\
+  信号箭头 & 0.46~pt & 黑色实线，细实心箭头，直角折转 \\
+  信号标注 & 7.6~pt & 单位正体，数学变量与正文公式一致 \\
+  分支点 & 直径 0.87~mm & 黑色实心圆，交叉不连接时用小圆弧 \\
+  \bottomrule
+  \end{tabular*}
+\end{table}
+
+\begin{tplfigure}{fig:pt_wires}{信号分支、交叉与反馈回路的表示方法}{Signal branches, crossings and feedback paths}
+\input{figures/process/wires.tex}%
+\end{tplfigure}
+\FloatBarrier
+图\ref{fig:pt_wires}中，实心点表示分支。交叉处不连接时，上层信号线用小圆弧跨过下层信号线。图\ref{fig:pt_control}将反馈线布置在主回路外侧。
+
+\begin{tplfigure}{fig:pt_control}{带反馈的数据处理流程框图}{Data processing with feedback}
+\input{figures/process/control.tex}%
+\end{tplfigure}
+\FloatBarrier
+\endgroup

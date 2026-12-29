@@ -1,0 +1,55 @@
+% !TeX root = ../../绘图模板.tex
+\input{figures/dimensions/common.tex}
+\section{图幅与尺寸规范}\label{ch:layout}
+先看读者需要在同一行比较什么，再决定分几列。设当前位置的可用宽度为 $W$，相邻画布的间距为 $g$，每行放 $n$ 幅等宽子图。每幅画布的宽度为
+\[
+    w_n=\frac{W-(n-1)g}{n}.
+\]
+画布包括轴名、刻度、图例与留白。框内的有效绘图区还需扣除左右两侧的标注。当前 $W=\ptSpan$~mm，$g=\TplGap$~mm。表\ref{tab:ly-width}列出当前版心下的计算值。高度可调，图内文字和线宽按成稿尺寸设置。
+
+\begin{table}[!htbp]
+\centering\caption{等宽画布的列数与适用内容}\label{tab:ly-width}
+\begin{tabular}{cccl}
+\toprule
+每行幅数 & 单幅宽度（mm）& 建议净高（mm） & 适用内容\\\midrule
+1 & \ptWidthText{1} & 32--80 & 长序列、总图、复杂流程\\
+2 & \ptWidthText{2} & 30--62 & 成对比较、照片与测量结果\\
+3 & \ptWidthText{3} & 28--48 & 短曲线、分组对照\\
+4 & \ptWidthText{4} & 22--38 & 同尺度图像、少量类别\\
+5 & \ptWidthText{5} & 18--30 & 连续帧、处理步骤\\
+6 & \ptWidthText{6} & 16--25 & 状态序列、同视野局部图\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{tplfigure}{ly:short}{单幅图的四种占宽比例}{Four widths for a single figure}
+\input{figures/dimensions/short.tex}%
+\end{tplfigure}
+单幅示意图可以居中收窄。图\ref{ly:short}给出四档实际占宽，适合在出图前确定画布。曲线图沿用本节约定的列宽，不将通栏成图整体缩小。若纵轴标注较长，先调整单位或增加单幅宽度。
+
+\clearpage
+\section{组合图版式规范}
+版式按“行数 $\times$ 列数”记。图\ref{ly:rows}沿横向展示同一视野内的位置变化。
+\begin{tplfigure}{ly:rows}{相同位移过程的四帧、五帧与六帧排布}{Four, five and six views of a displacement sequence}
+\input{figures/dimensions/rows.tex}%
+\end{tplfigure}
+
+\begin{tplfigure}{ly:grid}{常用等宽版式缩略图（行数与列数）}{Examples of regular row and column layouts}
+\input{figures/dimensions/grid.tex}%
+\end{tplfigure}
+图\ref{ly:grid}中，四列以上优先排同类图像。长轴名宜改用两列。
+
+\clearpage
+\subsection{主次分区与跨行组合}
+图\ref{ly:mixed}用深蓝底标明主图位置，辅图按正文介绍顺序排列。
+\begin{tplfigure}{ly:mixed}{主图与辅图组合、跨行及末行居中示例}{Unequal panels, spanning panels and centered final rows}
+\input{figures/dimensions/mixed.tex}%
+\end{tplfigure}
+
+\subsection{奇数幅与空位处理}
+图\ref{ly:odd}每行按三列分配宽度，末行两幅居中。若空位代表缺测，应保留位置并标记“缺测”。
+\begin{tplfigure}{ly:odd}{五个时刻的等宽面板与末行居中排布}{Five equal panels with a centered final row}
+\input{figures/dimensions/odd.tex}%
+\end{tplfigure}
+
+\clearpage

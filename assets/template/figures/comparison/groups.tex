@@ -1,0 +1,14 @@
+\begin{cpPlots}{2}{40}{9}
+  \cpSwatch{-35}{ptMain}{合计}\cpSwatch{-12}{ptAux}{第一类}\cpSwatch{13}{ptAlt}{第二类}
+  \begin{cpAxis}{0}{(a) 单系列柱状图}{组别}{数量}
+    \cpXGroups\cpHundred
+    \foreach \x/\a/\b in \cpCounts{
+      \cpBar{\x}{1.34}{(\a+\b)/10}{ptMain}
+      \node[cp tick,above=1mm] at (\x,{(\a+\b)/10}) {\the\numexpr\a+\b\relax};}
+  \end{cpAxis}
+  \begin{cpAxis}{1}{(b) 分组柱状图}{组别}{数量}
+    \cpXGroups\cpHundred
+    \foreach \x/\a/\b in \cpCounts{
+      \cpBar{\x-.39}{.71}{\a/10}{ptAux}\cpBar{\x+.39}{.71}{\b/10}{ptAlt}}
+  \end{cpAxis}
+\end{cpPlots}

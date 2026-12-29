@@ -1,0 +1,20 @@
+% 输入是 1536 × 1024 的四宫格合成素材。参数从左下起分别为列、行，编号从 0 开始。
+% 换成单张相片时，在 tplrow 内直接用 \tplimage{相片文件名}{子图题}。
+\newcommand{\plPhoto}[2]{%
+  \begin{tikzpicture}[pt canvas]
+   \pgfmathsetmacro{\pw}{\ptSpan-.25}
+   \pgfmathsetmacro{\ph}{\pw*2/3}
+   \clip (0,0) rectangle (\pw,\ph);
+   \node[anchor=south west,inner sep=0pt,outer sep=0pt] at ({-\pw*#1},{-\ph*#2})
+     {\includegraphics[width=\dimexpr2\linewidth-.5mm\relax]{assets/lab.png}};
+  \end{tikzpicture}}
+\begin{minipage}{128mm}
+\begin{tplrow}{2}
+\tplpanel{\plPhoto01}{(a) 检测装置全景}
+\tplpanel{\plPhoto11}{(b) 镜头与载物台}
+\end{tplrow}\vspace{2.5mm}
+\begin{tplrow}{2}
+\tplpanel{\plPhoto00}{(c) 试样外形}
+\tplpanel{\plPhoto10}{(d) 表面孔道}
+\end{tplrow}
+\end{minipage}

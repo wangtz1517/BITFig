@@ -1,0 +1,143 @@
+% !TeX root = ../../绘图模板.tex
+\chapter{数据曲线与时序图}
+\label{ch:cv}
+\tplChapterColor{D}
+\begingroup
+\input{figures/signals/common.tex}
+\section{参考曲线与方法对比}
+\label{sec:pt_curves}
+绘制已有实验或仿真数据时，按第\ref{sec:bitfig-workflow}节导出各条曲线。图\ref{fig:pt_methods}以黑色短虚线表示参考值，方法一至三依次用主色实线、对比色长虚线和辅助色点划线。图例在框内右上角分两行排布，避开左侧峰值。
+
+\begin{tplfigure}{fig:pt_methods}{三种方法与参考曲线的对比}{Three methods and a reference curve}
+\input{figures/signals/methods.tex}%
+\end{tplfigure}
+\FloatBarrier
+同一条曲线在不同图内保持相同的颜色和线型。按表\ref{tab:pt_lines}扩展到五种方法时，第五条曲线采用长短虚线与空心圆。若多条线长时间重合，可用表\ref{tab:cv_reading}选择其他呈现方式。
+
+\begin{table}[!htbp]
+  \centering
+  \caption{按比较任务选择曲线图版式}
+  \label{tab:cv_reading}
+  \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lll@{}}
+    \toprule
+    需要比较的内容 & 版式选择 & 读图依据\\
+    \midrule
+    各方法相对参考值的偏差 & 同轴叠加 & 相同横坐标处的差值\\
+    多个指标的变化时刻 & 按指标分图 & 对齐时间刻度与观测起点\\
+    不同组别对条件的响应 & 行列组合 & 同列换条件，同行换组别\\
+    短区间内的峰值差异 & 局部放大 & 放大区的边界和独立刻度\\
+    重复测量的离散程度 & 中心曲线与区间带 & 区间上下界的统计定义\\
+    \bottomrule
+  \end{tabular*}
+\end{table}
+\FloatBarrier
+曲线图保留 0.65~pt 坐标框和朝内的 3~pt 短刻度，框内用白底，不加网格线。比较峰值时需核对纵轴范围和横轴取样间隔。两条曲线即使峰值相同，峰值出现的时刻也可能相差较大。若同时关心幅值和时刻，可在局部放大图中标注峰顶坐标。
+
+\clearpage
+\section{组别、条件与多个指标}
+图\ref{fig:pt_six}包含三组数据，每组有两种条件。圆形、方形、三角形分别标记 A、B、C 组，颜色依次取 C01、C03、C02。条件 1 用实线，条件 2 用虚线。线宽均为 1.0~pt，虚线实段与空段分别为 4~pt 和 2~pt。
+
+\begin{tplfigure}{fig:pt_six}{三组数据在两种条件下的指标变化}{Three groups under two conditions}
+\input{figures/signals/six.tex}%
+\end{tplfigure}
+\FloatBarrier
+
+各子图共用一行图例，置于整组上方并居中。A1 和 A2 分别表示 A 组在两种条件下的曲线。先按标记形状找到同一组的两条曲线，再按线型区分条件。标记间距与数据的采样间隔无关。
+
+四幅子图的横轴均为 0 至 10~s。指标一和指标二的纵轴上限分别为 10\% 和 1\%，同样的图上高度在指标一中代表的变化量为指标二的十倍。若需直接比较变化幅度，宜统一纵轴范围。
+
+\clearpage
+\section{单幅、单列与多列组合}
+图\ref{fig:pt_single}仅展示 A 组在条件 1 下的结果，图例置于框内。图\ref{fig:pt_grid_one}加入条件 2，将图例移至整组上方。两图保持相同的坐标范围，轴框净高均为 32~mm。
+
+\begin{tplfigure}{fig:pt_single}{两种方法的指标值与参考值对比（单图）}{Two methods and a reference in one panel}
+\input{figures/signals/single.tex}%
+\end{tplfigure}
+\FloatBarrier
+各列宽度按表\ref{tab:pt_grid}选取。纵轴名到刻度列留 \ptNameGap~mm，刻度列到轴框留 \ptTickGap~mm。过密时减少主刻度数量。
+
+\begin{tplfigure}{fig:pt_grid_one}{A 组在两种条件下的对比（单列）}{Group A under two conditions in one column}
+\input{figures/signals/grid-one.tex}%
+\end{tplfigure}
+\FloatBarrier
+
+图\ref{fig:pt_grid_two}和图\ref{fig:pt_grid_three}按列分组，两行分别对应条件 1 和条件 2。
+
+\clearpage
+% 双语图题占两行，仅在这一对组合图处调整图间留白，保留相同的轴框尺寸。
+\begingroup
+\ifTplBilingual
+  \setlength{\intextsep}{3.6mm}
+  \setlength{\textfloatsep}{3.6mm}
+  \setlength{\floatsep}{3.6mm}
+  \captionsetup[figure]{skip=4bp}
+\fi
+\begin{tplfigure}{fig:pt_grid_two}{A、C 两组在两种条件下的对比（双列）}{Groups A and C under two conditions in two columns}
+\input{figures/signals/grid-two.tex}%
+\end{tplfigure}
+\begin{tplfigure}{fig:pt_grid_three}{A、B、C 三组在两种条件下的对比（三列）}{Three groups under two conditions in three columns}
+\input{figures/signals/grid-three.tex}%
+\end{tplfigure}
+\FloatBarrier
+\endgroup
+
+\clearpage
+\section{局部放大、关键点与过程分段}
+图\ref{cv:zoom}用细框选出峰顶附近的区间，在曲线稀疏处嵌入放大图。两图共用时间和响应值的单位，放大图另标刻度。引线止于框边，黑点标出峰值出现的位置。
+
+\begin{tplfigure}{cv:zoom}{响应峰值及其局部放大}{Local enlargement of a response peak}
+\input{figures/signals/zoom.tex}%
+\end{tplfigure}
+\FloatBarrier
+图\ref{cv:phase}使用浅色底纹区分三个阶段。两个竖向虚线分别表示输入切换和保持结束，水平虚线表示判定阈值。阈值和事件名称直接写在对应位置。
+
+\begin{tplfigure}{cv:phase}{阶段切换与阈值标注}{Phase changes and a decision threshold}
+\input{figures/signals/phase.tex}%
+\end{tplfigure}
+\FloatBarrier
+
+\clearpage
+\section{区间带与重复观测}
+同一时刻各次观测的取值范围、均值的置信区间以及单次观测的预测区间含义不同。图\ref{cv:band}展示的是五次观测的范围，阴影两边分别取该时刻的最小值与最大值。
+
+\begin{tplfigure}{cv:band}{重复观测及其逐点汇总}{Replicates and their pointwise summaries}
+\input{figures/signals/band.tex}%
+\end{tplfigure}
+\FloatBarrier
+图\ref{cv:interval}用同一条直线的两种逐点区间展示估计与预测的差异。示例假定误差独立且服从同方差正态分布，置信水平为 95\%。预测区间额外计入单次观测的随机误差，范围更宽。
+
+\begin{tplfigure}{cv:interval}{均值置信区间与单次观测预测区间}{Confidence and prediction intervals}
+\input{figures/signals/interval.tex}%
+\end{tplfigure}
+\FloatBarrier
+
+\clearpage
+\section{共享横轴与双纵轴}
+图\ref{cv:shared}将输入和输出沿竖直方向排列，两幅图使用相同的时间范围和横向比例。输入的跳变时刻与输出的变化起点垂直对齐。横轴刻度值仅在下图标出。
+
+\begin{tplfigure}{cv:shared}{共享时间轴的阶跃输入与连续响应}{Step input and response on a common time axis}
+\input{figures/signals/shared.tex}%
+\end{tplfigure}
+\FloatBarrier
+在同一时刻读取两种量时，可用图\ref{cv:dual}的双纵轴。实线按左轴读取，虚线按右轴读取。两轴量纲与刻度不同，曲线相交处的读数未必相等。
+
+\begin{tplfigure}{cv:dual}{温度与相对湿度的同步记录}{Temperature and relative humidity on separate scales}
+\input{figures/signals/dual.tex}%
+\end{tplfigure}
+\FloatBarrier
+
+\clearpage
+\section{对数坐标与离散信号}
+图\ref{cv:log}左图仅将纵轴取对数，直线表示指数衰减。右图将两轴均取对数，直线斜率为幂指数。各轴按十倍关系等距排列，零值与负值不能直接映射到对数轴上。
+
+\begin{tplfigure}{cv:log}{指数衰减与幂律关系的对数坐标表示}{Exponential decay and power law on logarithmic axes}
+\input{figures/signals/log.tex}%
+\end{tplfigure}
+\FloatBarrier
+图\ref{cv:fft}绘制双频信号 $s(t)=\sin(4\pi t)+0.5\sin(10\pi t)$。以 20 Hz 采样 1 s，共取 20 点。右图将离散傅里叶变换的模除以点数，除直流与奈奎斯特频率外，正频率分量再乘以 2。
+
+\begin{tplfigure}{cv:fft}{离散采样序列及其单边幅值谱}{Discrete samples and single-sided amplitude spectrum}
+\input{figures/signals/fft.tex}%
+\end{tplfigure}
+\FloatBarrier
+\endgroup

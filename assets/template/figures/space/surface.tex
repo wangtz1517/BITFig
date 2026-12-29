@@ -1,0 +1,34 @@
+% 横纵各分 14 段，左图从后向前铺面。更换函数时同步修改高度与颜色映射。
+\newcommand{\spFace}[2]{%
+  \pgfmathsetmacro{\spX}{#1/7}\pgfmathsetmacro{\spY}{#2/7}
+  \pgfmathsetmacro{\spU}{(#1+1)/7}\pgfmathsetmacro{\spV}{(#2+1)/7}
+  \pgfmathtruncatemacro{\spTone}{round(50*((#1+.5)^2+(#2+.5)^2)/49)}
+  \filldraw[fill=ptMain!\spTone!ptIce,draw=ptMain!55,line width=.18bp]
+    (\spX,\spY,{((\spX)^2+(\spY)^2)/2})--(\spU,\spY,{((\spU)^2+(\spY)^2)/2})--
+    (\spU,\spV,{((\spU)^2+(\spV)^2)/2})--(\spX,\spV,{((\spX)^2+(\spV)^2)/2})--cycle;}
+  \begin{tikzpicture}[pt canvas]
+    \begin{scope}[x={(16mm,-6mm)},y={(10mm,7mm)},z={(0mm,24mm)}]
+      \draw[pt axis] (-1,-1,1)--(-1,-1,0)--(1,-1,0)--(1,1,0);
+      \foreach \i in {-1,0,1}{
+        \node[below=1.65mm,font=\ptTick] at (\i,-1,0){$\i$};
+        \node[right=1.6mm,font=\ptTick] at (1,\i,0){$\i$};}
+      \foreach \i in {0,0.5,1}{\node[left=1mm,font=\ptTick] at (-1,-1,\i){\i};}
+      \foreach \a in {-7,...,6}{\foreach \b in {6,5,...,-7}{\spFace{\a}{\b}}}
+      \node[font=\ptAxisLabel] at (0,-1.7,0){$x$};
+      \node[font=\ptAxisLabel] at (1.45,0,.1){$y$};
+      \node[font=\ptAxisLabel] at (-1,-1,1.22){$z$};
+    \end{scope}
+    \begin{scope}[shift={(75,14)},x=20mm,y=20mm,z={(0mm,0mm)}]
+      \foreach \a in {-7,...,6}{\foreach \b in {6,5,...,-7}{\spFace{\a}{\b}}}
+      \draw[pt axis] (-1,-1) rectangle (1,1);
+      \foreach \i in {-1,0,1}{
+        \node[below=1mm,font=\ptTick] at (\i,-1){$\i$};
+        \node[left=1mm,font=\ptTick] at (-1,\i){$\i$};}
+      \node[font=\ptAxisLabel] at (0,-1.39){$x$};
+      \node[font=\ptAxisLabel] at (-1.45,0){$y$};
+    \end{scope}
+    \node[font=\ptSubTitle] at (0,-22){(a) 三维曲面};
+    \node[font=\ptSubTitle] at (75,-22){(b) 俯视投影};
+    \spLegend{5.5}{-30}
+    \node[left=2mm,font=\ptTick] at (5.5,-28.5){$z$};
+  \end{tikzpicture}

@@ -1,0 +1,98 @@
+% !TeX root = ../../绘图模板.tex
+\section{字体与字号规范}
+中文使用宋体，标题带可用微软雅黑。英文、数字与单位使用 Times New Roman，数学符号沿用文档类。变量用斜体，单位和标准缩写用正体。表\ref{tab:pt_fonts}按成稿尺寸展示。文中图形参数的 1~pt 对应 \TeX{} 的 1~bp，即 1/72 英寸。
+\begin{table}[!htbp]
+  \centering
+  \caption{图内文字与图题的字体和字号}
+  \label{tab:pt_fonts}
+  \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lllr@{}}
+  \toprule
+  用途 & 成稿示例 & 字体 & 字号 \\
+  \midrule
+  研究思路图标题带 & {\ptSize{10.2}{12}\TplFontHead 研究设计与资料整理} & 微软雅黑 & 10.2~pt\\
+  研究思路图步骤 & {\ptSize{9.6}{11.5}\TplFontCN 明确研究对象} & 宋体 & 9.6~pt\\
+  流程框图分组 & {\ptCtrlHead 结果输出} & 微软雅黑 & 8.9~pt\\
+  流程框图功能块 & {\ptCtrlText 记录结果} & 宋体 & 8.2~pt\\
+  组成图部位名称 & {\ptLabel 指示位置} & 宋体 & 9.5~pt\\
+  总图题 & {\ptSize{\TplCaptionPt}{14}指标变化示意图} & 宋体、Times New Roman & \TplCaptionPt~pt\\
+  轴名与单位 & {\ptAxisLabel 时间 (s)} & 宋体、Times New Roman & \TplAxisPt~pt\\
+  子图题 & {\ptSubTitle (a) 指标一} & 宋体、Times New Roman & \TplSubPt~pt\\
+  刻度数字与曲线图例 & {\ptTick 0.25\quad 1.00\quad 方法一} & 宋体、Times New Roman & \TplTickPt~pt\\
+  \bottomrule
+  \end{tabular*}
+\end{table}
+\FloatBarrier
+
+\section{线型与图形要素规范}
+图线颜色和线型一同编码。表\ref{tab:pt_lines}提供八种样线，优先使用前四种。多于六组时可分面比较。标记应适当间隔，位置不代表真实采样频率。
+\newcommand{\ptLineSample}[1]{\tikz[baseline=-.5ex]{%
+  \draw[#1,mark indices={2}] plot coordinates {(0,0) (10mm,0) (20mm,0)};}}
+\begin{table}[!htbp]
+\centering\caption{分类曲线与参考线的线型及线宽}\label{tab:pt_lines}
+\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llllr@{}}
+\toprule
+色号 & 线样 & 线型与标记 & 实段与空段长度（pt）& 线宽\\\midrule
+C01 & \ptLineSample{pt one} & 实线 & 连续 & 1.4~pt\\
+C02 & \ptLineSample{pt two} & 长虚线 & 5 / 2 & 1.1~pt\\
+C03 & \ptLineSample{pt three} & 点划线 & 5 / 1.5 / 1 / 1.5 & 1.1~pt\\
+C04 & \ptLineSample{pt four} & 点线 & 1 / 1.6 & 1.1~pt\\
+C05 & \ptLineSample{pt five} & 长短虚线、空心圆 & 8 / 2 / 2 / 2 & 1.1~pt\\
+C06 & \ptLineSample{pt six} & 实线、实心方形 & 连续 & 1.1~pt\\
+C07 & \ptLineSample{pt seven} & 虚线、空心三角 & 4 / 1.8 & 1.1~pt\\
+C08 & \ptLineSample{pt eight} & 点划线、实心菱形 & 5 / 1.5 / 1 / 1.5 & 1.1~pt\\
+N01 & \ptLineSample{pt ref} & 参考线 & 3 / 2 & 0.9~pt\\
+\bottomrule
+\end{tabular*}
+\end{table}
+\FloatBarrier
+\clearpage
+\section{坐标轴与图例规范}\label{sec:axes}
+\subsection{坐标框与轴名}
+坐标框采用 0.65~pt 黑色实线，白底无网格，短刻度向内伸出 3~pt。纵轴名含单位，右缘距刻度列左缘 \ptNameGap~mm。刻度右对齐，距轴框 \ptTickGap~mm。各尺寸均按成稿毫米数排版。
+
+在表\ref{tab:pt_grid}的各列画布内，按实际字体测量全部刻度，计入负号、小数点和指数。最宽数字每增加 1~mm，轴框左侧右移 1~mm，右侧不动。改变列数后重新排版，保持字号和间距。
+\begin{table}[!htbp]
+  \centering
+  \caption{单图与组合曲线图的成稿尺寸}
+  \label{tab:pt_grid}
+  \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lcccc@{}}
+  \toprule
+  版式 & 行数 $\times$ 列数 & 单幅宽度（mm） & 画布间距（mm） & 示例净高（mm）\\
+  \midrule
+  单图 & $1\times1$ & \ptWidthText{1} & — & 32\\
+  单列 & $2\times1$ & \ptWidthText{1} & — & 32\\
+  双列 & $2\times2$ & \ptWidthText{2} & \ptColGap & 30\\
+  三列 & $2\times3$ & \ptWidthText{3} & \ptColGap & 28\\
+  \bottomrule
+  \end{tabular*}
+\end{table}
+\FloatBarrier
+
+\subsection{图例位置与标注次序}
+仅有一个坐标框时，图例置于框内右上角，避开峰值与转折点。含多个子图且比较对象相同时，在整组上方居中放置共享图例。图例不加边框，样线长 8~mm，与文字相距 1.2~mm。仅有一条曲线且轴名已说明含义时可省略图例。
+
+\vspace{4mm}\noindent\begin{tikzpicture}[pt canvas]
+\foreach \x/\ww in {1/71,82/34,119/34}{
+ \draw[pt axis] (\x,9) rectangle ++(\ww,31);
+ \draw[pt one] plot[domain=0:1,samples=50,variable=\t] ({\x+\ww*\t},{17+11*exp(-55*(\t-.28)^2)+3*sin(360*\t)});
+ \draw[pt two] plot[domain=0:1,samples=50,variable=\t] ({\x+\ww*\t},{16+8*exp(-55*(\t-.42)^2)+2*sin(360*\t)});}
+\foreach \x/\y in {35/36,100/45}{
+ \draw[pt one](\x,\y)--++(8,0)node[right=1.2mm,font=\ptTick]{甲};
+ \draw[pt two]({\x+18},\y)--++(8,0)node[right=1.2mm,font=\ptTick]{乙};}
+\node[font=\ptSubTitle] at (36.5,3){单幅图的框内图例};
+\node[font=\ptSubTitle] at (117,3){多幅图的共享图例};
+\end{tikzpicture}
+\par
+\clearpage
+\subsection{全程与局部的坐标范围}
+图\ref{ly:zoom}的上图标出两个时段，下图保留原时间坐标，纵轴范围相同。
+\begin{tplfigure}{ly:zoom}{全程序列与两个特征时段的并列放大}{A complete signal and two enlarged intervals}
+\input{figures/elements/zoom.tex}%
+\end{tplfigure}
+\FloatBarrier
+\subsection{主图与残差共用横轴}
+图\ref{ly:res}的残差取观测值减去模型值。两图共用时间轴。组图过高时，可用图\ref{pl:land}所示的横向页，或按比较目的拆分。
+\begin{tplfigure}{ly:res}{观测值、模型值及逐点残差}{Observations, model values and aligned residuals}
+\input{figures/elements/res.tex}%
+\end{tplfigure}

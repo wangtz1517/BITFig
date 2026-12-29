@@ -1,0 +1,27 @@
+  \begin{tikzpicture}[pt canvas]
+    \foreach \p in {0,1}{
+      \begin{scope}[shift={({\p*71},0)}]
+        \begin{scope}[x=9mm,y=7mm]
+          \foreach \i in {1,...,6}{\node[above=1mm,font=\ptTick] at (\i-.5,0){\i};}
+          \foreach \i in {1,...,4}{\node[left=1mm,font=\ptTick] at (0,-\i+.5){\i};}
+          \ifnum\p=0
+            \foreach \i in {5,6}{\node[left=1mm,font=\ptTick] at (0,-\i+.5){\i};}
+            \mxRow{0}{100}{0}{0}
+            \mxRow{1}{22,78}{0}{0}
+            \mxRow{2}{13,31,56}{0}{0}
+            \mxRow{3}{12,8,19,61}{0}{0}
+            \mxRow{4}{8,3,7,19,63}{0}{0}
+            \mxRow{5}{21,6,5,7,18,43}{0}{0}
+          \else
+            \mxRow{0}{70,18,4,3,3,2}{0}{0}
+            \mxRow{1}{5,30,48,9,6,2}{0}{0}
+            \mxRow{2}{4,5,9,45,29,8}{0}{0}
+            \mxRow{3}{6,2,5,5,17,65}{0}{0}
+          \fi
+        \end{scope}
+        \node[rotate=90,font=\ptAxisLabel] at (-8,-19){查询位置};
+        \node[font=\ptAxisLabel] at (27,8.5){来源位置};
+        \node[font=\ptSubTitle] at (27,-46){\ifnum\p=0 (a) 只访问当前位置及其前序\else(b) 跨序列访问\fi};
+      \end{scope}}
+    \mxBar{34}{-54}{57}{0}{0,0.25,0.50,0.75,1}
+  \end{tikzpicture}

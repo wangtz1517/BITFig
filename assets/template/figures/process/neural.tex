@@ -1,0 +1,9 @@
+\begin{tikzpicture}[pr chart]
+  % 每块表示一组特征，块数仅示意通道数变化，精确尺寸由下方文字给出。
+  \foreach \x/\nb/\prht/\name/\prdim in {11/0/24/输入/128\times 1,43/3/24/卷积/128\times 8,76/3/14/池化/64\times 8,109/1/9/全局平均/1\times 8,139/0/7/分类/1\times 3}{
+    \node[font=\ptCtrlHead] at (\x,1) {\name};
+    \foreach \i in {0,...,\nb}{
+      \draw[draw=ptMain,fill=ptIce,line width=.48bp] ({\x-7+1.5*\i},{21-.5*\prht-1.1*\i}) rectangle ++(12,\prht);}
+    \node at (\x,39) {$\prdim$};}
+  \foreach \x/\y in {17/35,54/68,87/101,117/131}\draw[pr wire] (\x,20)--(\y,20);
+\end{tikzpicture}

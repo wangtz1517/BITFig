@@ -1,0 +1,31 @@
+% 留空时各章依次展示 A--J，改为一个大写字母即统一第 2--11 章的配色。
+\newcommand{\TplSeries}{}
+% 此处集中设置图题、图内文字及间距。所有字号按成图物理点 bp 计。
+% 切换示例时，请不要同时加载多份学校设置。默认适配随工程附带的文档类。
+\newif\ifTplBilingual
+\TplBilingualfalse
+\newcommand{\TplSeparator}{.}
+\newcommand{\TplCaptionPt}{10.5}
+\newcommand{\TplGap}{1.5}% mm
+\newcommand{\TplFontCN}{\songti}
+\IfFontExistsTF{Microsoft YaHei}{%
+  \newcommand{\TplFontHead}{\CJKfontspec{Microsoft YaHei}}%
+}{\newcommand{\TplFontHead}{\heiti}}
+\newcommand{\TplAxisPt}{10}
+\newcommand{\TplTickPt}{9}
+\newcommand{\TplSubPt}{10}
+\newcommand{\ptSubTitle}{\rmfamily\TplFontCN\ptSize{\TplSubPt}{12}}
+% 若迁往其他学校的主文档，只载入图形设置，章号格式和图题字号可交由该校文档类接管。
+\DeclareCaptionFont{tplfig}{\rmfamily\TplFontCN\fontsize{\TplCaptionPt bp}{14bp}\selectfont}
+\newcommand{\TplApply}{%
+ \renewcommand{\thefigure}{\thechapter\TplSeparator\arabic{figure}}%
+ \renewcommand{\thetable}{\thechapter\TplSeparator\arabic{table}}%
+ \captionsetup[figure]{font=tplfig,justification=centering,singlelinecheck=false,labelsep=quad}%
+ \captionsetup*[table]{font=tplfig,justification=centering,singlelinecheck=false,labelsep=quad}}
+% 一个计数器和一个锚点。插图目录仅收录中文图题。
+\newcommand{\tplCaption}[2]{%
+  \ifTplBilingual
+    \caption[#1]{#1\protect\\Figure~\thefigure\quad #2}%
+  \else
+    \caption{#1}%
+  \fi}

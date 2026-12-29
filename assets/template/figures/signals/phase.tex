@@ -1,0 +1,15 @@
+\begin{cpPlots}{1}{42}{3}
+ \begin{cpAxis}{0}{}{时间 (s)}{输出值}
+   \cpTen\cvV
+   \begin{scope}[on background layer]
+     \fill[ptIce!45] (0,0) rectangle (2.5,10);
+     \fill[ptBlush!45] (7,0) rectangle (10,10);
+   \end{scope}
+   \draw[pt ref] (2.5,0)--(2.5,10) (7,0)--(7,10);
+   \draw[pt two](0,5)--(10,5) node[pos=.1,above=1mm,cp tick,text=ptAlt]{阈值 5};
+   \foreach \x/\t in {1.25/准备阶段,4.75/加载与保持,8.5/恢复阶段}
+      \node[font=\ptAxisLabel] at (\x,9){\t};
+   \draw[pt one](0,1.5)--(2.5,1.5) -- plot[domain=2.5:7,samples=65] (\x,{7-5.5*exp(-2.2*(\x-2.5))})
+     -- plot[domain=7:10,samples=46](\x,{1.5+5.5*exp(-1.9*(\x-7))});
+ \end{cpAxis}
+\end{cpPlots}

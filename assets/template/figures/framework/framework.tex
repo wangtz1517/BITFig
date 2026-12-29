@@ -1,0 +1,28 @@
+\begin{tikzpicture}[pr chart]
+  \foreach \y/\h/\phase/\chaptag in {0/16/问题界定/第 1 章,22/16/研究设计/第 2 章,44/32/分析与核验/第 3 至 5 章,82/16/综合讨论/第 6 章}{
+    \draw[draw=ptMain,line width=.58bp] (0,\y) rectangle (148,{\y+\h});
+    \fill[ptIce] (.12,{\y+.12}) rectangle (23,{\y+\h-.12});
+    \fill[ptMain] (0,\y) rectangle (1.4,{\y+\h});
+    \node[font=\ptCtrlHead] at (12,{\y+\h/2-2.6}) {\phase};
+    \node[font=\ptCtrlText,text=ptMain] at (12,{\y+\h/2+2.6}) {\chaptag};
+  }
+  \foreach \y/\a/\b/\c in {8/梳理已有证据/识别研究空白/提出核心问题,30/确定比较对象/明确评价指标/制定分析方案,90/汇总研究发现/解释差异来源/界定适用范围}{
+    \node[pr box] (l) at (43,\y) {\a};
+    \node[pr box] (m) at (85.5,\y) {\b};
+    \node[pr box] (r) at (128,\y) {\c};
+    \draw[pr edge] (l)--(m);
+    \draw[pr edge] (m)--(r);
+  }
+  \foreach \x/\tag/\t/\e in {43/一/描述总体特征/分布与趋势,85.5/二/分析组间差异/差异与区间,128/三/核验结果稳健性/补充证据}{
+    \node[font=\ptCtrlHead,text=ptMain] at (\x,49) {任务\tag};
+    \node[pr box] at (\x,57) {\t};
+    \draw[pr edge] (\x,61)--(\x,66);
+    \node[font=\ptCtrlText] at (\x,70) {\e};
+    \draw[pr edge] (\x,38)--(\x,44);
+  }
+  \draw[pr aux] (64.25,47)--(64.25,73) (106.75,47)--(106.75,73);
+  \draw[pr edge] (85.5,16)--(85.5,22);
+  \draw[ptMain,line width=.64bp] (43,76)--(43,79)--(128,79)--(128,76);
+  \draw[pr edge] (85.5,76)--(85.5,82);
+  \fill[ptMain] (85.5,79) circle (.43mm);
+\end{tikzpicture}

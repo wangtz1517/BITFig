@@ -1,0 +1,55 @@
+% !TeX root = ../../绘图模板.tex
+\chapter{照片与组合图版}
+\label{ch:plates}
+\tplChapterColor{I}
+\begingroup
+\input{figures/plates/common.tex}
+组合图版把全景、局部与测量结果排在一起，便于核对观察位置。
+\section{设备全景与试样细节}
+图\ref{pl:photo}上排展示装置，下排展示试样外形和局部纹理。四幅画面均由人工智能生成，仅用于示范版式，缺少标定信息，故不标放大倍数或物理尺寸。
+\begin{tplfigure}{pl:photo}{检测装置与蜂窝试样的多视距图版（合成素材）}{Inspection setup and ceramic coupon at four distances (synthetic images)}
+\input{figures/plates/photo.tex}%
+\end{tplfigure}
+\subsection{画幅、裁切与分辨率}
+各分图统一长宽比，相邻照片之间保留窄间隙。确定裁切范围后再添加文字和标尺。若裁切后宽度为 $N$ 个像素，输出宽度为 $w$~mm，则有效分辨率为 $25.4N/w$~ppi。例如，宽 768 像素的照片排到 63~mm 时约为 310~ppi。
+\clearpage
+\section{观察区域、标尺与多通道叠加}
+图\ref{pl:roi}使用相同的矢量点阵模拟两个视野。左图的观察范围为 $160\,\mu\mathrm{m}\times100\,\mu\mathrm{m}$。浅色框标出的区域宽 $80\,\mu\mathrm{m}$，右图将该区域放大至与左图同宽，表示同一物理长度的标尺也随之加倍。
+\begin{tplfigure}{pl:roi}{模拟结构的取景范围与局部放大}{Field of view and a magnified region in a simulated structure}
+\input{figures/plates/roi.tex}%
+\end{tplfigure}
+\subsection{通道排列与颜色说明}
+图\ref{pl:ch}沿用图\ref{pl:roi}(a) 的视野。通道 A 用主色系显示外部轮廓，通道 B 用对比色系显示内部特征。叠加时保留两者的相对位置。真实图像应注明通道含义、配准方法和显示范围。
+
+\begin{tplfigure}{pl:ch}{两个模拟通道及其配准叠加}{Two simulated channels and their registered overlay}
+\input{figures/plates/ch.tex}%
+\end{tplfigure}
+\FloatBarrier
+
+标尺的纸面长度等于标示的物理长度与当前视野宽度之比乘以画布宽度。若更换图像，先读取原始标定信息，再按裁切后的像素范围换算。缺少标定信息时，不添加推测的标尺。
+
+\clearpage
+\section{按行列比较同一组对象}
+图\ref{pl:screen}横向比较同一对象的不同处理结果，纵向比较同一种处理对不同对象的影响。三列共用视野，轮廓和中心位置始终位于原始位置。编号与步骤名称各出现一次。
+\begin{tplfigure}{pl:screen}{三组模拟对象的原图、二值掩膜与轮廓叠加}{Simulated inputs, binary masks and detected contours}
+\input{figures/plates/screen.tex}%
+\end{tplfigure}
+
+\subsection{图像与统计量并列}
+图\ref{pl:areas}按对象顺序给出 A 组的几何面积。各椭圆面积以 $\pi ab$ 计算，$a$、$b$ 分别为两条半轴的长度。图中单位为示例坐标单位，不能解释为实际试样的面积。
+\begin{tplfigure}{pl:areas}{A 组的对象编号与几何面积}{Object identifiers and geometric areas in group A}
+\input{figures/plates/areas.tex}%
+\end{tplfigure}
+\clearpage
+\begin{landscape}
+\thispagestyle{plain}
+\noindent\begin{minipage}{\linewidth}
+\section{横向整页的多时刻对照}
+图\ref{pl:land}按行区分条件，按列表示时刻。各行的初始位置相同，随后按不同速度向右移动。在横向页中保持标注正向阅读，整组共用上方的时间标注。若改用纵向页拆分同一组数据，应在后一页重复列名，并说明两页之间的先后关系。
+\par\vspace{4mm}
+\centering\captionsetup{type=figure}
+\input{figures/plates/land.tex}%
+\par\tplCaption{三种条件下的六帧位置对照（模拟序列）}{Six frames under three conditions (simulated sequence)}\label{pl:land}
+\end{minipage}
+\end{landscape}
+\endgroup

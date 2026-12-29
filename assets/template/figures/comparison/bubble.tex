@@ -1,0 +1,18 @@
+\begin{cpPlots}{2}{41}{11}
+  \node[cp tick] at ({\cpHalf-27},\cpKeyY) {样本量};
+  \foreach \dx/\n in {-12/10,4/40,21/90}{
+    \filldraw[draw=ptMain,fill=ptIce,line width=.75bp] ({\cpHalf+\dx},\cpKeyY)
+      circle[radius={.36*sqrt(\n)*1mm}];
+    \node[cp tick,right=4mm] at ({\cpHalf+\dx},\cpKeyY) {\n};}
+  \begin{cpAxis}{0}{(a) 棒棒糖图}{组别}{指标值}
+    \cpXGroups\cpYT{0/0,2/2,4/4,6/6,8/8,10/10}
+    \foreach \x/\v in {1.25/8.8,3.75/7.2,6.25/5.9,8.75/4.1}{
+      \draw[ptAux,line width=1.2bp](\x,0)--(\x,\v);
+      \fill[ptMain](\x,\v) circle (1.05mm);}
+  \end{cpAxis}
+  \begin{cpAxis}{1}{(b) 气泡图}{指标 $x$}{指标 $y$}
+    \cpTen\cpYT{0/0,2/2,4/4,6/6,8/8,10/10}
+    \foreach \x/\y/\n in {1.2/3.2/10,2.5/2.1/40,3.4/4.4/90,5.3/3/10,5.2/6.8/40,6.3/5.3/10,7.4/6.4/40,8.6/8.1/90,8.7/5.2/10}{
+      \filldraw[draw=ptMain,fill=ptIce,line width=.75bp] (\x,\y) circle[radius={.36*sqrt(\n)*1mm}];}
+  \end{cpAxis}
+\end{cpPlots}

@@ -1,0 +1,22 @@
+\begin{cpPlots}{1}{51}{3}
+ \pgfmathsetmacro{\dsX}{(\ptSpan-72)/4}
+ \begin{scope}[shift={(23,16)},x=\dsX mm,y=1mm]
+   \node[font=\ptAxisLabel] at ([xshift=-12mm]0,48){研究};
+   \node[font=\ptAxisLabel] at (2,48){均值差};
+   \node[font=\ptAxisLabel] at ([xshift=25mm]4,48){估计值及 95\% 置信区间};
+   \draw[pt axis] ([xshift=-22mm]0,44)--([xshift=48mm]4,44);
+   \draw[pt ref] (1.5,0)--(1.5,44);
+   \foreach \y/\t/\m/\s in {38/A/-.2/{−0.20 [−0.98, 0.58]},30/B/.4/{0.40 [−0.38, 1.18]},22/C/.7/{0.70 [−0.08, 1.48]},14/D/1.1/{1.10 [0.32, 1.88]}}{
+     \node[cp tick] at ([xshift=-12mm]0,\y){\t};
+     \cpHError{\m+1.5-.784}{\y}{\m+1.5+.784}{ptMain}
+     \fill[ptMain] ({\m+1.5},\y)++(-1.25mm,-1.25mm)rectangle++(2.5mm,2.5mm);
+     \node[cp tick] at ([xshift=25mm]4,\y){\s};}
+   \draw[ptMist,line width=.6bp]([xshift=-22mm]0,10)--([xshift=48mm]4,10);
+   \node[cp tick] at ([xshift=-12mm]0,5){合并};
+   \fill[ptAlt] (1.608,5)--(2,7.4)--(2.392,5)--(2,2.6)--cycle;
+   \node[cp tick] at ([xshift=25mm]4,5){0.50 [0.11, 0.89]};
+   \draw[pt axis](0,0)--(4,0);
+   \cpXT{.5/−1,1.5/0,2.5/1,3.5/2}
+   \node[font=\ptAxisLabel] at (2,-8){均值差};
+ \end{scope}
+\end{cpPlots}

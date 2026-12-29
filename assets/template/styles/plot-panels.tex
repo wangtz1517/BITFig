@@ -1,0 +1,87 @@
+% 各图均在局部分组内调用。cpPlots 参数依次为列数、轴框净高和顶端留白（mm）。
+% cpAxis 内横纵坐标各为 0~10 个绘图单位。宽度按版心分配，字号和线宽独立设置。
+% 放入真实数据时将数值 v 映射为 10*(v-min)/(max-min)，同时更新刻度和单位。
+% 曲线、箱线图与雷达图共用的图例和空心点标记。
+\newcommand{\ptLegendItem}[3]{%
+  \draw[#2] (#1,\ptLegendY) -- ++(8,0) node[right=1.2mm,font=\ptTick] {#3};}
+\newcommand{\ptMark}[4]{%
+  \begin{scope}[shift={(#3,#4)},x=1mm,y=1mm,draw=#1,fill=white,line width=.7bp]
+    \ifcase#2\relax
+      \draw[fill=white] (0,0) circle (.58mm);
+    \or
+      \draw[fill=white] (-.53,-.53) rectangle (.53,.53);
+    \or
+      \draw[fill=white] (0,.72) -- (-.67,-.46) -- (.67,-.46) -- cycle;
+    \fi
+  \end{scope}}
+\newenvironment{cpPlots}[3]{%
+  \begin{tikzpicture}[pt canvas,>=Stealth,
+    cp tick/.style={font=\ptTick},
+    cp note/.style={font=\ptTick,fill=white,inner sep=.45mm},
+    cp thin/.style={draw=ptMain,line width=.85bp},
+    cp warm/.style={draw=ptAlt,line width=.85bp}]
+  \pgfmathsetmacro{\cpHalf}{\ptSpan/2}
+  \pgfmathsetmacro{\cpCol}{\ptWidthFor{#1}}
+  \pgfmathsetmacro{\cpStride}{\cpCol+\ptColGap}
+  \def\cpMinLeft{0}
+  \pgfmathsetmacro{\cpY}{(#2)/10}
+  \pgfmathsetmacro{\cpTop}{16+#2}
+  \pgfmathsetmacro{\cpKeyY}{\cpTop+6}
+  \def\cpBottom{0}\ifnum#1=1\relax\def\cpBottom{5.5}\fi
+  \path[use as bounding box](0,\cpBottom) rectangle (\ptSpan,{\cpTop+#3});
+}{\end{tikzpicture}}
+% 暂时恢复画布外的字体。每个刻度单独排成一行，竖盒的宽度即其中最大值。
+% 测量与绘制共用同一份已格式化刻度，保留负号、末尾零和数学公式。
+\newcommand{\cpMeasureY}[1]{%
+  \settowidth{\ptTickWidth}{\pgfinterruptpicture
+    \vbox{\ptTick\foreach \yy/\txt in {#1}{\hbox{\ptTickText{\txt}}}}%
+  \endpgfinterruptpicture}%
+  \pgfmathsetmacro{\cpNameOffset}{(\ptTickInset+\the\ptTickWidth)/(1mm)+\ptNameGap}}
+% 子图编号从 0 起，后三项依次为子图题、横轴名、纵轴名。
+% 先声明刻度再画数据。横刻度可以先给出，收到纵刻度后一起定位。
+\newenvironment{cpAxis}[4]{%
+  \begin{scope}[shift={({#1*\cpStride},0)}]
+  \if\relax\detokenize{#2}\relax\else
+    \node[font=\ptSubTitle] at ({\cpCol/2},2.5) {#2};
+  \fi
+  \let\cpDrawXT\cpXT \let\cpDrawYT\cpYT
+  \def\cpPendingX{}%
+  \def\cpXT##1{\def\cpPendingX{\cpDrawXT{##1}}}%
+  \def\cpYT##1{%
+    \cpMeasureY{##1}%
+    \pgfmathsetmacro{\cpLeft}{max(\cpMinLeft,3.95+\cpNameOffset)}%
+    \pgfmathsetmacro{\cpX}{(\cpCol-3-\cpLeft)/10}%
+    \node[font=\ptAxisLabel] at ({\cpLeft+5*\cpX},8.2) {#3};
+    \node[font=\ptAxisLabel,rotate=90,anchor=south]
+      at ({\cpLeft-\cpNameOffset},{16+5*\cpY}) {#4};
+    \pgftransformshift{\pgfpoint{\cpLeft mm}{16mm}}%
+    \pgfsetxvec{\pgfpoint{\cpX mm}{0pt}}%
+    \pgfsetyvec{\pgfpoint{0pt}{\cpY mm}}%
+    \let\cpXT\cpDrawXT \let\cpYT\cpDrawYT
+    \cpPendingX\cpYT{##1}}%
+}{%
+  \draw[pt axis] (0,0) rectangle (10,10);
+  \end{scope}}
+\newcommand{\cpXT}[1]{\foreach \xx/\txt in {#1}{
+ \draw[pt axis] (\xx,0)--++(0,3bp);
+ \node[cp tick,below=1mm] at (\xx,0) {\txt};}}
+\newcommand{\cpYT}[1]{\foreach \yy/\txt in {#1}{
+ \draw[pt axis] (0,\yy)--++(3bp,0);
+ \node[cp tick,left=\ptTickInset] at (0,\yy) {\ptTickText{\txt}};}}
+\newcommand{\cpHundred}{\cpYT{0/0,2.5/25,5/50,7.5/75,10/100}}
+\newcommand{\cpTen}{\cpXT{0/0,2/2,4/4,6/6,8/8,10/10}}
+\newcommand{\cpUnit}{\cpYT{0/0,2.5/0.25,5/0.50,7.5/0.75,10/1.00}}
+\newcommand{\cpXGroups}{\cpXT{1.25/A,3.75/B,6.25/C,8.75/D}}
+\newcommand{\cpKey}[3]{\draw[#2] ({\cpHalf+#1},\cpKeyY)--++(8,0)
+   node[cp tick,right=1.2mm]{#3};}
+\newcommand{\cpSwatch}[3]{\fill[#2] ({\cpHalf+#1},{\cpKeyY-1.2}) rectangle ++(5,2.4)
+   ++(0,-1.2) node[cp tick,right=1.2mm,text=ptInk]{#3};}
+\newcommand{\cpDot}[3]{\fill[#3]({#1},{#2}) circle[radius=.65mm];}
+\newcommand{\cpRing}[3]{\draw[draw=#3,fill=white,line width=.8bp]({#1},{#2}) circle[radius=.7mm];}
+\newcommand{\cpBar}[4]{\fill[#4] ({#1-#2/2},0) rectangle ({#1+#2/2},{#3});}
+\newcommand{\cpVError}[4]{\draw[draw=#4,line width=.85bp]
+ ({#1},{#2})--({#1},{#3}) ({#1},{#2})++(-1.35mm,0)--++(2.7mm,0)
+ ({#1},{#3})++(-1.35mm,0)--++(2.7mm,0);}
+\newcommand{\cpHError}[4]{\draw[draw=#4,line width=.85bp]
+ ({#1},{#2})--({#3},{#2}) ({#1},{#2})++(0,-1.2mm)--++(0,2.4mm)
+ ({#3},{#2})++(0,-1.2mm)--++(0,2.4mm);}

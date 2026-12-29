@@ -1,0 +1,12 @@
+  \begin{tikzpicture}[pt canvas,>=stealth,text=black]
+  \foreach \xx/\txt in {0/信号分支,52/交叉不连接,104/反馈回路}{
+    \begin{scope}[xshift={\xx*1mm}]
+      \draw[black,->,line width=.46bp] (4,14)--(39,14);
+      \node[font=\ptCtrlText] at (21.5,1) {\txt};
+    \end{scope}}
+  \draw[black,->,line width=.46bp] (21.5,14)--(21.5,6);
+  \fill[black] (21.5,14) circle (.435mm);
+  \draw[black,->,line width=.46bp,pt over] (73.5,21) \ptCrossArc{73.5,14}{90}{-90} --(73.5,6);
+  \draw[black,->,line width=.46bp] (138,14)--(138,7)--(113,7)--(113,14);
+  \fill[black] (138,14) circle (.435mm);
+\end{tikzpicture}

@@ -1,0 +1,27 @@
+\newcommand{\lyBlock}[5]{%
+ \pgfmathsetmacro{\lxa}{#1*\lw+.45}
+ \pgfmathsetmacro{\lya}{#2*27+.45}
+ \pgfmathsetmacro{\lxb}{#3*\lw-.45}
+ \pgfmathsetmacro{\lyb}{#4*27-.45}
+ \ifnum#5=1\def\lbg{ptMain}\def\lfg{white}\else\def\lbg{ptIce}\def\lfg{ptMain}\fi
+ \fill[\lbg] (\lxa,\lya) rectangle (\lxb,\lyb);
+ \node[font=\ptTick,text=\lfg] at ({(\lxa+\lxb)/2},{(\lya+\lyb)/2}) {#5};}
+\newcommand{\lyCombo}[2]{\tplpanel{\begin{tikzpicture}[pt canvas]
+ \pgfmathsetmacro{\lw}{\ptSpan-.25}
+ \path[use as bounding box] (0,0) rectangle (\lw,27);
+ #2\end{tikzpicture}}{#1}}
+\begin{tplrow}{3}
+ \lyCombo{(a) 左右等高，宽比 $2:1$}{\lyBlock00{.667}11\lyBlock{.667}0112}
+ \lyCombo{(b) 左大右小，宽比 $3:2$}{\lyBlock00{.60}11\lyBlock{.60}0112}
+ \lyCombo{(c) 左一右二}{\lyBlock00{.6}11\lyBlock{.6}{.5}112\lyBlock{.6}01{.5}3}
+\end{tplrow}\vspace{2mm}
+\begin{tplrow}{3}
+ \lyCombo{(d) 上一下二}{\lyBlock0{.5}111\lyBlock00{.5}{.5}2\lyBlock{.5}01{.5}3}
+ \lyCombo{(e) 上二下一}{\lyBlock0{.5}{.5}11\lyBlock{.5}{.5}112\lyBlock001{.5}3}
+ \lyCombo{(f) 左一右四}{\lyBlock00{.5}11\lyBlock{.5}{.5}{.75}12\lyBlock{.75}{.5}113\lyBlock{.5}0{.75}{.5}4\lyBlock{.75}01{.5}5}
+\end{tplrow}\vspace{2mm}
+\begin{tplrow}{3}
+ \lyCombo{(g) 右侧跨两行}{\lyBlock{.4}0111\lyBlock0{.5}{.4}12\lyBlock00{.4}{.5}3}
+ \lyCombo{(h) 两列末行居中}{\lyBlock0{.666}{.5}11\lyBlock{.5}{.666}112\lyBlock0{.333}{.5}{.666}3\lyBlock{.5}{.333}1{.666}4\lyBlock{.25}0{.75}{.333}5}
+ \lyCombo{(i) 三列末行居中}{\lyBlock0{.5}{.333}11\lyBlock{.333}{.5}{.666}12\lyBlock{.666}{.5}113\lyBlock{.167}0{.5}{.5}4\lyBlock{.5}0{.833}{.5}5}
+\end{tplrow}

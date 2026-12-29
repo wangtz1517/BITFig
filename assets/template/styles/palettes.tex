@@ -1,0 +1,64 @@
+% 每行依次是编号、名称和 C01 至 C12 的 RGB 十六进制值，色值不要带井号。
+% C01--C08 用于分类，C09/C10 为中间色，C11/C12 为浅底。中性色跨方案共用。
+\newcommand{\tplDeclare}[3]{%
+  \expandafter\def\csname tplName@#1\endcsname{#2}%
+  \expandafter\def\csname tplList@#1\endcsname{#3}}
+\tplDeclare{A}{深蓝与绛红}{164F7F,841015,4C7FAA,B65346,177773,A46A17,795489,476A45,8AB1CF,DB9383,D2E2ED,F4D7CF}
+\tplDeclare{B}{靛蓝与青绿}{343D86,007569,5867AE,2C9080,824D82,996C12,356C99,AB595A,99A6D9,87CABC,E3E7F8,DAF1EA}
+\tplDeclare{C}{墨绿与赭石}{164F40,9D482D,487D60,C16D38,596794,888432,823854,357A89,94B9A1,DCAB82,DDECE2,F5E6D6}
+\tplDeclare{D}{藏蓝与琥珀}{182F58,A65806,3E689A,C3840A,007C79,9F3D45,735691,678039,93ACCC,EBC171,E1EAF5,FAECCE}
+\tplDeclare{E}{海蓝与珊瑚}{006D90,C14843,318DB2,CE7051,148674,875390,9C741A,374F85,8CC6DA,EEA58F,D6EEF5,FBE3DD}
+\tplDeclare{F}{紫罗兰与深青}{613B82,02656D,8662A7,248A91,AE4567,956F23,4667A0,578046,B8A1CD,82C3C6,EEE5F6,D7EDEC}
+\tplDeclare{G}{蓝灰与砖红}{405B73,953F35,65839B,B96855,417972,986D31,735679,606D44,A0B5C5,D4A297,E2EAF0,F3E1DD}
+\tplDeclare{H}{孔雀蓝与金棕}{005963,94601D,247F8C,BB8138,344F86,9E4340,667E3B,835476,81B9BE,DCB279,D3EBEC,F6E9D4}
+\tplDeclare{I}{鼠尾草绿与暖灰}{46634C,73574A,6A895F,977667,3F7388,A1554B,716288,918029,B1C7A8,CCB3A2,E6EFE1,F0E9E2}
+\tplDeclare{J}{石墨灰与雾蓝}{2E3844,456F97,666D79,6891AF,3A766F,8B5848,6A5780,797238,A8B0BA,A9C3DA,E8EBEE,E3EEF7}
+\definecolor{N01}{HTML}{000000}
+\definecolor{N02}{HTML}{41464D}
+\definecolor{N03}{HTML}{858D96}
+\definecolor{N04}{HTML}{E2E6EA}
+\definecolor{N05}{HTML}{FFFFFF}
+\newcommand{\tplName}[1]{\csname tplName@#1\endcsname}
+\newcommand{\tplCode}[1]{\csname tplCode@#1\endcsname}
+\newcommand{\tplColorID}[1]{C\ifnum#1<10 0\fi#1}
+\newcommand{\tplUsePalette}[1]{%
+  \ifcsname tplList@#1\endcsname\else
+    \PackageError{palettes}{Unknown palette #1}{Use one uppercase letter A to J.}%
+  \fi
+  \edef\tplCurrent{#1}%
+  \expandafter\tplLoadList\expandafter{\csname tplList@#1\endcsname}%
+  % 兼容既有绘图命令。每次换色后重新绑定别名，包括控制框图和阴影填充。
+  \colorlet{ptMain}{C01}\colorlet{ptAlt}{C02}%
+  \colorlet{ptAux}{C03}\colorlet{ptBrick}{C04}%
+  \colorlet{ptMist}{C09}\colorlet{ptCoral}{C10}%
+  \colorlet{ptIce}{C11}\colorlet{ptBlush}{C12}%
+  \colorlet{ptBand}{C11}\colorlet{ptNumber}{C01}%
+  \colorlet{ptOutline}{C01}\colorlet{ptStepLine}{C03}%
+  \colorlet{ptInk}{N01}\colorlet{ptRef}{N01}}
+\ExplSyntaxOn
+\cs_new_protected:Npn \tplLoadList #1 {
+  \clist_set:Nx \l_tmpa_clist {#1}
+  \int_compare:nNnF {\clist_count:N\l_tmpa_clist}={12}
+    {\PackageError{palettes}{Expected~12~colors}{Check~styles/palettes.tex}}
+  \int_step_inline:nn{12}{
+    \cs_set:cpx{tplCode@\tplColorID{##1}}{\clist_item:Nn\l_tmpa_clist{##1}}
+    \use:x{\exp_not:N\definecolor{\tplColorID{##1}}{HTML}{\tplCode{\tplColorID{##1}}}}
+  }
+}
+\ExplSyntaxOff
+% 各专业章默认轮换主题。指定 \TplSeries 后第 2--11 章将共用一套配色。
+\providecommand{\TplSeries}{}
+\newcount\tplChipNo
+\newcommand{\tplChipLine}[1]{%
+  \begingroup\tplChipNo=1\relax
+  \loop\ifnum\tplChipNo<13\relax
+  \edef\ptc{\tplColorID{\the\tplChipNo}}%
+  \textcolor{\ptc}{\rule{#1mm}{3.25mm}}%
+  \advance\tplChipNo by 1\relax
+  \repeat\endgroup}
+\newcommand{\tplChapterColor}[1]{%
+  \if\relax\TplSeries\relax\tplUsePalette{#1}\else\tplUsePalette{\TplSeries}\fi
+  \par\noindent\begingroup\ptSubTitle
+  \textcolor{C01}{\textbf{方案 \tplCurrent}}\quad\tplName{\tplCurrent}\hfill
+  \hyperref[gal:\tplCurrent]{\tplChipLine{6.4}}\par\endgroup}
+\tplUsePalette{A}

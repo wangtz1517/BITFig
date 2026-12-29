@@ -1,0 +1,19 @@
+\begin{cpPlots}{2}{40}{9}
+  \fill[ptMain] ({\cpHalf-18},\cpKeyY) circle (.75mm) node[right=2mm,cp tick,text=black]{A 组};
+  \draw[cp warm] ({\cpHalf+4},\cpKeyY)++(-.7,-.7) rectangle ++(1.4,1.4)
+      ++(0,-.7) node[right=1.2mm,cp tick,text=black]{B 组};
+  \begin{cpAxis}{0}{(a) 两组原始观测值}{指标 $x$}{指标 $y$}
+    \cpXY
+    \foreach \x/\y in {.8/2.7,1.7/4.3,2.3/4,2.6/4.9,3.1/4.5,4/5.4,4.5/6.5,5/5.9,6.1/6.4,6.2/7.5,7.5/7.3,8.7/8.4}{
+      \cpDot{\x}{\y}{ptMain}}
+    \foreach \x/\y in {1/1.2,1.4/1.8,2.2/2.2,3.2/2.1,3.6/2.9,4.1/2.5,5.5/3.2,6.1/4.1,6.8/3.2,7.5/4.4,8.1/4.3,9.2/4.9}{
+      \draw[cp warm] (\x,\y)++(-.7mm,-.7mm) rectangle ++(1.4mm,1.4mm);}
+  \end{cpAxis}
+  \begin{cpAxis}{1}{(b) 二维投影}{投影轴一}{投影轴二}
+    \cpXT{0/−5,2.5/−2.5,5/0,7.5/2.5,10/5}\cpYT{0/−5,2.5/−2.5,5/0,7.5/2.5,10/5}
+    \foreach \x/\y in {1.6/7.2,1.9/6,2.3/6.5,2.8/6.2,2.6/7.3,3.1/8.1,3.7/7.6,3/7.1,3.7/6.9,4.1/7.3,4.3/8.3,4.8/6.3}{
+      \cpDot{\x}{\y}{ptMain}}
+    \foreach \x/\y in {5.4/4,5.6/3,6/3.5,6.3/2.6,6.5/3.1,7.2/2.9,7.3/3.8,7.7/2.4,8/3.4,8.4/3,8.4/1.6,8.9/2.5}{
+      \draw[cp warm] (\x,\y)++(-.7mm,-.7mm) rectangle ++(1.4mm,1.4mm);}
+  \end{cpAxis}
+\end{cpPlots}

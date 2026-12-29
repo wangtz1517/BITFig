@@ -1,0 +1,29 @@
+% 部位标注。水平引线止于文字朝向部件的一侧，文字沿相反方向排开。
+% pt canvas 中坐标单位为 mm。留白从线端量到文字排版框，和字数无关。
+\providecommand{\ptCalloutGap}{1mm}
+\providecommand{\ptLeaderWidth}{0.65bp}
+\providecommand{\ptAnchorRadius}{0.75mm}
+% 可选节点样式、折点 x、水平段 y、线端 x、文字。用东/西锚点保持垂直居中。
+\providecommand{\ptLeaderLabel}[5][]{%
+  \ifdim#4mm<#2mm\relax
+    \node[inner sep=0pt,outer sep=0pt,anchor=east,xshift=-\ptCalloutGap,#1]
+      at (#4,#3) {#5};
+  \else
+    \node[inner sep=0pt,outer sep=0pt,anchor=west,xshift=\ptCalloutGap,#1]
+      at (#4,#3) {#5};
+  \fi}
+% 锚点 x、y，折点 x、y，水平段端点 x，标注文字。
+\providecommand{\ptCallout}[6]{%
+  \begin{scope}[line cap=round,line join=round]
+    \def\ptLeaderPath{(#1,#2) -- (#3,#4) -- (#5,#4)}%
+    % 黑线和所有柔光层共用同一条路径，圆点留在部件上。
+    \foreach \ptSpread/\ptAlpha in {
+      .82/.015,.75/.025,.68/.04,.61/.065,.54/.10,.47/.15,
+      .40/.22,.33/.32,.26/.46,.19/.63,.12/.81,.06/1}{
+      \draw[white,draw opacity=\ptAlpha,line width={\ptLeaderWidth+2*\ptSpread*1mm}]
+        \ptLeaderPath;
+      \fill[white,fill opacity=\ptAlpha] (#1,#2) circle[radius={\ptAnchorRadius+\ptSpread*1mm}];}
+    \draw[black,line width=\ptLeaderWidth] \ptLeaderPath;
+    \fill[black] (#1,#2) circle[radius=\ptAnchorRadius];
+    \ptLeaderLabel[text=ptInk]{#3}{#4}{#5}{#6}
+  \end{scope}}

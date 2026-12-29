@@ -1,0 +1,11 @@
+% 流程图按左上角原点、向下为正排布。默认 148 mm 宽，文字字号不随图形缩放。
+\tikzset{
+  pr chart/.style={pt canvas,y=-1mm,>=Stealth,
+    every node/.style={align=center,inner sep=0pt,outer sep=0pt,font=\ptTick,text=ptInk}},
+  pr box/.style={draw=ptAux,fill=white,line width=.52bp,minimum width=31mm,minimum height=8mm},
+  pr lead/.style={pr box,fill=ptIce,draw=ptMain,font=\ptCtrlHead},
+  pr edge/.style={draw=ptMain,line width=.64bp,->},
+  pr wire/.style={draw=ptInk,line width=.46bp,->},
+  pr aux/.style={draw=ptAux,dash pattern=on 2bp off 1.7bp,line width=.5bp},
+  pr note/.style={inner sep=.6mm,font=\ptCtrlText,fill=white}
+}

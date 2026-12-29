@@ -1,0 +1,17 @@
+% 两种读数的均值 m、差值 d。A=m-d/2，B=m+d/2。
+\def\dsMethods{1/1.5,2/-.5,3/-.5,4/1.5,5/.5,6/1.5,7/-.5,8/-.5,9/1.5}
+\begin{cpPlots}{2}{47}{3}
+ \begin{cpAxis}{0}{(a) 两种方法的配对读数}{方法 A}{方法 B}
+   \cpTen\dsScale
+   \draw[pt ref](0,0)--(10,10);
+   \node[cp tick] at (2.3,8.4){$y=x$};
+   \foreach \m/\d in \dsMethods{\cpRing{\m-\d/2}{\m+\d/2}{ptMain}}
+ \end{cpAxis}
+ \begin{cpAxis}{1}{(b) Bland--Altman 图}{两种方法的均值}{差值}
+   \cpTen\cpYT{0/−2,2/−1,4/0,6/1,8/2,10/3}
+   \draw[pt two](0,8.92)--(10,8.92) node[pos=.74,above=.85mm,cp tick]{上限 2.46};
+   \draw[pt one](0,5)--(10,5) node[pos=.24,above=.85mm,cp tick]{均值 0.50};
+   \draw[pt two](0,1.08)--(10,1.08) node[pos=.74,below=.85mm,cp tick]{下限 −1.46};
+   \foreach \m/\d in \dsMethods{\cpRing{\m}{4+2*\d}{ptMain}}
+ \end{cpAxis}
+\end{cpPlots}

@@ -1,0 +1,6 @@
+\begin{tikzpicture}[pt canvas,>=Stealth]
+ \foreach \i/\t in {0/整理数据,1/分析结果,2/独立复核}{
+ \filldraw[draw=ptMain,fill=ptIce!45,line width=.6bp] ({\i*47},0) rectangle ++(33,10);
+ \node[font=\ptAxisLabel] at ({\i*47+16.5},5) {\t};}
+ \foreach \i in {33,80}\draw[->,line width=.65bp] (\i,5)--++(14,0);
+\end{tikzpicture}

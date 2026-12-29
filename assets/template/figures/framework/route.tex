@@ -1,0 +1,9 @@
+\begin{tikzpicture}[pr chart]
+  \foreach \x/\stage/\result in {0/资料收集/原始记录,39/数据整理/分析样本,78/结果复核/核验记录,117/成果汇编/图表与报告}{
+    \node[pr lead] at ({\x+15.5},4) {\stage};
+    \draw[pr aux] ({\x+15.5},8)--({\x+15.5},14);
+    \node[pr box] at ({\x+15.5},18) {\result};
+  }
+  \foreach \x in {31,70,109} \draw[pr edge] (\x,4)--++(8,0);
+  \draw[pr wire] (93.5,0)--++(0,-7)--node[pr note]{记录不全}(54.5,-7)--(54.5,0);
+\end{tikzpicture}

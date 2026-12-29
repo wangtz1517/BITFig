@@ -1,0 +1,23 @@
+\begin{tikzpicture}[nw chart]
+  % 六个实参依次为起点 x、起点 y、终点 x、终点 y、份数、色名。条带厚度随份数变化。
+  \newcommand{\nwBand}[6]{%
+    \pgfmathsetmacro{\nwPitch}{.5*#5}
+    \pgfmathsetmacro{\nwMid}{.5*(#1+#3)}
+    \path[fill=#6] (#1,#2) .. controls (\nwMid,#2) and (\nwMid,#4) .. (#3,#4)
+       -- (#3,{#4+\nwPitch}) .. controls (\nwMid,{#4+\nwPitch}) and (\nwMid,{#2+\nwPitch})
+       .. (#1,{#2+\nwPitch}) -- cycle;}
+  \nwBand{24}{11}{61}{6}{60}{ptIce}
+  \nwBand{24}{41}{61}{42}{40}{ptBlush}
+  \nwBand{64}{6}{116}{0}{36}{ptMist}
+  \nwBand{64}{24}{116}{23}{24}{ptIce}
+  \nwBand{64}{42}{116}{40}{25}{ptCoral}
+  \nwBand{64}{54.5}{116}{57.5}{15}{ptBlush}
+  \fill[ptMain] (21,11) rectangle (24,61);
+  \node[anchor=east] at (19,36) {资料总量\\100 份};
+  \foreach \y/\num/\clr/\src in {6/60/ptMain/来源甲,42/40/ptAlt/来源乙}{
+    \fill[\clr] (61,\y) rectangle ++(3,{.5*\num});
+    \node[anchor=east] at (59,{\y+.25*\num}) {\src~\num};}
+  \foreach \y/\num/\clr/\state in {0/36/ptMain/直接纳入,23/24/ptAux/待核验,40/25/ptAlt/直接纳入,57.5/15/ptBrick/待核验}{
+    \fill[\clr] (116,\y) rectangle ++(3,{.5*\num});
+    \node[anchor=west] at (121,{\y+.25*\num}) {\state~\num};}
+\end{tikzpicture}

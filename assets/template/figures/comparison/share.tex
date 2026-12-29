@@ -1,0 +1,16 @@
+\begin{cpPlots}{2}{36}{9}
+  \cpSwatch{-43}{ptMain}{甲}\cpSwatch{-19}{ptAux}{乙}
+  \cpSwatch{5}{ptAlt}{丙}\cpSwatch{29}{C04}{丁}
+  \foreach \col/\inside/\txt in {0/0/{(a) 饼图},1/10/{(b) 环形图}}{
+    \begin{scope}[shift={({\col*\cpStride+\cpCol/2},29)}]
+      \foreach \a/\b/\c/\v in {90/-72/ptMain/45,-72/-180/ptAux/30,-180/-234/ptAlt/15,-234/-270/C04/10}{
+        \fill[fill=\c,draw=white,line width=.6bp]
+          (0,0)--(\a:18) arc[start angle=\a,end angle=\b,radius=18]--cycle;
+        \node[cp tick] at ({(\a+\b)/2}:22.5) {\v\%};}
+      \ifnum\col=1\relax
+        \fill[white](0,0)circle(\inside);
+        \node[align=center,font=\ptTick] at (0,0){样本量\\200};
+      \fi
+      \node[font=\ptSubTitle] at (0,-26.5) {\txt};
+    \end{scope}}
+\end{cpPlots}

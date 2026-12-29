@@ -1,0 +1,29 @@
+\begin{tikzpicture}[pt canvas,>=Stealth,font=\ptTick]
+  \draw[pr wire] (5,8)--(69,8) node[right=1mm] {$x$};
+  \draw[pr wire] (11,3)--(11,48) node[above=1mm] {$y$};
+  \node[below left=1mm] at (11,8) {$O$};
+  \draw[pr aux] (11,36)--(56,36)--(56,8);
+  \fill[ptMain] (56,36) circle (.75mm);
+  \draw[pr edge,line width=.9bp] (11,8)--node[above=1mm] {$\boldsymbol{r}$}(55.5,35.69);
+  \draw[pr wire] (26,8) arc[start angle=0,end angle=31.89,radius=15mm];
+  \node at (30,13) {$\theta$};
+  \node[above right=1mm] at (56,36) {$P(x_P,y_P)$};
+  \node[below=1mm] at (56,8) {$x_P$};
+  \node[left=1mm] at (11,36) {$y_P$};
+  \begin{scope}[shift={(80,0)}]
+    \draw[pr aux] (2,5)--(67,5);
+    \draw[pr outline] (2,5)--(67,31);
+    \draw (16,5) arc[start angle=0,end angle=21.8,radius=14mm];
+    \node at (21,8.6) {$\alpha$};
+    \begin{scope}[shift={(37,19)},rotate=21.8]
+      \draw[pr outline,fill=ptIce] (-9,0) rectangle (9,11);
+      \draw[pr edge,line width=1bp] (0,0)--(0,25) node[above=1mm] {$\boldsymbol{N}$};
+      \fill[ptMain] (0,0) circle (.55mm);
+      \coordinate (centre) at (0,5.5);
+    \end{scope}
+    \draw[->,ptAlt,line width=1bp] (centre)--++(0,-19) node[below=1mm,text=ptAlt] {$m\boldsymbol{g}$};
+    \fill[ptInk] (centre) circle (.65mm);
+  \end{scope}
+  \node[font=\ptSubTitle] at (37,-4) {(a) 位置矢量};
+  \node[font=\ptSubTitle] at (114,-4) {(b) 重力与支持力};
+\end{tikzpicture}

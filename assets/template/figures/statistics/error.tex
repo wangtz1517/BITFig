@@ -1,0 +1,15 @@
+% 每组以均值加上 -2、-2、0、2、2 得到五次观测。
+\begin{cpPlots}{2}{46}{3}
+ \begin{cpAxis}{0}{(a) 均值与标准差}{组别}{指标值}
+   \dsGroups
+   \foreach \x/\y in {2/3,5/6,8/7}{
+     \cpBar{\x}{1.54}{\y}{ptMist}
+     \cpVError{\x}{\y-2}{\y+2}{ptMain}}
+ \end{cpAxis}
+ \begin{cpAxis}{1}{(b) 均值与 95\% 置信区间}{组别}{指标值}
+   \dsGroups
+   \foreach \x/\y in {2/3,5/6,8/7}{
+     \cpVError{\x}{\y-2.483}{\y+2.483}{ptMain}
+     \cpDot{\x}{\y}{ptMain}}
+ \end{cpAxis}
+\end{cpPlots}

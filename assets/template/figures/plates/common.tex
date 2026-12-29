@@ -1,0 +1,66 @@
+% 坐标单位为微米。先按物理视野确定单位，再画结构和标尺。此处不使用显微照片。
+\newcommand{\plSpots}[1]{%
+ \foreach \x/\y/\a/\b/\ang in {
+  6/12/8/4/25,7/42/5/7/35,9/81/7/4/50,19/66/5/8/65,33/85/10/5/35,
+  31/29/7/4/120,45/47/11/7/20,52/12/7/4/50,54/80/8/5/130,
+  73/58/8/4/105,67/34/5/7/30,89/83/7/5/60,90/41/10/6/40,
+  98/63/11/7/18,96/14/8/5/40,111/29/6/4/15,114/89/9/5/20,
+  128/51/8/5/55,135/23/7/4/150,149/68/8/5/170,153/92/7/4/90,147/5/5/6/90}{
+   \begin{scope}[shift={(\x,\y)},rotate=\ang]
+    \ifnum#1=0
+     \fill[white!44!black] (0,0) ellipse ({\a*1.24} and {\b*1.24});
+     \fill[white!75!black] (0,0) ellipse ({\a} and {\b});
+     \fill[white!50!black] (1,-.4) ellipse ({\a*.54} and {\b*.52});
+     \fill[white!90!black] (-2,1) circle (1.15);
+    \else
+     \ifnum#1=2\else
+      \fill[ptAux!60!black] (0,0) ellipse ({\a*1.2} and {\b*1.2});
+      \fill[ptMist] (0,0) ellipse ({\a} and {\b});
+      \fill[ptMain] (0,0) ellipse ({\a*.8} and {\b*.8});
+     \fi
+     \ifnum#1=1\else
+       \fill[ptCoral] (1,-.4) ellipse ({\a*.43} and {\b*.42});
+       \fill[ptBlush] (-2,1.6) circle (1.35);
+     \fi
+    \fi
+   \end{scope}}}
+\newcommand{\plView}[2]{%
+  \pgfmathsetmacro{\un}{(\ptSpan-.3)*#1/160}
+  \begin{tikzpicture}[x=\un mm,y=\un mm,inner sep=0pt,outer sep=0pt]
+   \clip (0,0) rectangle ({160/#1},{100/#1});
+   \fill[black!88] (0,0) rectangle ({160/#1},{100/#1});
+   \begin{scope}[shift={({-40*(#1-1)},{-25*(#1-1)})}]
+    \plSpots{#2}
+   \end{scope}
+   \ifnum#2=0\ifnum#1=1
+    \draw[white,line width=.8bp] (40,25) rectangle (120,75);
+   \fi\fi
+   \begin{scope}[shift={({160/#1},{0})},x=1mm,y=1mm]
+    \fill[black,opacity=.76] (-23,0) rectangle (0,8.6);
+    \draw[white,line width=1.55bp] ({-11.5-10*\un},2)--({-11.5+10*\un},2);
+    \node[white,font=\ptTick] at (-11.5,5.5) {20\,$\mu$m};
+   \end{scope}
+  \end{tikzpicture}}
+% 模拟图像分割。每行记录四个椭圆的中心、长半轴和短半轴。
+\def\plDataA{8/7/3/2,19/15/6/4,32/10/3/5,39/19/5/3}
+\def\plDataB{7/16/3/5,18/7/6/3,30/15/4/4,41/10/5/2}
+\def\plDataC{9/11/7/3,21/18/3/3,25/7/4/3,39/13/6/6}
+\newcommand{\plSegment}[4]{%
+ \begin{scope}[shift={(#1,#2)}]
+ \ifnum#3=2\fill[black!88] (0,0) rectangle (48,25);\else
+   \fill[ptIce!56] (0,0) rectangle (48,25);
+   \foreach \jj in {1,...,23}{
+     \fill[ptAux!27] ({2+mod(37*\jj,44)},{2+mod(5*\jj,21)}) circle (.45);}
+ \fi
+ \foreach \x/\y/\a/\b in #4{
+   \ifnum#3=2\fill[white] (\x,\y) ellipse ({\a} and {\b});
+   \else
+    \fill[ptMain!30] (\x,\y) ellipse ({\a+.45} and {\b+.45});
+    \fill[ptAux] (\x,\y) ellipse ({\a} and {\b});
+    \fill[ptMain!86] (\x,\y) ellipse ({.75*\a} and {.75*\b});
+    \ifnum#3=3
+      \draw[ptAlt,line width=.85bp,preaction={draw=white,line width=1.6bp}] (\x,\y) ellipse ({\a} and {\b});
+      \draw[white,line width=.7bp] (\x-1,\y)--(\x+1,\y) (\x,\y-1)--(\x,\y+1);
+    \fi
+   \fi}
+ \end{scope}}

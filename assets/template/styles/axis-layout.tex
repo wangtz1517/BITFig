@@ -1,0 +1,25 @@
+% 独立数据图。用 XeLaTeX 的实际字体度量每个已格式化的纵轴刻度。
+% \BITFigYTicks 传入一个命令，按顺序对每个 {位置}{刻度文字} 执行一次。
+\newsavebox{\BITFigYLabel}
+\newlength{\BITFigLeft}
+\newlength{\BITFigWidth}
+\newlength{\BITFigCandidate}
+\newcommand{\BITFigMeasureTick}[2]{%
+  \settowidth{\BITFigCandidate}{\ptTickText{#2}}%
+  \ifdim\BITFigCandidate>\ptTickWidth \ptTickWidth=\BITFigCandidate\fi}
+\newcommand{\BITFigLayout}[1]{%
+  \sbox{\BITFigYLabel}{{\ptAxisLabel #1}}%
+  \ptTickWidth=0pt\relax
+  \ptTick
+  \BITFigYTicks{\BITFigMeasureTick}%
+  \setlength{\BITFigLeft}{\dimexpr .9mm+\ptTickWidth+\ptTickInset\relax}%
+  \ifdim\wd\BITFigYLabel>0pt
+    \addtolength{\BITFigLeft}{\dimexpr\ht\BITFigYLabel+\dp\BITFigYLabel+\ptNameGap mm\relax}%
+  \fi
+  \setlength{\BITFigWidth}{\dimexpr\linewidth-\BITFigLeft-3mm\relax}%
+  \ifdim\BITFigWidth<\dimexpr\BITFigTickLength*2\relax
+    \PackageError{BITFig}{No space for the plot after measuring Y ticks}{Increase the panel width or use shorter units.}%
+  \fi}
+\newcommand{\BITFigDrawTick}[2]{%
+  \node[font=\ptTick,anchor=east,xshift=-\ptTickInset] at (0,#1) {\ptTickText{#2}};
+  \draw[pt axis] (0,#1)--++(\BITFigTickLength,0);}

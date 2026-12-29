@@ -1,0 +1,26 @@
+\begin{cpPlots}{1}{44}{3}
+  % 左右两组刻度分别测宽。右轴位置保留在原来的 12.5 mm 留白处。
+  \def\cvLeftTicks{0/10,2.5/15,5/20,7.5/25,10/30}
+  \def\cvRightTicks{0/20,2.5/40,5/60,7.5/80,10/100}
+  \expandafter\cpMeasureY\expandafter{\cvLeftTicks}
+  \pgfmathsetmacro{\cpLeft}{3.95+\cpNameOffset}
+  \pgfmathsetmacro{\cpX}{(\ptSpan-12.5-\cpLeft)/10}
+  \begin{scope}[shift={(\cpLeft,16)},x=\cpX mm,y=4.4mm]
+    \cpTen
+    \expandafter\cpYT\expandafter{\cvLeftTicks}
+    \node[font=\ptAxisLabel,text=ptMain,rotate=90,anchor=south]
+      at ([xshift=-\cpNameOffset mm]0,5){温度 (℃)};
+    \expandafter\cpMeasureY\expandafter{\cvRightTicks}
+    \foreach \y/\t in \cvRightTicks {
+       \draw[pt axis](10,\y)--++(-3bp,0);
+       \node[cp tick,right=\ptTickInset] at (10,\y) {\ptTickText{\t}};}
+    \node[font=\ptAxisLabel] at ([yshift=-8mm]5,0){时间 (h)};
+    \node[font=\ptAxisLabel,text=ptAlt,rotate=90,anchor=north]
+      at ([xshift=\cpNameOffset mm]10,5){相对湿度 (\%)};
+    \draw[pt one] plot[domain=0:10,samples=80](\x,{4.7-2.7*cos(29*\x)});
+    \draw[pt two] plot[domain=0:10,samples=80](\x,{4.6+2*cos(29*\x-20)+.28*sin(112*\x)});
+    \draw[pt one](4.8,9)--++(8mm,0)node[right=1.2mm,cp tick]{温度（左轴）};
+    \draw[pt two](7,9)--++(8mm,0)node[right=1.2mm,cp tick]{相对湿度（右轴）};
+    \draw[pt axis](0,0)rectangle(10,10);
+  \end{scope}
+\end{cpPlots}

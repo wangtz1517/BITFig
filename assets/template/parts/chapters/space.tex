@@ -1,0 +1,73 @@
+% !TeX root = ../../绘图模板.tex
+\chapter{轨迹与空间场图}
+\label{ch:sp}
+\tplChapterColor{H}
+\begingroup
+\input{figures/space/common.tex}
+轨迹图展示位置与运动方向，空间场图展示同一物理量在不同位置的取值。
+
+\section{平面轨迹与相图}
+两轴等比例绘制。虚线框标出放大范围，局部图沿用原坐标值、线型和单位。
+
+\begin{tplfigure}{space:detail}{平面轨迹及局部放大}{Planar trajectories and a magnified region}
+\input{figures/space/detail.tex}%
+\end{tplfigure}
+\FloatBarrier
+\subsection{相平面上的演化方向}
+在两个状态变量构成的平面内，用空心圆表示初值，沿轨迹标明演化方向。左图轨迹逐渐趋近原点，右图轨迹闭合。图中展示的是选定初值下的行为。
+
+\begin{tplfigure}{space:phase}{两种系统的相平面轨迹}{Phase portraits for two systems}
+\input{figures/space/phase.tex}%
+\end{tplfigure}
+\FloatBarrier
+
+\clearpage
+\section{方向分布与矢量场}
+\subsection{极坐标曲线与玫瑰图}
+极角从右侧起，沿逆时针方向增加。左图的半径表示响应幅值，右图将观测方向划分为八个等角扇区，用半径表示各区间的样本占比。扇区面积不表示占比。
+
+\begin{tplfigure}{space:polar}{极坐标表示的幅值与方向频率}{Directional response and frequency in polar coordinates}
+\input{figures/space/polar.tex}%
+\end{tplfigure}
+\FloatBarrier
+\subsection{等值线与梯度方向}
+同一标量场 $f(x,y)=(x^2+y^2)/2$ 可用等值线表示数值分布，也可用矢量表示变化方向。右图箭长与梯度模长成正比，右上方给出单位矢量的长度。
+
+\begin{tplfigure}{space:gradient}{标量场的等值线与梯度场}{Contours and gradient vectors of a scalar field}
+\input{figures/space/gradient.tex}%
+\end{tplfigure}
+\FloatBarrier
+
+\clearpage
+\section{三维形态与投影}
+\subsection{三维曲面与平面投影}
+下图仍采用 $z=(x^2+y^2)/2$，定义域为 $-1\leq x,y\leq 1$。左图用网格展示曲面起伏，右图沿 $z$ 轴观察相同数据。两图按网格中心的函数值着色。
+\begin{tplfigure}{space:surface}{同一函数的曲面图与俯视图}{Surface and top view of the same function}
+\input{figures/space/surface.tex}%
+\end{tplfigure}
+\FloatBarrier
+\subsection{三维轨迹与平面分量}
+三维视图显示空间形态，正投影便于读取坐标。轨迹绕轴两周，主色空心圆表示起点，对比色实心圆表示终点。俯视时两点重合，侧视时可区分。
+
+\begin{tplfigure}{space:helix}{螺旋轨迹及其两个正投影}{Helical path and two orthographic projections}
+\input{figures/space/helix.tex}%
+\end{tplfigure}
+\FloatBarrier
+
+\clearpage
+\section{空间分布与地理示意}
+\subsection{多时刻共享色标的云图}
+三个时刻在相同区域内取样，坐标、单位、色标范围均保持不变。示例中的峰值位置向右移动，幅值逐渐降低。若各图单独归一化，峰值变化将难以辨认。
+
+\begin{tplfigure}{space:fields}{不同时刻的归一化场强分布}{Normalised field strength at three times}
+\input{figures/space/fields.tex}%
+\end{tplfigure}
+\FloatBarrier
+\subsection{区域分布、采样点与比例尺}
+以下为虚构的局部平面区域，图中每毫米代表实地 20 米。比例尺与区域一起缩放。正式地图还需交代底图来源、坐标系统、投影和采样时间。
+
+\begin{tplfigure}{space:map}{示例区域分区与采样点位置}{Zones and sampling sites in a fictitious area}
+\input{figures/space/map.tex}%
+\end{tplfigure}
+\FloatBarrier
+\endgroup

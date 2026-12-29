@@ -1,0 +1,15 @@
+\begin{cpPlots}{2}{40}{9}
+  \cpSwatch{-24}{ptAux}{第一类}\cpSwatch{3}{ptAlt}{第二类}
+  \begin{cpAxis}{0}{(a) 绝对量堆叠}{组别}{数量}
+    \cpXGroups\cpHundred
+    \foreach \x/\a/\b in \cpCounts{
+      \cpBar{\x}{1.36}{(\a+\b)/10}{ptAlt}
+      \cpBar{\x}{1.36}{\a/10}{ptAux}}
+  \end{cpAxis}
+  \begin{cpAxis}{1}{(b) 百分比堆叠}{组别}{占比 (\%)}
+    \cpXGroups\cpHundred
+    \foreach \x/\a/\b in \cpCounts{
+      \cpBar{\x}{1.36}{10}{ptAlt}
+      \cpBar{\x}{1.36}{10*\a/(\a+\b)}{ptAux}}
+  \end{cpAxis}
+\end{cpPlots}

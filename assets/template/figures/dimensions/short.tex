@@ -1,0 +1,11 @@
+\newcommand{\lyStrip}[2]{%
+  \begin{tikzpicture}[pt canvas]
+    \pgfmathsetmacro{\lyW}{(#1)*\ptSpan}
+    \fill[ptIce!60] (0,0) rectangle (\lyW,8);
+    \fill[ptMain] (0,0) rectangle (1.3,8);
+    \node[font=\ptTick] at ({.5*\lyW},4) {#2\qquad \pgfmathprintnumber[fixed,precision=2]{\lyW}~mm};
+  \end{tikzpicture}\par\vspace{.9mm}}
+\lyStrip{1}{通栏图\quad 100\%}
+\lyStrip{.9}{宽图\quad 90\%}
+\lyStrip{.75}{中图\quad 75\%}
+\lyStrip{.6}{窄图\quad 60\%}

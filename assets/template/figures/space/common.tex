@@ -1,0 +1,13 @@
+% 除局部 scope 指定数据坐标外，长度均按毫米设置，文字和线宽不参与缩放。
+\tikzset{sp arrow/.style={-{Stealth[length=2.1mm,width=1.7mm]}},
+  sp guide/.style={draw=ptAux!75,line width=.42bp},
+  sp note/.style={font=\ptTick,fill=white,inner sep=.5mm}}
+\newcommand{\spLegend}[2]{%
+  \begin{scope}[shift={(#1,#2)}]
+    \foreach \i in {0,...,39}{
+      \pgfmathtruncatemacro{\spLevel}{round(2.5*(\i+.5))}
+      \fill[ptMain!\spLevel!ptIce] (1.6*\i,0) rectangle ++(1.625,3);}
+    \draw[line width=.4bp,black!70] (0,0) rectangle (64,3);
+    \foreach \v in {0,0.25,0.5,0.75,1}
+      \draw[black,line width=.4bp] (64*\v,0)--++(0,-.8) node[below=.75mm,font=\ptTick]{\v};
+  \end{scope}}

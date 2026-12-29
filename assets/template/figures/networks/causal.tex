@@ -1,0 +1,15 @@
+\begin{tikzpicture}[nw chart]
+  \node[nw dot] (Z) at (36,5) {$Z$};
+  \node[nw dot] (X) at (7,28) {$X$};
+  \node[nw dot,nw highlight] (Y) at (65,28) {$Y$};
+  \node[nw dot] (M) at (36,49) {$M$};
+  \foreach \i/\j in {Z/X,Z/Y,X/Y,X/M,M/Y}\draw[nw arc] (\i)--(\j);
+  \node[nw vertex,minimum width=24mm] (gap) at (113,6) {供需缺口};
+  \node[nw vertex,minimum width=24mm] (sup) at (92,45) {供给量};
+  \node[nw vertex,minimum width=24mm] (rate) at (134,45) {生产速率};
+  \draw[nw arc] (gap)--node[right=1mm] {$+$}(rate);
+  \draw[nw arc] (rate)--node[below=1mm] {$+$}(sup);
+  \draw[nw arc] (sup)--node[left=1mm,text=ptAlt] {$-$}(gap);
+  \node[nw sub] at (36,61) {(a) 直接与间接路径};
+  \node[nw sub] at (113,61) {(b) 供需调节};
+\end{tikzpicture}

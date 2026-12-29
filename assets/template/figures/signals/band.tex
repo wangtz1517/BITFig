@@ -1,0 +1,21 @@
+% 五条轨迹按中心曲线上下对称，带宽随横轴而变。
+\def\cvMean#1{4+.3*(#1)+1.15*sin(60*(#1))}
+\def\cvBand#1{1.28+.6*cos(90*(#1))}
+\begin{cpPlots}{2}{43}{9}
+ \cpKey{-49}{draw=ptAux,line width=.7bp}{单次观测}
+ \cpKey{-15}{pt one}{均值}\cpSwatch{12}{ptIce}{最小值至最大值}
+ \begin{cpAxis}{0}{(a) 五次重复观测}{时间 (s)}{指标值}
+   \cpTen\cvV
+   \foreach \k in {-1,-.5,0,.5,1}{
+     \draw[ptAux,line width=.7bp] plot[domain=0:10,samples=65]
+       (\x,{\cvMean{\x}+\k*(\cvBand{\x})});}
+ \end{cpAxis}
+ \begin{cpAxis}{1}{(b) 均值与取值范围}{时间 (s)}{指标值}
+   \cpTen\cvV
+   \begin{scope}[on background layer]
+     \fill[ptIce] plot[domain=0:10,samples=65] (\x,{\cvMean{\x}+(\cvBand{\x})})
+       -- plot[domain=10:0,samples=65] (\x,{\cvMean{\x}-(\cvBand{\x})})--cycle;
+   \end{scope}
+   \draw[pt one] plot[domain=0:10,samples=65] (\x,{\cvMean{\x}});
+ \end{cpAxis}
+\end{cpPlots}

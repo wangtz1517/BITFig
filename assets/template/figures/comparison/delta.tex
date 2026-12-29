@@ -1,0 +1,17 @@
+\begin{cpPlots}{2}{41}{9}
+  \cpSwatch{-32}{ptMain}{增加}\cpSwatch{-10}{ptAlt}{减少}\cpSwatch{12}{ptAux}{总量}
+  \begin{cpAxis}{0}{(a) 正负双向柱状图}{组别}{变化量}
+    \cpXGroups\cpYT{0/−3,2.5/−1.5,5/0,7.5/1.5,10/3}
+    \foreach \x/\v/\c in {1.25/2.7/ptMain,3.75/-1.2/ptAlt,6.25/2.1/ptMain,8.75/-1.5/ptAlt}{
+      \fill[\c] ({\x-.63},5) rectangle ({\x+.63},{5+5*\v/3});}
+    \draw[pt axis](0,5)--(10,5);
+  \end{cpAxis}
+  \begin{cpAxis}{1}{(b) 瀑布图}{阶段}{累计值}
+    \cpXT{1/起始,3/甲,5/乙,7/丙,9/结束}\cpHundred
+    \foreach \x/\a/\b/\c/\txt in {1/0/4/ptAux/40,3/4/6.5/ptMain/+25,5/6.5/5.5/ptAlt/−10,7/5.5/7/ptMain/+15,9/0/7/ptAux/70}{
+      \fill[\c] ({\x-.58},\a) rectangle ({\x+.58},\b);
+      \node[cp tick,above=1mm] at (\x,{max(\a,\b)}) {\txt};}
+    \foreach \x/\y in {1/4,3/6.5,5/5.5,7/7}
+      \draw[pt ref] ({\x+.58},\y)--({\x+1.42},\y);
+  \end{cpAxis}
+\end{cpPlots}

@@ -1,0 +1,22 @@
+\begin{tikzpicture}[pr chart]
+  \path[use as bounding box] (-4,0) rectangle (144,71);
+  \tikzset{pr end/.style={pr lead,rounded corners=3.8mm,minimum width=23mm},
+    pr io/.style={pr box,trapezium,trapezium stretches,trapezium left angle=70,trapezium right angle=110,minimum width=54mm}}
+  \node[pr end] (st) at (32,4) {开始};
+  \node[pr io] (in) at (32,18) {输入 $x_0$、容差 $\varepsilon>0$、正整数 $K$};
+  \node[pr box] (init) at (32,32) {置 $k=0$};
+  \node[pr box,minimum width=42mm,minimum height=11mm] (loop) at (32,49) {计算 $x_{k+1}=f(x_k)$\\$d_k=\lvert x_{k+1}-x_k\rvert$};
+  \node[pr box] (inc) at (32,67) {令 $k\gets k+1$};
+  \node[diamond,aspect=2.8,draw=ptMain,fill=ptIce,minimum width=51mm,minimum height=18mm] (cond) at (108,49) {$d_k\leq\varepsilon$ 或 $k+1\geq K$？};
+  \node[pr io,minimum width=54mm] (save) at (108,29) {输出 $x_{k+1}$ 及退出原因};
+  \node[pr end] (stop) at (108,12) {结束};
+  \draw[pr wire] (st)--(in);
+  \draw[pr wire] (in)--(init);
+  \draw[pr wire] (init)--(loop);
+  \draw[pr wire] (loop)--(cond);
+  \draw[pr wire] (cond)--node[right=1mm]{是}(save);
+  \draw[pr wire] (save)--(stop);
+  \draw[pr wire] (cond.south)--node[right=1mm]{否}(108,67)--(inc.east);
+  \draw[pr wire] (inc.north)--(loop.south);
+
+\end{tikzpicture}

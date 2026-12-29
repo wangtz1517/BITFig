@@ -1,0 +1,22 @@
+\begin{tikzpicture}[nw chart]
+  \tikzset{nw latent/.style={ellipse,minimum width=28mm,minimum height=12mm,draw=ptMain,fill=ptIce,line width=.66bp},
+    nw err/.style={circle,minimum size=7mm,draw=ptAux,fill=white,line width=.45bp}}
+  \node[nw latent] (a) at (49,14) {潜变量 $\xi_1$};
+  \node[nw latent] (b) at (49,56) {潜变量 $\xi_2$};
+  \node[nw latent,nw highlight] (c) at (97,35) {目标 $\eta$};
+  \draw[nw arc,<->] (a.south) to[out=-120,in=120] node[left=1mm] {$\phi_{12}$} (b.north);
+  \draw[nw arc] (a)--node[above=1mm] {$\gamma_1$} (c);
+  \draw[nw arc] (b)--node[below=1mm] {$\gamma_2$} (c);
+  \node[nw err] (z) at (97,12) {$\zeta$};
+  \draw[nw arc] (z)--(c);
+  \foreach \i/\y/\from in {1/6/a,2/22/a,3/48/b,4/64/b}{
+    \node[nw box,minimum width=12mm] (x) at (22,\y) {$x_{\i}$};
+    \node[nw err] (e) at (4,\y) {$\delta_{\i}$};
+    \draw[nw arc] (\from)--(x);
+    \draw[nw arc] (e)--(x);}
+  \foreach \i/\y in {1/24,2/46}{
+    \node[nw box,minimum width=12mm] (y) at (126,\y) {$y_{\i}$};
+    \node[nw err] (eps) at (144,\y) {$\varepsilon_{\i}$};
+    \draw[nw arc] (c)--(y);
+    \draw[nw arc] (eps)--(y);}
+\end{tikzpicture}

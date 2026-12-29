@@ -1,0 +1,80 @@
+% !TeX root = ../../绘图模板.tex
+\chapter{类别比较与变量关系图}
+\label{ch:cmp}
+\tplChapterColor{E}
+\begingroup
+\input{figures/comparison/common.tex}
+\section{总量、分组与构成}
+图\ref{cmp:groups}左图比较四组总量，右图并列显示各组中两类样本的数量。柱底从零开始，两图共用同一纵轴范围。组内两柱靠近，组间空隙留得更宽。
+
+\begin{tplfigure}{cmp:groups}{各组总量与分类数量对比}{Totals and counts by category}
+\input{figures/comparison/groups.tex}%
+\end{tplfigure}
+\FloatBarrier
+图\ref{cmp:stack}中，左图保留了各组总量的差异。右图将每组两类数量之和作为分母，适合比较组成比例。若某组总量为零，应将该组比例标注为缺失。
+
+\begin{tplfigure}{cmp:stack}{同一组数据的绝对量与百分比堆叠}{Stacked counts and proportions}
+\input{figures/comparison/stack.tex}%
+\end{tplfigure}
+\FloatBarrier
+
+\clearpage
+\section{排序、配对与增减}
+图\ref{cmp:rank}把类别名称放在左侧。横向条形图按第二期数值降序排列，哑铃图沿用这一顺序。圆点和方块分别对应两个时期，连线将同一对象的观测值配成一对。
+
+\begin{tplfigure}{cmp:rank}{按第二期指标值排序的组间比较}{Ranked and paired observations}
+\input{figures/comparison/rank.tex}%
+\end{tplfigure}
+\FloatBarrier
+图\ref{cmp:delta}给出两种增减关系。左图分别计算各组第二期与第一期的差值。右图用虚线标出上一步的期末值，三个分项使总量从 40 变为 65、55 和 70。
+
+\begin{tplfigure}{cmp:delta}{分组变化量与分项累计示例}{Signed differences and a waterfall example}
+\input{figures/comparison/delta.tex}%
+\end{tplfigure}
+\FloatBarrier
+
+\clearpage
+\section{比例与多变量对比}
+图\ref{cmp:share}的四类互斥且合计为 100\%。扇区按占比由大到小排列，图例顺序与顺时针方向一致。类别较多、差异很小时，可改用按大小排序的横向条形图。
+
+\begin{tplfigure}{cmp:share}{四类样本的构成比例}{Sample composition in four categories}
+\input{figures/comparison/share.tex}%
+\end{tplfigure}
+\FloatBarrier
+图\ref{cmp:bubble}中，棒棒糖图用线段标示以零为起点的指标值。气泡图增加第三个变量，每个标记的面积与样本量 $n$ 成正比，因此圆的半径与 $\sqrt{n}$ 成正比。
+
+\begin{tplfigure}{cmp:bubble}{点的位置与面积对数值的表达}{Value by position and sample size by area}
+\input{figures/comparison/bubble.tex}%
+\end{tplfigure}
+\FloatBarrier
+
+\clearpage
+\section{拟合曲线与残差}
+图\ref{cmp:fit}左图绘出九个观测点及最小二乘直线，右图显示同一组数据的残差。两图横轴范围相同，便于核查观测值位于拟合线上方还是下方。残差定义为 $e=y-\hat y$。
+
+\begin{tplfigure}{cmp:fit}{线性拟合及其残差}{Linear regression and residuals}
+\input{figures/comparison/fit.tex}%
+\end{tplfigure}
+\FloatBarrier
+图\ref{cmp:predict}左图以观测值和预测值为两轴。黑色虚线表示理想的一致关系，两轴采用相同尺度。右图给出一条非线性模型曲线，空心圆表示独立列出的示例观测点。
+
+\begin{tplfigure}{cmp:predict}{一致性参考线与非线性关系}{Identity line and nonlinear relationship}
+\input{figures/comparison/predict.tex}%
+\end{tplfigure}
+\FloatBarrier
+
+\clearpage
+\section{分组散点与多变量矩阵}
+在图\ref{cmp:groupscatter}中，颜色与标记形状同时表示组别。左图保留原始坐标，右图只展示低维投影的排版。两幅示意图的数据相互独立，投影坐标不沿用原变量的单位。
+
+\begin{tplfigure}{cmp:groupscatter}{分组散点与降维投影示例}{Grouped observations and projected coordinates}
+\input{figures/comparison/groupscatter.tex}%
+\end{tplfigure}
+\FloatBarrier
+图\ref{cmp:pairs}将三个变量两两配对。行变量为纵轴，列变量为横轴，各轴范围均为 0 至 10。对角线上只写变量名，关于对角线对称的两格交换了横纵坐标。
+
+\begin{tplfigure}{cmp:pairs}{三个变量的散点矩阵}{Scatterplot matrix of three variables}
+\input{figures/comparison/pairs.tex}%
+\end{tplfigure}
+\FloatBarrier
+\endgroup

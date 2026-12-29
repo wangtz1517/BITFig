@@ -1,0 +1,20 @@
+\begin{tikzpicture}[nw chart]
+  \node[nw key] (root) at (36,6) {研究资料};
+  \foreach \x/\type/\one/\two in {17/一手资料/访谈录音/观察笔记,55/二手资料/统计年鉴/文献综述}{
+    \node[nw box] (branch) at (\x,23) {\type};
+    \draw[nw tie] (root.south)--(36,14.5)--(\x,14.5)--(branch.north);
+    \foreach \y/\itemname in {38/\one,51/\two}{
+      \node[nw box,minimum width=21mm] (leaf) at ({\x+4},\y) {\itemname};
+      \draw[nw tie] ({\x-10},27)--({\x-10},\y)--(leaf.west);}}
+  \begin{scope}[shift={(80,0)}]
+    \foreach \n/\x/\y in {A/11/12,B/33/5,C/54/12,D/22/30,E/44/32,F/62/33,G/7/40}
+      \node[nw dot] (\n) at (\x,\y) {\n};
+    \foreach \first/\second/\width in {A/B/.52,B/C/.52,A/D/1.2,D/G/.52,D/B/.52,D/E/2.3,C/E/1.2,C/F/.52,E/F/1.2}
+      \draw[nw tie,line width=\width bp] (\first)--(\second);
+    \foreach \x/\w/\num in {3/.52/1,25/1.2/2,47/2.3/4}{
+      \draw[nw tie,line width=\w bp] (\x,51)--++(7,0);
+      \node[anchor=west] at ({\x+9},51) {\num 次};}
+  \end{scope}
+  \node[nw sub] at (36,62) {(a) 研究资料分类};
+  \node[nw sub] at (114,62) {(b) 团队间协作次数};
+\end{tikzpicture}

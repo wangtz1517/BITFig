@@ -1,0 +1,19 @@
+% 事件在第 1、3、5、7、9 月，删失在 4.5、8.5 月。风险集在事件前依次为 10、9、7、6、4。
+\begin{cpPlots}{1}{51}{3}
+ \def\cpMinLeft{24}% 横轴下方需给在险人数的表头留出空间。
+ \def\cpY{4}
+ \begin{scope}[yshift=8mm]
+ \begin{cpAxis}{0}{}{随访时间（月）}{生存概率}
+  \cpTen\cpUnit
+  \draw[pt one](0,10)-|(1,9)-|(3,8)-|(5,6.8571)-|(7,5.7143)-|(9,4.2857)--(10,4.2857);
+  \foreach \x/\y in {4.5/8,8.5/5.7143}{
+    \draw[ptAlt,line width=1.1bp](\x,\y)++(0,-1.4mm)--++(0,2.8mm);}
+  \draw[pt one](6.55,8.9)--++(8mm,0)node[cp tick,right=1.2mm]{生存概率};
+  \draw[ptAlt,line width=1.1bp](8.75,8.55)--(8.75,9.25);
+  \node[cp tick,right=1.4mm] at (8.75,8.9){删失};
+  \node[font=\ptAxisLabel,left=4mm] at ([yshift=-14mm]0,0){在险人数};
+  \foreach \t/\n in {0/10,2/9,4/8,6/6,8/5,10/3}
+    \node[cp tick] at ([yshift=-14mm]\t,0){\n};
+ \end{cpAxis}
+ \end{scope}
+\end{cpPlots}

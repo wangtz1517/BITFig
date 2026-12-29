@@ -1,0 +1,21 @@
+% 网格缩略图只描述占位比例，不能直接作为最终数据面板缩放使用。
+\newcommand{\lyCard}[2]{%
+ \begin{tikzpicture}[pt canvas]
+ \pgfmathsetmacro{\lyW}{\ptSpan-2}
+ \pgfmathsetmacro{\lyH}{19}
+ \foreach \i in {1,...,#1}{
+   \foreach \j in {1,...,#2}{
+     \pgfmathsetmacro{\px}{(\j-1)*(\lyW+1)/#2}
+     \pgfmathsetmacro{\py}{(#1-\i)*(\lyH+1)/#1}
+     \pgfmathsetmacro{\pw}{(\lyW+1)/#2-1}
+     \pgfmathsetmacro{\ph}{(\lyH+1)/#1-1}
+     \fill[ptIce!66] (\px,\py) rectangle ++(\pw,\ph);
+     \fill[ptAux] (\px,\py) rectangle ++(.6,\ph);
+     \draw[ptMain,line width=.65bp] plot[smooth,samples=13,domain=.08:.92,variable=\u]
+       ({\px+\pw*\u},{\py+\ph*(.49+.25*sin(360*\u+32*\i+45*\j))});}}
+ \end{tikzpicture}}
+\newcommand{\lyMini}[2]{\tplpanel{\lyCard{#1}{#2}}{$#1\times #2$}}
+\begin{tplrow}{4}\lyMini{1}{1}\lyMini{1}{2}\lyMini{1}{3}\lyMini{2}{1}\end{tplrow}\vspace{2mm}
+\begin{tplrow}{4}\lyMini{3}{1}\lyMini{4}{1}\lyMini{2}{2}\lyMini{2}{3}\end{tplrow}\vspace{2mm}
+\begin{tplrow}{4}\lyMini{3}{2}\lyMini{2}{4}\lyMini{4}{2}\lyMini{3}{3}\end{tplrow}\vspace{2mm}
+\begin{tplrow}{4}\lyMini{3}{4}\lyMini{4}{4}\end{tplrow}

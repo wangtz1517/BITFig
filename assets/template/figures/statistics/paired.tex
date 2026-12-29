@@ -1,0 +1,22 @@
+% 个体编号、前测、后测。差值在图内计算，正号个数改变时需重新计算检验结果。
+\def\dsPair{1/1/1.6,2/1.7/3.2,3/3.3/3.8,4/4/4.5,5/4.7/6.1,6/5.5/6.9,7/6.4/7.4,8/7.2/8}
+\begin{cpPlots}{2}{49}{3}
+ \begin{cpAxis}{0}{(a) 配对轨迹与双侧符号检验}{测量时点}{指标值}
+   \cpXT{2.5/前测,7.5/后测}\dsScale
+   \foreach \i/\a/\b in \dsPair{
+     \draw[ptAux,line width=.7bp] (2.5,\a)--(7.5,\b);
+     \cpRing{2.5}{\a}{ptMain}\cpDot{7.5}{\b}{ptMain}}
+   \draw[pt axis](2.5,8.38)--(2.5,8.82)--(7.5,8.82)--(7.5,8.38);
+   \node[cp tick] at (5,9.38){$p=0.0078$};
+ \end{cpAxis}
+ \begin{cpAxis}{1}{(b) 后测减前测}{个体编号}{配对差值}
+   \cpYT{0/−0.5,2/0,4/0.5,6/1.0,8/1.5,10/2.0}
+   \draw[pt ref](0,2)--(10,2);
+   \foreach \i/\a/\b in \dsPair{
+     \pgfmathsetmacro{\dsX}{1.25*\i-.625}
+     \draw[pt axis](\dsX,0)--++(0,3bp);
+     \node[cp tick,below=1mm] at (\dsX,0){\i};
+     \draw[cp thin](\dsX,2)--(\dsX,{2+4*(\b-\a)});
+     \cpDot{\dsX}{2+4*(\b-\a)}{ptMain}}
+ \end{cpAxis}
+\end{cpPlots}

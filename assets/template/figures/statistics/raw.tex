@@ -1,0 +1,19 @@
+% 组别位置、同组横向偏移、原始观测。分位数按位置 1+(n-1)*p 取值。
+\def\dsData{2/0/1,2/-.2/2,2/.2/2,2/-.2/3,2/.2/3,2/-.2/4,2/.2/4,2/0/5,2/0/8,
+  5/0/2,5/0/3,5/-.2/4,5/.2/4,5/0/5,5/-.2/6,5/.2/6,5/0/7,5/0/8,
+  8/0/3,8/0/4,8/-.2/5,8/.2/5,8/0/6,8/-.2/7,8/.2/7,8/0/8,8/0/9}
+\begin{cpPlots}{2}{46}{3}
+ \begin{cpAxis}{0}{(a) 蜂群点图}{组别}{指标值}
+   \dsGroups
+   \foreach \u/\d/\v in \dsData{\cpDot{\u+\d}{\v}{ptMain}}
+ \end{cpAxis}
+ \begin{cpAxis}{1}{(b) 箱线图叠加散点}{组别}{指标值}
+   \dsGroups
+   \foreach \x/\l/\a/\m/\b/\h in {2/1/2/3/4/5,5/2/4/5/6/7/8,8/3/5/6/7/9}{
+     \cpVError{\x-.44}{\l}{\h}{ptMain}
+     \filldraw[draw=ptMain,fill=ptIce,line width=.75bp] ({\x-1.02},\a) rectangle ({\x+.14},\b);
+     \draw[ptMain,line width=1.25bp] ({\x-1.02},\m)--({\x+.14},\m);}
+   \foreach \u/\d/\v in \dsData{\cpDot{\u+.76+\d}{\v}{ptAux}}
+   \cpRing{1.56}{8}{ptAlt}
+ \end{cpAxis}
+\end{cpPlots}

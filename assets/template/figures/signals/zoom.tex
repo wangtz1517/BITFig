@@ -1,0 +1,21 @@
+% 参数为时间 t。局部放大与主图调用同一函数，避免两套数据不同步。
+\def\cvResponse#1{1+7*exp(-1.5*((#1)-2.5)^2)}
+\begin{cpPlots}{1}{48}{3}
+  \begin{cpAxis}{0}{}{时间 (s)}{响应值}
+    \cpTen\cvV
+    \draw[pt one] plot[domain=0:10,samples=121] (\x,{\cvResponse{\x}});
+    \draw[cp warm] (2,5) rectangle (3,8.5);
+    \draw[draw=ptAlt!65,line width=.6bp] (3,8.5)--(5.9,9.1) (3,5)--(5.9,3.6);
+    \filldraw[draw=ptInk,fill=white,line width=.65bp](5.9,3.6) rectangle (9.6,9.1);
+    \draw[pt one] plot[domain=2:3,samples=41]
+      ({5.9+3.7*(\x-2)},{3.6+5.5*((\cvResponse{\x})-5)/3.5});
+    \foreach \x/\t in {5.9/2.0,7.75/2.5,9.6/3.0}{
+      \draw[pt axis] (\x,3.6)--++(0,3bp);
+      \node[cp tick,below=1mm] at (\x,3.6){\t};}
+    \foreach \y/\t in {3.6/5,5.1714/6,6.7429/7,8.3143/8}{
+      \draw[pt axis](5.9,\y)--++(3bp,0);
+      \node[cp note,left=.6mm] at (5.9,\y){\t};}
+    \cpDot{7.75}{8.3143}{ptInk}
+    \draw[pt axis,->] (7.75,6.6) node[below=1mm,cp tick]{峰值 8.0}--(7.75,8.05);
+  \end{cpAxis}
+\end{cpPlots}

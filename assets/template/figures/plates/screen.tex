@@ -1,0 +1,10 @@
+\begin{tikzpicture}[pt canvas]
+ \foreach \xx/\name in {10/模拟原图,59.5/二值掩膜,109/轮廓与中心}{
+ \node[font=\ptSubTitle] at ({\xx+24},81.8) {\name};}
+ \foreach \yy/\kk in {53/A,26.5/B,0/C}{
+ \node[font=\ptSubTitle] at (5,{\yy+12.5}) {\kk};
+ \expandafter\let\expandafter\myData\csname plData\kk\endcsname
+ \plSegment{10}{\yy}{1}{\myData}
+ \plSegment{59.5}{\yy}{2}{\myData}
+ \plSegment{109}{\yy}{3}{\myData}}
+\end{tikzpicture}

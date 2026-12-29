@@ -1,0 +1,57 @@
+% ---------- 带反馈的流程框图 ----------
+\newcommand{\ptFlow}{%
+  \begingroup
+  \begin{tikzpicture}[pt control]
+    \ptCtrlGroup{11}{-1.4}{31}{38.4}{输入与比较}
+    \ptCtrlGroup{46}{-1.4}{67}{38.4}{数据处理与参数更新}
+    \ptCtrlGroup{117}{-1.4}{33}{66.4}{结果输出}
+    \ptCtrlGroup{11}{43}{102}{22}{反馈分析}
+    \node[func,minimum width=25mm] (topo) at (26.5,13) {选择处理规则};
+    \node[func,minimum width=25mm] (err) at (26.5,29) {比较目标值\\与反馈值};
+    \node[func,minimum width=58mm] (adapt) at (79.5,13) {};
+    \node at (79.5,10.5) {更新处理参数};
+    \node at (60,15.4) {参数一};
+    \node at (79.5,15.4) {参数二};
+    \node at (99,15.4) {参数三};
+    \draw[divider] (69.8,13.3)--(69.8,17.1) (89.2,13.3)--(89.2,17.1);
+    \node[func,minimum width=23mm] (slide) at (62,29) {提取特征\\计算统计量};
+    \node[func,minimum width=23mm] (synth) at (97,29) {整合特征\\生成初步结果};
+    \node[func,minimum width=24mm] (current) at (133.5,13) {检查并修正\\初步结果};
+    \node[func,minimum width=24mm] (plant) at (133.5,31) {转换为\\目标格式};
+    \node[func,minimum width=24mm] (sensor) at (133.5,57) {记录结果};
+    \node[func,minimum width=94mm] (obs) at (62,57) {};
+    \node at (30.5,57) {偏差分析 $z_1$};
+    \node at (62,57) {趋势分析 $z_2$};
+    \node at (93.5,57) {波动分析 $z_3$};
+    \draw[divider] (46,54)--(46,60) (78,54)--(78,60);
+    \draw[sig] (0,13)--node[tag,pos=.39,above=.8mm] {$p$}(topo.west);
+    \draw[sig] (0,27)--node[tag,pos=.39,above=.8mm] {$r$}(14,27);
+    \draw[sig] (topo.south)--node[tag,left=.8mm] {$k$}(err.north);
+    \draw[sig] (topo.east)--node[tag,pos=.435,above=.8mm] {$k$}(adapt.west);
+    \draw[sig] (err.east)--node[tag,pos=.435,above=.8mm] {$e$}(slide.west);
+    \draw[sig] (slide.east)--node[tag,above=.8mm] {$f$}(synth.west);
+    \draw[sig] (slide.north)--node[tag,right=.7mm] {$s$}(62,18);
+    \draw[sig] (97,18)--node[tag,right=.7mm] {$\theta$}(synth.north);
+    \draw[sig] (121.5,11)--node[tag,above=.8mm] {$v$}(108.5,11);
+    \draw[sig] (current.south)--node[tag,right=.8mm] {$v$}(plant.north);
+    \draw[sig] (plant.south)--node[tag,right=.8mm] {$w$}(sensor.north);
+    \draw[sig] (133.5,22)--(115,22)--(115,57)--(obs.east);
+    % 结果传递线两次跨过反馈线，交点均不连接。
+    \draw[sig,pt over] (synth.east) \ptCrossArc{115,29}{180}{0}
+      --(119,29) \ptCrossArc{119,22}{-90}{90} --(119,16)--(121.5,16);
+    \node[tag,above=.8mm] at (110.6,29) {$u$};
+    \node[dot] at (133.5,22) {};
+    \node[tag,above=.7mm] at (111,57) {$v$};
+    % 反馈信息穿过标题带两侧，变量置于两组之间的白底通道。
+    \draw[clear wire] (30.5,50)--(30.5,36) (97,50)--(97,36);
+    \draw[sig] (30.5,52)--(30.5,34);
+    \draw[sig] (97,52)--(synth.south);
+    \node[tag,right=.7mm] at (30.5,40) {$z_1,z_2$};
+    \node[tag,left=.7mm] at (97,40) {$z_2,z_3$};
+    \draw[sig] (sensor.south)--(133.5,70.5)--node[tag,above=.8mm] {反馈值 $y$}(5,70.5)--(5,31)--(14,31);
+    \node[dot] at (30.5,70.5) {};
+    \draw[sig] (30.5,70.5)--(30.5,62);
+    \node[tag,right=.7mm] at (30.5,67.75) {$y$};
+  \end{tikzpicture}%
+  \endgroup}
+  \ptFlow

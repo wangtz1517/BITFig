@@ -1,0 +1,13 @@
+\begin{tikzpicture}[nw chart]
+  \node[nw key,minimum width=30mm,minimum height=11mm] (project) at (74,33) {项目甲};
+  \foreach \name/\x/\y/\entity in {a/16/8/团队甲,b/74/5/研究报告,c/132/8/开放平台,d/16/58/站点乙,e/74/61/样本集,f/132/58/数据字典}
+    \node[nw vertex] (\name) at (\x,\y) {\entity};
+  \draw[nw arc] (a)--node[nw note]{承担}(project);
+  \draw[nw arc] (project)--node[nw note]{产出}(b);
+  \draw[nw arc] (b)--node[nw note]{发布于}(c);
+  \draw[nw arc] (a)--node[nw note]{运营}(d);
+  \draw[nw arc] (project)--node[nw note]{使用}(e);
+  \draw[nw arc] (e)--node[nw note]{来自}(d);
+  \draw[nw arc] (f)--node[nw note]{描述}(e);
+  \draw[nw arc] (c)--node[nw note]{收录}(f);
+\end{tikzpicture}

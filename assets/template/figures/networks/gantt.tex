@@ -1,0 +1,23 @@
+\begin{tikzpicture}[nw chart]
+  % 任务以 0 为起点，每月 14 mm。起止月份指区间边界，而非单元格编号。
+  \fill[ptIce] (0,0) rectangle (148,11);
+  \node[font=\ptCtrlHead] at (18,5.5) {研究任务};
+  \foreach \month in {1,...,8}{
+    \node[font=\ptCtrlHead] at ({29+14*\month},5.5) {第 \month 月};
+    \draw[nw guide] ({22+14*\month},11)--++(0,72);}
+  \foreach \y in {11,23,...,83}\draw[ptMist,line width=.45bp] (0,\y)--(148,\y);
+  \draw[nw tie] (0,0) rectangle (148,83) (36,0)--(36,83);
+  \foreach \row/\task/\first/\last/\colorbar in {
+      0/方案设计/0/1/ptAux,1/资料采集/1/3/ptAux,2/数据清洗/2/4/ptMain,
+      3/统计分析/4/6/ptMain,4/结果复核/6/7/ptMain,5/报告撰写/5/8/ptBrick}{
+    \pgfmathsetmacro{\nwY}{17+12*\row}
+    \node at (18,\nwY) {\task};
+    \fill[\colorbar] ({36+14*\first},{\nwY-2.3}) rectangle ({36+14*\last},{\nwY+2.3});
+    \draw[ptAlt,fill=white,line width=.85bp] ({36+14*\last},\nwY)
+      ++(0,-2.2)--++(2.2,2.2)--++(-2.2,2.2)--++(-2.2,-2.2)--cycle;}
+  \foreach \x/\shade/\keyname in {7/ptAux/准备与采集,46/ptMain/处理与分析,85/ptBrick/成果撰写}{
+    \fill[\shade] (\x,89) rectangle ++(7,3.6);
+    \node[anchor=west] at ({\x+9},90.8) {\keyname};}
+  \draw[ptAlt,fill=white,line width=.85bp] (122,88.6)--++(2.2,2.2)--++(-2.2,2.2)--++(-2.2,-2.2)--cycle;
+  \node[anchor=west] at (127,90.8) {里程碑};
+\end{tikzpicture}

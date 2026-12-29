@@ -1,0 +1,20 @@
+\begin{tikzpicture}[pt canvas]
+ \begin{scope}[scale=1.35,shift={(2,3)}]
+  \plSegment{0}{0}{1}{\plDataA}
+  \foreach \x/\y/\a/\b [count=\i] in \plDataA{\node[white,font=\ptTick] at (\x,\y) {\i};}
+ \end{scope}
+ \node[font=\ptSubTitle] at (35,-3) {(a) 对象编号};
+ \begin{scope}[shift={(91,10)}]
+  \draw[pt axis] (0,0) rectangle (62,28);
+  \foreach \v in {0,40,80}{
+   \draw[pt axis] (0,{\v*.35})--++(1,0) (0,{\v*.35})node[font=\ptTick,left=1mm] {\v};}
+  \foreach \x/\y/\a/\b [count=\i] in \plDataA{
+   \pgfmathsetmacro{\ar}{pi*\a*\b}
+   \pgfmathsetmacro{\cx}{15.5*\i-7.75}
+   \fill[ptMain] ({\cx-4},.1) rectangle ({\cx+4},{.35*\ar});
+   \node[font=\ptTick] at (\cx,-2.8) {\i};}
+  \node[font=\ptAxisLabel] at (31,-7.5) {对象编号};
+  \node[font=\ptAxisLabel,rotate=90] at (-9,14) {面积 (单位$^2$)};
+  \node[font=\ptSubTitle] at (26,-13) {(b) 各对象面积};
+ \end{scope}
+\end{tikzpicture}
